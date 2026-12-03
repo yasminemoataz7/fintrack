@@ -1,0 +1,95 @@
+import '../../wallets/data/wallet_models.dart';
+
+/// The signed-in user, independent of Supabase types.
+class AppUser {
+  const AppUser({required this.id, required this.email, this.fullName});
+
+  final String id;
+  final String email;
+  final String? fullName;
+}
+
+/// Mirrors the `profiles` table.
+class Profile {
+  const Profile({
+    required this.id,
+    this.fullName,
+    this.university,
+    this.phone,
+    this.monthlyAllowance,
+    this.allowanceDay,
+    this.currency = 'EGP',
+    this.onboardingDone = false,
+  });
+
+  final String id;
+  final String? fullName;
+  final String? university;
+
+  /// Set at sign-up (e.g. +201012345678). Not sent back by toJson.
+  final String? phone;
+  final double? monthlyAllowance;
+
+  /// Day of the month the allowance arrives (1–31).
+  final int? allowanceDay;
+  final String currency;
+  final bool onboardingDone;
+
+  factory Profile.fromJson(Map<String, dynamic> j) => Profile(
+        id: j['id'] as String,
+        fullName: j['full_name'] as String?,
+        university: j['university'] as String?,
+        phone: j['phone'] as String?,
+        monthlyAllowance: (j['monthly_allowance'] as num?)?.toDouble(),
+        allowanceDay: j['allowance_day'] as int?,
+        currency: (j['currency'] as String?) ?? 'EGP',
+        onboardingDone: (j['onboarding_done'] as bool?) ?? false,
+      );
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'full_name': fullName,
+        'university': university,
+        'monthly_allowance': monthlyAllowance,
+        'allowance_day': allowanceDay,
+        'currency': currency,
+        'onboarding_done': onboardingDone,
+      };
+
+  Profile copyWith({
+    String? fullName,
+    String? university,
+    double? monthlyAllowance,
+    int? allowanceDay,
+    bool? onboardingDone,
+  }) =>
+      Profile(
+        id: id,
+        fullName: fullName ?? this.fullName,
+        university: university ?? this.university,
+        phone: phone,
+        monthlyAllowance: monthlyAllowance ?? this.monthlyAllowance,
+        allowanceDay: allowanceDay ?? this.allowanceDay,
+        currency: currency,
+        onboardingDone: onboardingDone ?? this.onboardingDone,
+      );
+}
+
+/// Everything the onboarding wizard collects.
+class OnboardingAnswers {
+  const OnboardingAnswers({
+    required this.university,
+    required this.monthlyAllowance,
+    required this.allowanceDay,
+    required this.walletName,
+    required this.walletType,
+    required this.walletBalance,
+  });
+
+  final String university;
+  final double monthlyAllowance;
+  final int allowanceDay;
+  final String walletName;
+  final WalletType walletType;
+  final double walletBalance;
+}

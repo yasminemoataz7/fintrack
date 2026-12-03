@@ -1,0 +1,62 @@
+name: fintrack
+description: FinTrack – student finance app (Flutter + Supabase).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management + navigation
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.6.2
+
+  # Backend
+  supabase_flutter: ^2.8.0
+  flutter_dotenv: ^5.2.1
+
+  # Formatting / localisation
+  intl: any
+
+  # Added later by their owners (see README):
+  #   drift / sqlite3_flutter_libs  – M1, week 4 (offline DB)
+  #   fl_chart                      – M5 (charts)
+  #   google_mlkit_text_recognition, image_picker – M2 (OCR)
+  #   flutter_local_notifications   – M3 (notifications)
+  #   pdf, csv, share_plus          – M5 (export)
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  mocktail: ^1.0.4
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - .env
+    - assets/illustrations/
+
+  # Poppins font (matches the design). To enable:
+  # 1. Download Poppins from fonts.google.com
+  # 2. Copy Poppins-Regular.ttf, Poppins-Medium.ttf, Poppins-SemiBold.ttf,
+  #    Poppins-Bold.ttf and Poppins-ExtraBold.ttf into assets/fonts/
+  # 3. Remove the # from the lines below, then run: flutter pub get
+  # fonts:
+  #   - family: Poppins
+  #     fonts:
+  #       - asset: assets/fonts/Poppins-Regular.ttf
+  #       - asset: assets/fonts/Poppins-Medium.ttf
+  #         weight: 500
+  #       - asset: assets/fonts/Poppins-SemiBold.ttf
+  #         weight: 600
+  #       - asset: assets/fonts/Poppins-Bold.ttf
+  #         weight: 700
+  #       - asset: assets/fonts/Poppins-ExtraBold.ttf
+  #         weight: 800

@@ -1,0 +1,244 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get appTitle => 'فين تراك';
+
+  @override
+  String get tagline => 'خلّي مصروفك يكفّي الشهر.';
+
+  @override
+  String get login => 'تسجيل الدخول';
+
+  @override
+  String get signUp => 'إنشاء حساب';
+
+  @override
+  String get createAccount => 'إنشاء الحساب';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get fullName => 'الاسم بالكامل';
+
+  @override
+  String get forgotPassword => 'نسيت كلمة المرور؟';
+
+  @override
+  String get resetPassword => 'إعادة تعيين كلمة المرور';
+
+  @override
+  String get sendResetLink => 'إرسال رابط إعادة التعيين';
+
+  @override
+  String get resetLinkSent => 'راجع بريدك الإلكتروني لرابط إعادة التعيين.';
+
+  @override
+  String get continueWithGoogle => 'المتابعة باستخدام جوجل';
+
+  @override
+  String get noAccount => 'ليس لديك حساب؟ أنشئ حسابًا';
+
+  @override
+  String get haveAccount => 'لديك حساب بالفعل؟ سجّل الدخول';
+
+  @override
+  String get onboardingTitle => 'لنضبط مصروفك الشهري';
+
+  @override
+  String get university => 'الجامعة';
+
+  @override
+  String get monthlyAllowance => 'المصروف الشهري (ج.م.)';
+
+  @override
+  String get allowanceDay => 'يوم وصول المصروف';
+
+  @override
+  String get allowanceDayHint => 'يوم من الشهر، من 1 إلى 31';
+
+  @override
+  String get finish => 'إنهاء';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get budgets => 'الميزانيات';
+
+  @override
+  String get groups => 'المجموعات';
+
+  @override
+  String get reports => 'التقارير';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get signOut => 'تسجيل الخروج';
+
+  @override
+  String comingSoon(String owner) {
+    return 'قريبًا — مسؤولية $owner';
+  }
+
+  @override
+  String hello(String name) {
+    return 'أهلًا، $name';
+  }
+
+  @override
+  String get welcomeTitleStart => 'مساعدك';
+
+  @override
+  String get welcomeTitleHighlight => 'المالي';
+
+  @override
+  String get welcomeTitleEnd => 'الشخصي';
+
+  @override
+  String get signUpSubtitle => 'ابدأ رحلة التوفير بحساب مجاني على FinTrack.';
+
+  @override
+  String get phoneNumber => 'رقم الموبايل';
+
+  @override
+  String get createStrongPassword => 'أنشئ كلمة مرور قوية';
+
+  @override
+  String get confirmPassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get passwordsDontMatch => 'كلمتا المرور غير متطابقتين';
+
+  @override
+  String get welcomeBack => 'أهلًا بعودتك';
+
+  @override
+  String get loginSubtitle => 'سجّل الدخول لتتابع مصروفك.';
+
+  @override
+  String get orDivider => 'أو';
+
+  @override
+  String get checkEmailTitle => 'راجع بريدك الإلكتروني';
+
+  @override
+  String checkEmailBody(String email) {
+    return 'أرسلنا رابط تأكيد إلى $email. افتحه ثم سجّل الدخول.';
+  }
+
+  @override
+  String get goToLogin => 'الذهاب لتسجيل الدخول';
+
+  @override
+  String get forgotPasswordTitle => 'نسيت كلمة المرور؟';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'اكتب بريدك الإلكتروني وهنبعتلك رابط لإعادة تعيين كلمة المرور.';
+
+  @override
+  String get backToLogin => 'الرجوع لتسجيل الدخول';
+
+  @override
+  String get setNewPasswordTitle => 'كلمة مرور جديدة';
+
+  @override
+  String get setNewPasswordSubtitle => 'اختر كلمة مرور جديدة لحسابك.';
+
+  @override
+  String get newPassword => 'كلمة المرور الجديدة';
+
+  @override
+  String get savePassword => 'حفظ كلمة المرور';
+
+  @override
+  String get passwordUpdated => 'تم تحديث كلمة المرور.';
+
+  @override
+  String stepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get onbUniTitle => 'بتدرس فين؟';
+
+  @override
+  String get onbUniSubtitle => 'هنستخدم ده عشان نخصص FinTrack ليك.';
+
+  @override
+  String get universityName => 'اسم الجامعة';
+
+  @override
+  String get popular => 'الأكثر اختيارًا';
+
+  @override
+  String get onbAllowanceTitle => 'مصروفك الشهري';
+
+  @override
+  String get onbAllowanceSubtitle => 'بتاخد كام عادةً كل شهر؟';
+
+  @override
+  String get onbAllowanceTip =>
+      'فلوس الشغل الحر أو الدروس تقدر تضيفها بعدين كدخل.';
+
+  @override
+  String get onbDayTitle => 'المصروف بييجي إمتى؟';
+
+  @override
+  String get onbDaySubtitle => 'اختار اليوم من الشهر اللي بتاخد فيه مصروفك.';
+
+  @override
+  String nextAllowanceInfo(String date, int days) {
+    return 'المصروف الجاي: $date · باقي $days يوم';
+  }
+
+  @override
+  String get onbWalletTitle => 'أضف أول محفظة';
+
+  @override
+  String get onbWalletSubtitle => 'بتحتفظ بمعظم فلوسك فين؟';
+
+  @override
+  String get walletCash => 'كاش';
+
+  @override
+  String get walletCashDesc => 'الفلوس اللي في جيبك';
+
+  @override
+  String get walletBank => 'كارت بنك';
+
+  @override
+  String get walletBankDesc => 'كارت خصم أو مسبق الدفع';
+
+  @override
+  String get walletMobile => 'محفظة موبايل';
+
+  @override
+  String get walletMobileDesc => 'فودافون كاش، إنستاباي…';
+
+  @override
+  String get walletName => 'اسم المحفظة';
+
+  @override
+  String get currentBalance => 'الرصيد الحالي';
+
+  @override
+  String get continueLabel => 'متابعة';
+
+  @override
+  String get finishSetup => 'إنهاء الإعداد';
+}

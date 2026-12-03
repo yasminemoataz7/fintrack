@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/logic/auth_providers.dart';
+import '../../features/auth/ui/forgot_password_screen.dart';
+import '../../features/auth/ui/login_screen.dart';
+import '../../features/auth/ui/onboarding_screen.dart';
+import '../../features/auth/ui/reset_password_screen.dart';
+import '../../features/auth/ui/sign_up_screen.dart';
+import '../../features/auth/ui/splash_screen.dart';
+import '../../features/auth/ui/welcome_screen.dart';
+import '../../features/budgets/ui/budgets_screen.dart';
+import '../../features/groups/ui/groups_screen.dart';
+import '../../features/profile/ui/profile_screen.dart';
+import '../../features/reports/ui/reports_screen.dart';
+import '../../features/transactions/ui/home_screen.dart';
+import '../widgets/main_shell.dart';
+import 'routes.dart';
+
+/// Decides where a user may go, based on sign-in and onboarding state.
+/// Kept as a pure function so it is easy to unit-test.
+String? authRedirect({
+  required String location,
+  required bool loading,
+  required bool signedIn,
+  required bool onboardingDone,
+  bool recoveringPassword = false,
+}) {
+  if (loading) return location == Routes.splash ? null : Routes.splash;
+
+  final onAuthPage = Routes.authPaths.contains(location);
+  if (!signedIn) return onAuthPage ? null : Routes.welcome;
+  if (recoveringPassword) {
+    return location == Routes.resetPassword ? null : Routes.resetPassword;
+  }
+  if (!onboardingDone) return location == Routes.onboarding ? null : Routes.onboarding;
+  if (onAuthPage ||
+      location == Routes.splash ||
+      location == Routes.onboarding ||
+      location == Routes.resetPassword) {
+    return Routes.home;
+  }
+  return null;
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  // Re-run redirect whenever auth or profile state changes.
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(authStateProvider, (_, __) => refresh.value++);
+  ref.listen(myProfileProvider, (_, __) => refresh.value++);
+  ref.listen(passwordRecoveryProvider, (_, __) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  return GoRouter(
+    initialLocation: Routes.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final auth = ref.read(authStateProvider);
+      final profile = ref.read(myProfileProvider);
+      final signedIn = auth.valueOrNull != null;
+      return authRedirect(
+        location: state.matchedLocation,
+        loading: auth.isLoading || (signedIn && profile.isLoading),
+        signedIn: signedIn,
+        onboardingDone: profile.valueOrNull?.onboardingDone ?? false,
+        recoveringPassword: ref.read(passwordRecoveryProvider),
+      );
+    },
+    routes: [
+      GoRoute(path: Routes.splash, builder: (_, __) => const SplashScreen()),
+      GoRoute(path: Routes.welcome, builder: (_, __) => const WelcomeScreen()),
+      GoRoute(path: Routes.login, builder: (_, __) => const LoginScreen()),
+      GoRoute(path: Routes.signUp, builder: (_, __) => const SignUpScreen()),
+      GoRoute(path: Routes.forgotPassword, builder: (_, __) => const ForgotPasswordScreen()),
+      GoRoute(path: Routes.resetPassword, builder: (_, __) => const ResetPasswordScreen()),
+      GoRoute(path: Routes.onboarding, builder: (_, __) => const OnboardingScreen()),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, shell) => MainShell(shell: shell),
+        branches: [
+          // Each module adds its sub-routes (details, add/edit…) under its tab.
+          StatefulShellBranch(routes: [
+            GoRoute(path: Routes.home, builder: (_, __) => const HomeScreen()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: Routes.budgets, builder: (_, __) => const BudgetsScreen()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: Routes.groups, builder: (_, __) => const GroupsScreen()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: Routes.reports, builder: (_, __) => const ReportsScreen()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(path: Routes.profile, builder: (_, __) => const ProfileScreen()),
+          ]),
+        ],
+      ),
+    ],
+  );
+});

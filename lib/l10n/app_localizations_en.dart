@@ -1,0 +1,248 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'FinTrack';
+
+  @override
+  String get tagline => 'Make your allowance last.';
+
+  @override
+  String get login => 'Log in';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get createAccount => 'Create Account';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get resetPassword => 'Reset password';
+
+  @override
+  String get sendResetLink => 'Send reset link';
+
+  @override
+  String get resetLinkSent => 'Check your email for a reset link.';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get noAccount => 'Don\'t have an account? Sign up';
+
+  @override
+  String get haveAccount => 'Already have an account? Log in';
+
+  @override
+  String get onboardingTitle => 'Let\'s set up your allowance';
+
+  @override
+  String get university => 'University';
+
+  @override
+  String get monthlyAllowance => 'Monthly allowance (EGP)';
+
+  @override
+  String get allowanceDay => 'Allowance arrives on day';
+
+  @override
+  String get allowanceDayHint => 'Day of the month, 1–31';
+
+  @override
+  String get finish => 'Finish';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get budgets => 'Budgets';
+
+  @override
+  String get groups => 'Groups';
+
+  @override
+  String get reports => 'Reports';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String comingSoon(String owner) {
+    return 'Coming soon — owned by $owner';
+  }
+
+  @override
+  String hello(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get welcomeTitleStart => 'Your Personal';
+
+  @override
+  String get welcomeTitleHighlight => 'Finance';
+
+  @override
+  String get welcomeTitleEnd => 'Assistant';
+
+  @override
+  String get signUpSubtitle =>
+      'Start your saving journey with a free FinTrack account.';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get createStrongPassword => 'Create a strong password';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get passwordsDontMatch => 'Passwords don\'t match';
+
+  @override
+  String get welcomeBack => 'Welcome Back';
+
+  @override
+  String get loginSubtitle => 'Log in to keep your allowance on track.';
+
+  @override
+  String get orDivider => 'or';
+
+  @override
+  String get checkEmailTitle => 'Check your email';
+
+  @override
+  String checkEmailBody(String email) {
+    return 'We sent a confirmation link to $email. Open it, then log in.';
+  }
+
+  @override
+  String get goToLogin => 'Go to Log in';
+
+  @override
+  String get forgotPasswordTitle => 'Forgot Password?';
+
+  @override
+  String get forgotPasswordSubtitle =>
+      'Enter your email and we\'ll send you a link to reset your password.';
+
+  @override
+  String get backToLogin => 'Back to Log in';
+
+  @override
+  String get setNewPasswordTitle => 'Set New Password';
+
+  @override
+  String get setNewPasswordSubtitle =>
+      'Choose a new password for your account.';
+
+  @override
+  String get newPassword => 'New password';
+
+  @override
+  String get savePassword => 'Save password';
+
+  @override
+  String get passwordUpdated => 'Your password has been updated.';
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onbUniTitle => 'Where do you study?';
+
+  @override
+  String get onbUniSubtitle =>
+      'We\'ll use this to personalise FinTrack for you.';
+
+  @override
+  String get universityName => 'University name';
+
+  @override
+  String get popular => 'Popular';
+
+  @override
+  String get onbAllowanceTitle => 'Your monthly allowance';
+
+  @override
+  String get onbAllowanceSubtitle => 'How much do you usually get each month?';
+
+  @override
+  String get onbAllowanceTip =>
+      'Freelance or tutoring money can be added later as income.';
+
+  @override
+  String get onbDayTitle => 'When does it arrive?';
+
+  @override
+  String get onbDaySubtitle =>
+      'Pick the day of the month you get your allowance.';
+
+  @override
+  String nextAllowanceInfo(String date, int days) {
+    return 'Next allowance: $date · $days days left';
+  }
+
+  @override
+  String get onbWalletTitle => 'Add your first wallet';
+
+  @override
+  String get onbWalletSubtitle => 'Where do you keep most of your money?';
+
+  @override
+  String get walletCash => 'Cash';
+
+  @override
+  String get walletCashDesc => 'Money in your pocket';
+
+  @override
+  String get walletBank => 'Bank card';
+
+  @override
+  String get walletBankDesc => 'Debit or prepaid card';
+
+  @override
+  String get walletMobile => 'Mobile wallet';
+
+  @override
+  String get walletMobileDesc => 'Vodafone Cash, InstaPay…';
+
+  @override
+  String get walletName => 'Wallet name';
+
+  @override
+  String get currentBalance => 'Current balance';
+
+  @override
+  String get continueLabel => 'Continue';
+
+  @override
+  String get finishSetup => 'Finish setup';
+}

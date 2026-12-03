@@ -1,0 +1,118 @@
+{
+  "@@locale": "en",
+  "appTitle": "FinTrack",
+  "tagline": "Make your allowance last.",
+  "login": "Log in",
+  "signUp": "Sign up",
+  "createAccount": "Create Account",
+  "email": "Email",
+  "password": "Password",
+  "fullName": "Full name",
+  "forgotPassword": "Forgot password?",
+  "resetPassword": "Reset password",
+  "sendResetLink": "Send reset link",
+  "resetLinkSent": "Check your email for a reset link.",
+  "continueWithGoogle": "Continue with Google",
+  "noAccount": "Don't have an account? Sign up",
+  "haveAccount": "Already have an account? Log in",
+  "onboardingTitle": "Let's set up your allowance",
+  "university": "University",
+  "monthlyAllowance": "Monthly allowance (EGP)",
+  "allowanceDay": "Allowance arrives on day",
+  "allowanceDayHint": "Day of the month, 1–31",
+  "finish": "Finish",
+  "home": "Home",
+  "budgets": "Budgets",
+  "groups": "Groups",
+  "reports": "Reports",
+  "profile": "Profile",
+  "signOut": "Sign out",
+  "comingSoon": "Coming soon — owned by {owner}",
+  "@comingSoon": {
+    "placeholders": {
+      "owner": {
+        "type": "String"
+      }
+    }
+  },
+  "hello": "Hello, {name}",
+  "@hello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "welcomeTitleStart": "Your Personal",
+  "welcomeTitleHighlight": "Finance",
+  "welcomeTitleEnd": "Assistant",
+  "signUpSubtitle": "Start your saving journey with a free FinTrack account.",
+  "phoneNumber": "Phone number",
+  "createStrongPassword": "Create a strong password",
+  "confirmPassword": "Confirm password",
+  "passwordsDontMatch": "Passwords don't match",
+  "welcomeBack": "Welcome Back",
+  "loginSubtitle": "Log in to keep your allowance on track.",
+  "orDivider": "or",
+  "checkEmailTitle": "Check your email",
+  "checkEmailBody": "We sent a confirmation link to {email}. Open it, then log in.",
+  "@checkEmailBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "goToLogin": "Go to Log in",
+  "forgotPasswordTitle": "Forgot Password?",
+  "forgotPasswordSubtitle": "Enter your email and we'll send you a link to reset your password.",
+  "backToLogin": "Back to Log in",
+  "setNewPasswordTitle": "Set New Password",
+  "setNewPasswordSubtitle": "Choose a new password for your account.",
+  "newPassword": "New password",
+  "savePassword": "Save password",
+  "passwordUpdated": "Your password has been updated.",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onbUniTitle": "Where do you study?",
+  "onbUniSubtitle": "We'll use this to personalise FinTrack for you.",
+  "universityName": "University name",
+  "popular": "Popular",
+  "onbAllowanceTitle": "Your monthly allowance",
+  "onbAllowanceSubtitle": "How much do you usually get each month?",
+  "onbAllowanceTip": "Freelance or tutoring money can be added later as income.",
+  "onbDayTitle": "When does it arrive?",
+  "onbDaySubtitle": "Pick the day of the month you get your allowance.",
+  "nextAllowanceInfo": "Next allowance: {date} · {days} days left",
+  "@nextAllowanceInfo": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "onbWalletTitle": "Add your first wallet",
+  "onbWalletSubtitle": "Where do you keep most of your money?",
+  "walletCash": "Cash",
+  "walletCashDesc": "Money in your pocket",
+  "walletBank": "Bank card",
+  "walletBankDesc": "Debit or prepaid card",
+  "walletMobile": "Mobile wallet",
+  "walletMobileDesc": "Vodafone Cash, InstaPay…",
+  "walletName": "Wallet name",
+  "currentBalance": "Current balance",
+  "continueLabel": "Continue",
+  "finishSetup": "Finish setup"
+}
