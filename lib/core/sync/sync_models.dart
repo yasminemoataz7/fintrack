@@ -10,6 +10,7 @@ const syncedEntities = <String>[
   'budgets',
   'goals',
   'goal_contributions',
+  'category_feedback', // auto-categorisation learning (M1)
 ];
 
 /// One change waiting in the sync queue.

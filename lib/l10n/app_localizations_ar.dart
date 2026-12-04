@@ -262,4 +262,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String syncPending(int count) {
     return '$count تغيير مستني الرفع';
   }
+
+  @override
+  String suggestedCategory(String name) {
+    return 'مقترح: $name';
+  }
+
+  @override
+  String get tapToUse => 'اضغط للاستخدام';
 }

@@ -266,4 +266,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String syncPending(int count) {
     return '$count changes waiting to upload';
   }
+
+  @override
+  String suggestedCategory(String name) {
+    return 'Suggested: $name';
+  }
+
+  @override
+  String get tapToUse => 'tap to use';
 }

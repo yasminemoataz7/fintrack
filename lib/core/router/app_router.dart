@@ -11,10 +11,12 @@ import '../../features/auth/ui/sign_up_screen.dart';
 import '../../features/auth/ui/splash_screen.dart';
 import '../../features/auth/ui/welcome_screen.dart';
 import '../../features/budgets/ui/budgets_screen.dart';
+import '../../features/categories/ui/categorise_test_screen.dart';
 import '../../features/groups/ui/groups_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
 import '../../features/transactions/ui/home_screen.dart';
+import '../sync/ui/offline_test_screen.dart';
 import '../widgets/main_shell.dart';
 import 'routes.dart';
 
@@ -92,7 +94,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(path: Routes.reports, builder: (_, __) => const ReportsScreen()),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.profile, builder: (_, __) => const ProfileScreen()),
+            GoRoute(
+              path: Routes.profile,
+              builder: (_, __) => const ProfileScreen(),
+              routes: [
+                GoRoute(path: 'offline-test', builder: (_, __) => const OfflineTestScreen()),
+                GoRoute(path: 'categorise-test', builder: (_, __) => const CategoriseTestScreen()),
+              ],
+            ),
           ]),
         ],
       ),

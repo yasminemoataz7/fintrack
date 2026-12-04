@@ -16,6 +16,8 @@ class Routes {
   static const groups = '/groups';
   static const reports = '/reports';
   static const profile = '/profile';
+  static const offlineTest = '/profile/offline-test'; // debug builds only
+  static const categoriseTest = '/profile/categorise-test'; // debug builds only
 
   static const authPaths = {welcome, login, signUp, forgotPassword};
 }

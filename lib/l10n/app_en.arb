@@ -127,5 +127,14 @@
         "type": "int"
       }
     }
-  }
+  },
+  "suggestedCategory": "Suggested: {name}",
+  "@suggestedCategory": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tapToUse": "tap to use"
 }
