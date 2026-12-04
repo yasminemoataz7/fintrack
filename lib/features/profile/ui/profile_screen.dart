@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/settings/settings_providers.dart';
+import '../../../core/sync/sync_models.dart';
+import '../../../core/sync/sync_providers.dart';
+import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/logic/auth_providers.dart';
 
@@ -40,13 +43,48 @@ class ProfileScreen extends ConsumerWidget {
             onChanged: (v) =>
                 ref.read(localeProvider.notifier).state = Locale(v ? 'ar' : 'en'),
           ),
+          const _SyncTile(),
           ListTile(
             leading: const Icon(Icons.logout),
             title: Text(t.signOut),
-            onTap: () => ref.read(authServiceProvider).signOut(),
+            onTap: () async {
+              // Upload any offline changes before the phone's copy is wiped.
+              await ref.read(syncServiceProvider).syncNow();
+              await ref.read(authServiceProvider).signOut();
+            },
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Shows whether offline changes are uploaded; tap to sync now.
+class _SyncTile extends ConsumerWidget {
+  const _SyncTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
+    final status = ref.watch(syncStatusProvider).valueOrNull ?? SyncStatus.initial;
+    final pending = ref.watch(pendingChangesCountProvider).valueOrNull ?? 0;
+
+    final (IconData icon, Color color, String text) = switch (status.state) {
+      SyncState.syncing => (Icons.sync, AppColors.mint, t.syncSyncing),
+      SyncState.offline => (Icons.cloud_off_outlined, AppColors.grey, t.syncOffline),
+      SyncState.error => (Icons.error_outline, Theme.of(context).colorScheme.error, t.syncError),
+      SyncState.idle => pending > 0
+          ? (Icons.cloud_upload_outlined, AppColors.grey, t.syncPending(pending))
+          : (Icons.cloud_done_outlined, AppColors.mint, t.syncAllSaved),
+    };
+
+    return ListTile(
+      leading: Icon(icon, color: color),
+      title: Text(t.syncNow),
+      subtitle: Text(text),
+      onTap: status.state == SyncState.syncing
+          ? null
+          : () => ref.read(syncServiceProvider).syncNow(),
     );
   }
 }

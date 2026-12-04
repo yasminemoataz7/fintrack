@@ -241,4 +241,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get finishSetup => 'إنهاء الإعداد';
+
+  @override
+  String get syncNow => 'مزامنة الآن';
+
+  @override
+  String get syncSyncing => 'جارٍ المزامنة…';
+
+  @override
+  String get syncOffline =>
+      'بدون إنترنت: التغييرات محفوظة على موبايلك وهتتزامن بعدين';
+
+  @override
+  String get syncError => 'مشكلة في المزامنة: اضغط للمحاولة تاني';
+
+  @override
+  String get syncAllSaved => 'كل التغييرات محفوظة على السحابة';
+
+  @override
+  String syncPending(int count) {
+    return '$count تغيير مستني الرفع';
+  }
 }

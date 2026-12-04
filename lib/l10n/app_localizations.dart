@@ -541,6 +541,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finish setup'**
   String get finishSetup;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncSyncing;
+
+  /// No description provided for @syncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline: changes are saved on your phone and will sync later'**
+  String get syncOffline;
+
+  /// No description provided for @syncError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync problem: tap to try again'**
+  String get syncError;
+
+  /// No description provided for @syncAllSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'All changes are saved to the cloud'**
+  String get syncAllSaved;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} changes waiting to upload'**
+  String syncPending(int count);
 }
 
 class _AppLocalizationsDelegate
