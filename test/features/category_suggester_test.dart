@@ -2,6 +2,7 @@ import 'package:fintrack/features/categories/data/category_models.dart';
 import 'package:fintrack/features/categories/data/category_suggester.dart';
 import 'package:fintrack/features/categories/data/local_category_suggester.dart';
 import 'package:fintrack/features/categories/data/mock_category_repository.dart';
+import 'package:fintrack/features/categories/logic/naive_bayes.dart';
 import 'package:fintrack/features/categories/logic/text_normalizer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -115,6 +116,63 @@ void main() {
     test('empty text is not saved', () async {
       await suggester.recordChoice(text: '  ', chosenCategoryId: 'c-food');
       expect(feedback, isEmpty);
+    });
+  });
+
+  group('Naive Bayes model', () {
+    // The user files trips to "Zayed" under Transport; no keyword knows "Zayed".
+    final model = NaiveBayesModel.train(const [
+      ('ride to Zayed', 'c-transport'),
+      ('Zayed trip home', 'c-transport'),
+      ('back from Zayed', 'c-transport'),
+      ('koshary lunch', 'c-food'),
+      ('pizza with friends', 'c-food'),
+      ('milk and bread', 'c-groceries'),
+    ]);
+
+    LocalCategorySuggester withModel(NaiveBayesModel? m, {List<Map<String, dynamic>>? history}) =>
+        LocalCategorySuggester(
+          loadCategories: () async => defaultCategories,
+          loadFeedback: () async => history ?? const [],
+          saveFeedback: (_) async => null,
+          loadModel: () async => m,
+        );
+
+    test('suggests from learned words', () async {
+      final s = await withModel(model).suggest('Zayed again');
+      expect(s!.categoryId, 'c-transport');
+      expect(s.source, SuggestionSource.model);
+    });
+
+    test('not used until it has learned from 5 choices', () async {
+      final tiny = NaiveBayesModel.train(const [('ride to Zayed', 'c-transport')]);
+      expect(await withModel(tiny).suggest('Zayed again'), isNull);
+    });
+
+    test('exact history still wins over the model', () async {
+      final s = await withModel(model, history: [
+        {'text': 'Zayed again', 'chosen_category_id': 'c-gift', 'updated_at': '2026-12-04T10:00:00Z'},
+      ]).suggest('zayed again');
+      expect(s!.categoryId, 'c-gift');
+      expect(s.source, SuggestionSource.history);
+    });
+
+    test('keywords still work for words the model never saw', () async {
+      final s = await withModel(model).suggest('Netflix');
+      expect(s!.categoryId, 'c-subs');
+      expect(s.source, SuggestionSource.keywords);
+    });
+
+    test('saving a choice asks for retraining', () async {
+      var asked = 0;
+      final sug = LocalCategorySuggester(
+        loadCategories: () async => defaultCategories,
+        loadFeedback: () async => const [],
+        saveFeedback: (_) async => null,
+        onChoiceRecorded: () => asked++,
+      );
+      await sug.recordChoice(text: 'Zayed', chosenCategoryId: 'c-transport');
+      expect(asked, 1);
     });
   });
 }

@@ -1,23 +1,32 @@
 import 'dart:math' as math;
 
+import '../logic/naive_bayes.dart';
 import '../logic/text_normalizer.dart';
 import 'category_models.dart';
 import 'category_suggester.dart';
 import 'keyword_rules.dart';
 
-/// Auto-categorisation that runs on the phone (works offline):
-/// 1. The user's own past choices (`category_feedback`) — strongest signal.
-/// 2. Keyword rules ([keywordRules]).
-/// Week 6 adds the Naive Bayes model as a third step.
+/// Auto-categorisation that runs on the phone (works offline). In order:
+/// 1. Exact text the user categorised before (`category_feedback`).
+/// 2. The user's Naive Bayes model (trained by the Edge Function), if it has
+///    learned from enough choices and is confident.
+/// 3. Same merchant (first word) the user categorised before.
+/// 4. Keyword rules ([keywordRules]).
 class LocalCategorySuggester implements CategorySuggester {
   LocalCategorySuggester({
     required Future<List<Category>> Function() loadCategories,
     required Future<List<Map<String, dynamic>>> Function() loadFeedback,
     required Future<Object?> Function(Map<String, dynamic> row) saveFeedback,
+    Future<NaiveBayesModel?> Function()? loadModel,
+    void Function()? onChoiceRecorded,
+    this.minModelExamples = 5,
+    this.minModelConfidence = 0.5,
     Map<String, List<String>> rules = keywordRules,
   })  : _loadCategories = loadCategories,
         _loadFeedback = loadFeedback,
         _saveFeedback = saveFeedback,
+        _loadModel = loadModel,
+        _onChoiceRecorded = onChoiceRecorded,
         _rules = {
           for (final e in rules.entries)
             e.key.toLowerCase(): [for (final k in e.value) normalizeText(k)],
@@ -26,6 +35,14 @@ class LocalCategorySuggester implements CategorySuggester {
   final Future<List<Category>> Function() _loadCategories;
   final Future<List<Map<String, dynamic>>> Function() _loadFeedback;
   final Future<Object?> Function(Map<String, dynamic> row) _saveFeedback;
+  final Future<NaiveBayesModel?> Function()? _loadModel;
+  final void Function()? _onChoiceRecorded;
+
+  /// The model is only used once it has learned from this many choices…
+  final int minModelExamples;
+
+  /// …and only when it is at least this sure.
+  final double minModelConfidence;
 
   /// lower-case category name → normalized keywords
   final Map<String, List<String>> _rules;
@@ -42,11 +59,28 @@ class LocalCategorySuggester implements CategorySuggester {
     if (categories.isEmpty) return null;
     final byId = {for (final c in categories) c.id: c};
 
-    return await _fromHistory(norm, tokens, byId) ?? _fromKeywords(norm, tokens, categories);
+    final history = await _fromHistory(norm, tokens, byId);
+    return history.exact ??
+        await _fromModel(text, byId) ??
+        history.sameMerchant ??
+        _fromKeywords(norm, tokens, categories);
+  }
+
+  Future<CategorySuggestion?> _fromModel(String text, Map<String, Category> byId) async {
+    final model = await _loadModel?.call();
+    if (model == null || model.totalDocs < minModelExamples) return null;
+    final p = model.predict(text);
+    if (p == null || p.probability < minModelConfidence || !byId.containsKey(p.label)) return null;
+    return CategorySuggestion(
+      categoryId: p.label,
+      confidence: p.probability,
+      source: SuggestionSource.model,
+      reason: 'learned from your ${model.totalDocs} choices',
+    );
   }
 
   /// The user typed this (or the same merchant) before → reuse their choice.
-  Future<CategorySuggestion?> _fromHistory(
+  Future<({CategorySuggestion? exact, CategorySuggestion? sameMerchant})> _fromHistory(
     String norm,
     List<String> tokens,
     Map<String, Category> byId,
@@ -60,12 +94,13 @@ class LocalCategorySuggester implements CategorySuggester {
       if (chosen is! String || !byId.containsKey(chosen)) continue;
       final past = normalizeText('${row['text'] ?? ''}');
       if (past == norm) {
-        return CategorySuggestion(
+        final exact = CategorySuggestion(
           categoryId: chosen,
           confidence: 0.95,
           source: SuggestionSource.history,
           reason: 'you chose this for "$past" before',
         );
+        return (exact: exact, sameMerchant: null);
       }
       // Same first word (usually the merchant): "talabat pizza" ~ "talabat".
       final pastTokens = tokenize(past);
@@ -81,7 +116,7 @@ class LocalCategorySuggester implements CategorySuggester {
         );
       }
     }
-    return sameMerchant;
+    return (exact: null, sameMerchant: sameMerchant);
   }
 
   CategorySuggestion? _fromKeywords(String norm, List<String> tokens, List<Category> categories) {
@@ -133,6 +168,7 @@ class LocalCategorySuggester implements CategorySuggester {
       'chosen_category_id': chosenCategoryId,
       'suggested_category_id': suggestedCategoryId,
     });
+    _onChoiceRecorded?.call(); // retrain the model soon
   }
 }
 
