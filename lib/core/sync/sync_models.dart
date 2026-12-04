@@ -11,6 +11,7 @@ const syncedEntities = <String>[
   'goals',
   'goal_contributions',
   'category_feedback', // auto-categorisation learning (M1)
+  'category_models', // trained Naive Bayes model, download only (M1)
 ];
 
 /// One change waiting in the sync queue.

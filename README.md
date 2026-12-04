@@ -55,6 +55,8 @@ lib/
     ui/                     screens and widgets
   l10n/app_en.arb, app_ar.arb   all UI text (M4 owns; everyone adds strings)
 supabase/schema.sql         database schema + RLS (run in Supabase SQL Editor)
+supabase/migrations/        later database changes (run in order: 002, 003, …)
+supabase/functions/         Edge Functions (Naive Bayes training)
 test/                       unit + widget tests, same folders as lib/
 ```
 
@@ -130,7 +132,33 @@ to a queue. `SyncService` uploads the queue (oldest first) and downloads
 changes from other devices using `server_updated_at`. Conflicts:
 last-write-wins on `updated_at` (an older edit never overwrites a newer one).
 
-## 7. Packages added later (by owner)
+## 7. Auto-categorisation (M1)
+
+When the user types a note ("Uber to campus"), the app suggests a category.
+Order of checks, all on the phone so it works offline:
+
+1. **Exact history** — the user categorised this exact text before.
+2. **Naive Bayes model** — learned from the user's own choices
+   (used after 5+ choices, when at least 50% sure).
+3. **Same merchant** — same first word as an earlier choice.
+4. **Keyword rules** — `lib/features/categories/data/keyword_rules.dart`.
+
+M2: put `CategorySuggestionChip` under the note field and call
+`ref.read(categorySuggesterProvider).recordChoice(...)` when saving a
+transaction (see the example at the top of `category_suggestion_chip.dart`).
+
+The model is trained on Supabase by the Edge Function
+`supabase/functions/train-category-model` (a few seconds after the user saves
+choices), stored in `category_models`, and downloaded by sync. Deploy it with:
+
+```bash
+supabase functions deploy train-category-model --no-verify-jwt --use-api
+```
+
+Test the TypeScript model code (optional, needs Deno):
+`deno test supabase/functions/train-category-model/`
+
+## 7b. Packages added later (by owner)
 
 | Package | Owner | When |
 |---|---|---|

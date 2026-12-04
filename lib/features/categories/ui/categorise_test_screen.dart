@@ -31,6 +31,15 @@ class _CategoriseTestScreenState extends ConsumerState<CategoriseTestScreen> {
   String? _chosenId;
   CategorySuggestion? _suggestion;
   bool _busy = false;
+  bool _training = false;
+
+  Future<void> _train() async {
+    setState(() => _training = true);
+    final message = await ref.read(categoryModelTrainerProvider).trainNow();
+    if (!mounted) return;
+    setState(() => _training = false);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
+  }
 
   @override
   void dispose() {
@@ -68,6 +77,7 @@ class _CategoriseTestScreenState extends ConsumerState<CategoriseTestScreen> {
     final categories = ref.watch(pickableCategoriesProvider(_type)).valueOrNull ?? const <Category>[];
     final feedback = ref.watch(_feedbackRowsProvider).valueOrNull ?? const [];
     final names = {for (final c in categories) c.id: c.name};
+    final modelRow = ref.watch(categoryModelRowProvider).valueOrNull;
     final s = _suggestion;
 
     return Scaffold(
@@ -137,6 +147,8 @@ class _CategoriseTestScreenState extends ConsumerState<CategoriseTestScreen> {
             onPressed: _chosenId == null ? null : _save,
           ),
           const SizedBox(height: 24),
+          _ModelCard(row: modelRow, training: _training, onTrain: _train),
+          const SizedBox(height: 24),
           Text(
             'Saved choices (${feedback.length})',
             style: const TextStyle(fontWeight: FontWeight.w600),
@@ -153,6 +165,69 @@ class _CategoriseTestScreenState extends ConsumerState<CategoriseTestScreen> {
                 style: const TextStyle(color: AppColors.mint),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What the Naive Bayes model has learned, plus a "Train now" button.
+class _ModelCard extends StatelessWidget {
+  const _ModelCard({required this.row, required this.training, required this.onTrain});
+
+  final Map<String, dynamic>? row;
+  final bool training;
+  final VoidCallback onTrain;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final r = row;
+    final trainedOn = (r?['trained_on'] as num?)?.toInt() ?? 0;
+    final accuracy = r?['accuracy'] as num?;
+    final updated = DateTime.tryParse('${r?['updated_at']}')?.toLocal();
+
+    final String status;
+    if (r == null) {
+      status = 'No model yet. Save at least 5 choices, then tap "Train model now".';
+    } else if (trainedOn < 5) {
+      status = 'Learned from $trainedOn choices. Needs 5 before it is used.';
+    } else {
+      status = 'Learned from $trainedOn choices'
+          '${accuracy == null ? ' (accuracy shown from 10 choices)' : ' · accuracy ${(accuracy * 100).round()}%'}';
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.dividerTheme.color ?? AppColors.border),
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Row(
+            children: [
+              Icon(Icons.psychology_outlined, color: AppColors.mint),
+              SizedBox(width: 8),
+              Text('Naive Bayes model', style: TextStyle(fontWeight: FontWeight.w600)),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(status, style: const TextStyle(fontSize: 13)),
+          if (updated != null)
+            Text(
+              'Last trained ${TimeOfDay.fromDateTime(updated).format(context)}',
+              style: const TextStyle(fontSize: 12, color: AppColors.grey),
+            ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: training ? null : onTrain,
+            icon: training
+                ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                : const Icon(Icons.model_training),
+            label: Text(training ? 'Training…' : 'Train model now'),
+          ),
         ],
       ),
     );
