@@ -1,6 +1,9 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/router/routes.dart';
 import '../../../core/settings/settings_providers.dart';
 import '../../../core/sync/sync_models.dart';
 import '../../../core/sync/sync_providers.dart';
@@ -44,6 +47,20 @@ class ProfileScreen extends ConsumerWidget {
                 ref.read(localeProvider.notifier).state = Locale(v ? 'ar' : 'en'),
           ),
           const _SyncTile(),
+          if (kDebugMode)
+            ListTile(
+              leading: const Icon(Icons.science_outlined),
+              title: const Text('Offline test (developer)'),
+              subtitle: const Text('Only visible in debug builds'),
+              onTap: () => context.push(Routes.offlineTest),
+            ),
+          if (kDebugMode)
+            ListTile(
+              leading: const Icon(Icons.auto_awesome_outlined),
+              title: const Text('Categorisation test (developer)'),
+              subtitle: const Text('Only visible in debug builds'),
+              onTap: () => context.push(Routes.categoriseTest),
+            ),
           ListTile(
             leading: const Icon(Icons.logout),
             title: Text(t.signOut),

@@ -577,6 +577,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} changes waiting to upload'**
   String syncPending(int count);
+
+  /// No description provided for @suggestedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: {name}'**
+  String suggestedCategory(String name);
+
+  /// No description provided for @tapToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'tap to use'**
+  String get tapToUse;
 }
 
 class _AppLocalizationsDelegate

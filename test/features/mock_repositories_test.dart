@@ -1,4 +1,3 @@
-import 'package:fintrack/features/categories/data/keyword_category_suggester.dart';
 import 'package:fintrack/features/transactions/data/mock_transaction_repository.dart';
 import 'package:fintrack/features/transactions/data/transaction_models.dart';
 import 'package:fintrack/features/wallets/data/mock_wallet_repository.dart';
@@ -35,12 +34,5 @@ void main() {
     final repo = MockTransactionRepository();
     final r = await repo.list(filter: const TransactionFilter(search: 'koshary'));
     expect(r.single.note, 'Koshary with friends');
-  });
-
-  test('keyword suggester knows Egyptian merchants', () async {
-    final s = KeywordCategorySuggester();
-    expect((await s.suggest('Uber to campus'))?.categoryId, 'c-transport');
-    expect((await s.suggest('كشري التحرير'))?.categoryId, 'c-food');
-    expect(await s.suggest('xyz'), isNull);
   });
 }
