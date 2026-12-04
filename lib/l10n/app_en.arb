@@ -114,5 +114,18 @@
   "walletName": "Wallet name",
   "currentBalance": "Current balance",
   "continueLabel": "Continue",
-  "finishSetup": "Finish setup"
+  "finishSetup": "Finish setup",
+  "syncNow": "Sync now",
+  "syncSyncing": "Syncing…",
+  "syncOffline": "Offline: changes are saved on your phone and will sync later",
+  "syncError": "Sync problem: tap to try again",
+  "syncAllSaved": "All changes are saved to the cloud",
+  "syncPending": "{count} changes waiting to upload",
+  "@syncPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

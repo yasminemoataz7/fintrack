@@ -245,4 +245,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get finishSetup => 'Finish setup';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncSyncing => 'Syncing…';
+
+  @override
+  String get syncOffline =>
+      'Offline: changes are saved on your phone and will sync later';
+
+  @override
+  String get syncError => 'Sync problem: tap to try again';
+
+  @override
+  String get syncAllSaved => 'All changes are saved to the cloud';
+
+  @override
+  String syncPending(int count) {
+    return '$count changes waiting to upload';
+  }
 }

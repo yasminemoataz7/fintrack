@@ -73,5 +73,11 @@
   "walletName": "اسم المحفظة",
   "currentBalance": "الرصيد الحالي",
   "continueLabel": "متابعة",
-  "finishSetup": "إنهاء الإعداد"
+  "finishSetup": "إنهاء الإعداد",
+  "syncNow": "مزامنة الآن",
+  "syncSyncing": "جارٍ المزامنة…",
+  "syncOffline": "بدون إنترنت: التغييرات محفوظة على موبايلك وهتتزامن بعدين",
+  "syncError": "مشكلة في المزامنة: اضغط للمحاولة تاني",
+  "syncAllSaved": "كل التغييرات محفوظة على السحابة",
+  "syncPending": "{count} تغيير مستني الرفع"
 }

@@ -47,6 +47,7 @@ lib/
     validation/             shared validators (M2)
     widgets/                shared widgets (bottom nav, placeholders…)
     data/in_memory_table    helper for mock repositories
+    sync/                   offline database (Drift) + SyncService (M1)
     providers.dart          useMocksProvider, supabaseClientProvider
   features/<module>/
     data/                   models, repository interface, Supabase + mock implementations
@@ -93,19 +94,56 @@ test/                       unit + widget tests, same folders as lib/
 4. `ui/` — screens; add sub-routes under the Budgets branch in `app_router.dart`.
 5. Tests in `test/features/budgets/`.
 
-## 6. Packages added later (by owner)
+## 6. Offline-first data (M1) — how to use it in your module
+
+Data for these tables lives **on the phone first** and syncs to Supabase
+automatically: `wallets, categories, transactions, transfers,
+recurring_rules, budgets, goals, goal_contributions`.
+(Groups / split expenses stay online-only because they are shared.)
+
+In your repository, use a `SyncedTable` instead of calling Supabase:
+
+```dart
+final table = ref.watch(syncedTableProvider('transactions'));
+
+table.watchAll();               // Stream<List<Map>> — live, works offline
+await table.save(tx.toJson());  // insert or update (adds id + user_id)
+await table.delete(id);         // soft delete, synced as deleted_at
+```
+
+Rules:
+- `toJson()` must use the **Supabase column names** and JSON-safe values
+  (dates as ISO strings, not `DateTime`).
+- Don't set `updated_at` yourself — `save()` does it.
+- Show sync state with `syncStatusProvider` / `pendingChangesCountProvider`
+  (see the "Sync now" row on the Profile screen).
+
+If you change the Drift tables in `lib/core/sync/drift/app_database.dart`,
+regenerate the database code (the `--force-jit` flag is required):
+
+```bash
+dart run build_runner build --force-jit --delete-conflicting-outputs
+```
+
+How it works: `save()` writes to the local Drift database and adds the change
+to a queue. `SyncService` uploads the queue (oldest first) and downloads
+changes from other devices using `server_updated_at`. Conflicts:
+last-write-wins on `updated_at` (an older edit never overwrites a newer one).
+
+## 7. Packages added later (by owner)
 
 | Package | Owner | When |
 |---|---|---|
-| `drift`, `sqlite3_flutter_libs`, `build_runner`, `drift_dev` | M1 | Week 4 |
+| `drift`, `drift_flutter`, `build_runner`, `drift_dev` | M1 | Week 4 ✅ |
 | `fl_chart` | M5 | Week 3 |
 | `google_mlkit_text_recognition`, `image_picker` | M2 | Week 5 |
 | `flutter_local_notifications` | M3 | Week 5 |
 | `pdf`, `csv`, `share_plus` | M5 | Week 6 |
 
-## 7. Supabase setup (M1)
+## 8. Supabase setup (M1)
 
-1. Create the project, then run `supabase/schema.sql` in **SQL Editor**.
+1. Create the project, then run in **SQL Editor**, in this order:
+   `supabase/schema.sql`, then every file in `supabase/migrations/` (002, 003, 004…).
 2. **Authentication → Providers → Google**: enable and add the OAuth client.
 3. **Authentication → URL Configuration → Redirect URLs**: add
    `io.fintrack.app://login-callback`.
