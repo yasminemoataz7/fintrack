@@ -136,5 +136,151 @@
       }
     }
   },
-  "tapToUse": "tap to use"
+  "tapToUse": "tap to use",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "safeToSpendTitle": "Safe to spend today",
+  "safeToSpendDaysLeft": "{days, plural, =1{1 day until your allowance} other{{days} days until your allowance}}",
+  "@safeToSpendDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "safeToSpendOver": "You're over your allowance by {amount}",
+  "@safeToSpendOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "safeToSpendNoAllowance": "Add your allowance in Profile to see how much you can spend each day.",
+  "budgetsAttention": "{count, plural, =1{1 budget needs attention} other{{count} budgets need attention}}",
+  "@budgetsAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overallBudget": "Overall budget",
+  "categoryBudgets": "Category budgets",
+  "budgetSpentOf": "{spent} of {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetWarning": "{percent}% used · {amount} left",
+  "@budgetWarning": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Over by {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsEmptyTitle": "No budgets for this month yet",
+  "budgetsEmptyBody": "Set a monthly limit and we'll warn you at 80% and 100%.",
+  "setBudget": "Set a budget",
+  "addBudget": "Add budget",
+  "budgetsLoadError": "Couldn't load your budgets.",
+  "tryAgain": "Try again",
+  "newBudget": "New budget",
+  "editBudget": "Edit budget",
+  "budgetCategory": "Category",
+  "budgetLimit": "Monthly limit (EGP)",
+  "pickCategory": "Pick a category",
+  "save": "Save",
+  "delete": "Delete",
+  "budgetDuplicate": "This category already has a budget this month.",
+  "deletedCategory": "Deleted category",
+  "allCategoriesBudgeted": "Every category already has a budget this month.",
+  "cancel": "Cancel",
+  "deleteBudgetTitle": "Delete this budget?",
+  "deleteBudgetBody": "Your transactions stay; only the limit is removed.",
+  "budgetSaveError": "Couldn't save. Please try again.",
+  "extraIncomeTitle": "Extra income",
+  "extraIncomePending": "Not used yet · tap to choose",
+  "extraIncomeCounted": "Counted in safe-to-spend",
+  "extraIncomeToBudget": "Added to the {category} budget",
+  "@extraIncomeToBudget": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeFallbackName": "Income",
+  "incomeDecisionTitle": "How should we use {amount}?",
+  "@incomeDecisionTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeDecisionBody": "Extra income isn't counted anywhere until you choose.",
+  "incomeUseLabel": "Use this money for",
+  "incomeUseSafe": "Safe-to-spend (anything)",
+  "incomeUseBudget": "{category} budget",
+  "@incomeUseBudget": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeUsePick": "Choose how to use it",
+  "incomeOnlySafeEarlier": "This came in last month, so it can only go to safe-to-spend.",
+  "incomeNoBudgetsHint": "Set a category budget to put money toward it.",
+  "safeToSpendIncludesExtra": "Includes {amount} extra income",
+  "@safeToSpendIncludesExtra": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "safeToSpendPendingIncome": "{amount} extra income not counted yet",
+  "@safeToSpendPendingIncome": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetIncludesExtra": "+{amount} extra income",
+  "@budgetIncludesExtra": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

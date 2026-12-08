@@ -589,6 +589,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'tap to use'**
   String get tapToUse;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @safeToSpendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe to spend today'**
+  String get safeToSpendTitle;
+
+  /// No description provided for @safeToSpendDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day until your allowance} other{{days} days until your allowance}}'**
+  String safeToSpendDaysLeft(int days);
+
+  /// No description provided for @safeToSpendOver.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re over your allowance by {amount}'**
+  String safeToSpendOver(String amount);
+
+  /// No description provided for @safeToSpendNoAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your allowance in Profile to see how much you can spend each day.'**
+  String get safeToSpendNoAllowance;
+
+  /// No description provided for @budgetsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 budget needs attention} other{{count} budgets need attention}}'**
+  String budgetsAttention(int count);
+
+  /// No description provided for @overallBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall budget'**
+  String get overallBudget;
+
+  /// No description provided for @categoryBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Category budgets'**
+  String get categoryBudgets;
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @budgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String budgetLeft(String amount);
+
+  /// No description provided for @budgetWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% used · {amount} left'**
+  String budgetWarning(int percent, String amount);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String budgetOver(String amount);
+
+  /// No description provided for @budgetsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets for this month yet'**
+  String get budgetsEmptyTitle;
+
+  /// No description provided for @budgetsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly limit and we\'ll warn you at 80% and 100%.'**
+  String get budgetsEmptyBody;
+
+  /// No description provided for @setBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a budget'**
+  String get setBudget;
+
+  /// No description provided for @addBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add budget'**
+  String get addBudget;
+
+  /// No description provided for @budgetsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your budgets.'**
+  String get budgetsLoadError;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @newBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'New budget'**
+  String get newBudget;
+
+  /// No description provided for @editBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get editBudget;
+
+  /// No description provided for @budgetCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get budgetCategory;
+
+  /// No description provided for @budgetLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit (EGP)'**
+  String get budgetLimit;
+
+  /// No description provided for @pickCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category'**
+  String get pickCategory;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @budgetDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This category already has a budget this month.'**
+  String get budgetDuplicate;
+
+  /// No description provided for @deletedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted category'**
+  String get deletedCategory;
+
+  /// No description provided for @allCategoriesBudgeted.
+  ///
+  /// In en, this message translates to:
+  /// **'Every category already has a budget this month.'**
+  String get allCategoriesBudgeted;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @deleteBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this budget?'**
+  String get deleteBudgetTitle;
+
+  /// No description provided for @deleteBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your transactions stay; only the limit is removed.'**
+  String get deleteBudgetBody;
+
+  /// No description provided for @budgetSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Please try again.'**
+  String get budgetSaveError;
+
+  /// No description provided for @extraIncomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra income'**
+  String get extraIncomeTitle;
+
+  /// No description provided for @extraIncomePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used yet · tap to choose'**
+  String get extraIncomePending;
+
+  /// No description provided for @extraIncomeCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted in safe-to-spend'**
+  String get extraIncomeCounted;
+
+  /// No description provided for @extraIncomeToBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the {category} budget'**
+  String extraIncomeToBudget(String category);
+
+  /// No description provided for @incomeFallbackName.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get incomeFallbackName;
+
+  /// No description provided for @incomeDecisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How should we use {amount}?'**
+  String incomeDecisionTitle(String amount);
+
+  /// No description provided for @incomeDecisionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra income isn\'t counted anywhere until you choose.'**
+  String get incomeDecisionBody;
+
+  /// No description provided for @incomeUseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this money for'**
+  String get incomeUseLabel;
+
+  /// No description provided for @incomeUseSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe-to-spend (anything)'**
+  String get incomeUseSafe;
+
+  /// No description provided for @incomeUseBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} budget'**
+  String incomeUseBudget(String category);
+
+  /// No description provided for @incomeUsePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to use it'**
+  String get incomeUsePick;
+
+  /// No description provided for @incomeOnlySafeEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'This came in last month, so it can only go to safe-to-spend.'**
+  String get incomeOnlySafeEarlier;
+
+  /// No description provided for @incomeNoBudgetsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a category budget to put money toward it.'**
+  String get incomeNoBudgetsHint;
+
+  /// No description provided for @safeToSpendIncludesExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {amount} extra income'**
+  String safeToSpendIncludesExtra(String amount);
+
+  /// No description provided for @safeToSpendPendingIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} extra income not counted yet'**
+  String safeToSpendPendingIncome(String amount);
+
+  /// No description provided for @budgetIncludesExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} extra income'**
+  String budgetIncludesExtra(String amount);
 }
 
 class _AppLocalizationsDelegate

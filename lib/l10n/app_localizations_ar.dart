@@ -270,4 +270,197 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tapToUse => 'اضغط للاستخدام';
+
+  @override
+  String get previousMonth => 'الشهر اللي فات';
+
+  @override
+  String get nextMonth => 'الشهر الجاي';
+
+  @override
+  String get safeToSpendTitle => 'تقدر تصرف النهارده';
+
+  @override
+  String safeToSpendDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم على المصروف',
+      few: '$days أيام على المصروف',
+      two: 'يومين على المصروف',
+      one: 'يوم واحد على المصروف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String safeToSpendOver(String amount) {
+    return 'صرفت أكتر من مصروفك بـ $amount';
+  }
+
+  @override
+  String get safeToSpendNoAllowance =>
+      'ضيف مصروفك الشهري من البروفايل علشان تعرف تقدر تصرف قد إيه كل يوم.';
+
+  @override
+  String budgetsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ميزانية محتاجة انتباه',
+      few: '$count ميزانيات محتاجة انتباه',
+      two: 'ميزانيتين محتاجين انتباه',
+      one: 'ميزانية واحدة محتاجة انتباه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overallBudget => 'الميزانية الكلية';
+
+  @override
+  String get categoryBudgets => 'ميزانيات الفئات';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent من $limit';
+  }
+
+  @override
+  String budgetLeft(String amount) {
+    return 'فاضل $amount';
+  }
+
+  @override
+  String budgetWarning(int percent, String amount) {
+    return 'استخدمت $percent% · فاضل $amount';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return 'زيادة بـ $amount';
+  }
+
+  @override
+  String get budgetsEmptyTitle => 'مفيش ميزانيات للشهر ده لسه';
+
+  @override
+  String get budgetsEmptyBody => 'حط حد شهري وهننبهك عند ٨٠٪ و١٠٠٪.';
+
+  @override
+  String get setBudget => 'حط ميزانية';
+
+  @override
+  String get addBudget => 'إضافة ميزانية';
+
+  @override
+  String get budgetsLoadError => 'معرفناش نحمّل ميزانياتك.';
+
+  @override
+  String get tryAgain => 'حاول تاني';
+
+  @override
+  String get newBudget => 'ميزانية جديدة';
+
+  @override
+  String get editBudget => 'تعديل الميزانية';
+
+  @override
+  String get budgetCategory => 'الفئة';
+
+  @override
+  String get budgetLimit => 'الحد الشهري (ج.م)';
+
+  @override
+  String get pickCategory => 'اختار فئة';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get budgetDuplicate => 'الفئة دي ليها ميزانية الشهر ده بالفعل.';
+
+  @override
+  String get deletedCategory => 'فئة محذوفة';
+
+  @override
+  String get allCategoriesBudgeted => 'كل الفئات ليها ميزانية الشهر ده.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get deleteBudgetTitle => 'تمسح الميزانية دي؟';
+
+  @override
+  String get deleteBudgetBody =>
+      'معاملاتك هتفضل زي ما هي، الحد بس هو اللي هيتمسح.';
+
+  @override
+  String get budgetSaveError => 'ماقدرناش نحفظ. جرّب تاني.';
+
+  @override
+  String get extraIncomeTitle => 'دخل إضافي';
+
+  @override
+  String get extraIncomePending => 'لسه ما اتحددش · دوس عشان تختار';
+
+  @override
+  String get extraIncomeCounted => 'محسوب في المصروف الآمن';
+
+  @override
+  String extraIncomeToBudget(String category) {
+    return 'اتضاف لميزانية $category';
+  }
+
+  @override
+  String get incomeFallbackName => 'دخل';
+
+  @override
+  String incomeDecisionTitle(String amount) {
+    return 'نستخدم $amount في إيه؟';
+  }
+
+  @override
+  String get incomeDecisionBody =>
+      'الدخل الإضافي مش بيتحسب في أي حاجة لحد ما تختار.';
+
+  @override
+  String get incomeUseLabel => 'استخدم الفلوس دي في';
+
+  @override
+  String get incomeUseSafe => 'المصروف الآمن (أي حاجة)';
+
+  @override
+  String incomeUseBudget(String category) {
+    return 'ميزانية $category';
+  }
+
+  @override
+  String get incomeUsePick => 'اختار هتستخدمها إزاي';
+
+  @override
+  String get incomeOnlySafeEarlier =>
+      'الفلوس دي جت الشهر اللي فات، فممكن تروح للمصروف الآمن بس.';
+
+  @override
+  String get incomeNoBudgetsHint => 'حط ميزانية لفئة عشان تقدر تحط فيها فلوس.';
+
+  @override
+  String safeToSpendIncludesExtra(String amount) {
+    return 'شامل $amount دخل إضافي';
+  }
+
+  @override
+  String safeToSpendPendingIncome(String amount) {
+    return '$amount دخل إضافي لسه مش محسوب';
+  }
+
+  @override
+  String budgetIncludesExtra(String amount) {
+    return '+$amount دخل إضافي';
+  }
 }

@@ -274,4 +274,197 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tapToUse => 'tap to use';
+
+  @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get safeToSpendTitle => 'Safe to spend today';
+
+  @override
+  String safeToSpendDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days until your allowance',
+      one: '1 day until your allowance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String safeToSpendOver(String amount) {
+    return 'You\'re over your allowance by $amount';
+  }
+
+  @override
+  String get safeToSpendNoAllowance =>
+      'Add your allowance in Profile to see how much you can spend each day.';
+
+  @override
+  String budgetsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count budgets need attention',
+      one: '1 budget needs attention',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overallBudget => 'Overall budget';
+
+  @override
+  String get categoryBudgets => 'Category budgets';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String budgetLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String budgetWarning(int percent, String amount) {
+    return '$percent% used · $amount left';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get budgetsEmptyTitle => 'No budgets for this month yet';
+
+  @override
+  String get budgetsEmptyBody =>
+      'Set a monthly limit and we\'ll warn you at 80% and 100%.';
+
+  @override
+  String get setBudget => 'Set a budget';
+
+  @override
+  String get addBudget => 'Add budget';
+
+  @override
+  String get budgetsLoadError => 'Couldn\'t load your budgets.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get newBudget => 'New budget';
+
+  @override
+  String get editBudget => 'Edit budget';
+
+  @override
+  String get budgetCategory => 'Category';
+
+  @override
+  String get budgetLimit => 'Monthly limit (EGP)';
+
+  @override
+  String get pickCategory => 'Pick a category';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get budgetDuplicate =>
+      'This category already has a budget this month.';
+
+  @override
+  String get deletedCategory => 'Deleted category';
+
+  @override
+  String get allCategoriesBudgeted =>
+      'Every category already has a budget this month.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get deleteBudgetTitle => 'Delete this budget?';
+
+  @override
+  String get deleteBudgetBody =>
+      'Your transactions stay; only the limit is removed.';
+
+  @override
+  String get budgetSaveError => 'Couldn\'t save. Please try again.';
+
+  @override
+  String get extraIncomeTitle => 'Extra income';
+
+  @override
+  String get extraIncomePending => 'Not used yet · tap to choose';
+
+  @override
+  String get extraIncomeCounted => 'Counted in safe-to-spend';
+
+  @override
+  String extraIncomeToBudget(String category) {
+    return 'Added to the $category budget';
+  }
+
+  @override
+  String get incomeFallbackName => 'Income';
+
+  @override
+  String incomeDecisionTitle(String amount) {
+    return 'How should we use $amount?';
+  }
+
+  @override
+  String get incomeDecisionBody =>
+      'Extra income isn\'t counted anywhere until you choose.';
+
+  @override
+  String get incomeUseLabel => 'Use this money for';
+
+  @override
+  String get incomeUseSafe => 'Safe-to-spend (anything)';
+
+  @override
+  String incomeUseBudget(String category) {
+    return '$category budget';
+  }
+
+  @override
+  String get incomeUsePick => 'Choose how to use it';
+
+  @override
+  String get incomeOnlySafeEarlier =>
+      'This came in last month, so it can only go to safe-to-spend.';
+
+  @override
+  String get incomeNoBudgetsHint =>
+      'Set a category budget to put money toward it.';
+
+  @override
+  String safeToSpendIncludesExtra(String amount) {
+    return 'Includes $amount extra income';
+  }
+
+  @override
+  String safeToSpendPendingIncome(String amount) {
+    return '$amount extra income not counted yet';
+  }
+
+  @override
+  String budgetIncludesExtra(String amount) {
+    return '+$amount extra income';
+  }
 }
