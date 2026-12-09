@@ -9,6 +9,9 @@ abstract class BudgetRepository {
 
   Future<List<Budget>> getBudgets(DateTime month);
 
+  /// One budget (detail screen); emits null once it is deleted.
+  Stream<Budget?> watchBudget(String id);
+
   /// Insert a new budget; the repository gives it an id. Returns it.
   /// Throws [DuplicateBudgetException] if a budget already exists for the
   /// same category and month.

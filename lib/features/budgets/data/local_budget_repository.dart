@@ -23,6 +23,12 @@ class LocalBudgetRepository implements BudgetRepository {
   Future<List<Budget>> getBudgets(DateTime month) async =>
       _inMonth(await _budgets.getAll(), month);
 
+  @override
+  Stream<Budget?> watchBudget(String id) => _budgets.watchAll().map((rows) => rows
+      .where((r) => r['id'] == id && r['deleted_at'] == null)
+      .map(Budget.fromJson)
+      .firstOrNull);
+
   /// Empty id → SyncedTable generates a uuid.
   @override
   Future<Budget> addBudget(Budget budget) => _save(budget.copyWith(id: ''));

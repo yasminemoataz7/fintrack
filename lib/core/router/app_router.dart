@@ -10,6 +10,7 @@ import '../../features/auth/ui/reset_password_screen.dart';
 import '../../features/auth/ui/sign_up_screen.dart';
 import '../../features/auth/ui/splash_screen.dart';
 import '../../features/auth/ui/welcome_screen.dart';
+import '../../features/budgets/ui/budget_detail_screen.dart';
 import '../../features/budgets/ui/budgets_screen.dart';
 import '../../features/categories/ui/categorise_test_screen.dart';
 import '../../features/groups/ui/groups_screen.dart';
@@ -85,7 +86,17 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(path: Routes.home, builder: (_, __) => const HomeScreen()),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.budgets, builder: (_, __) => const BudgetsScreen()),
+            GoRoute(
+              path: Routes.budgets,
+              builder: (_, __) => const BudgetsScreen(),
+              routes: [
+                GoRoute(
+                  path: ':budgetId',
+                  builder: (_, state) =>
+                      BudgetDetailScreen(budgetId: state.pathParameters['budgetId']!),
+                ),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: Routes.groups, builder: (_, __) => const GroupsScreen()),

@@ -8,18 +8,21 @@ import '../data/budget_models.dart';
 import '../logic/budget_calculator.dart';
 import '../logic/budget_providers.dart';
 import 'budget_icons.dart';
+import 'budget_widgets.dart';
 
 /// Opens the add / edit budget sheet for the month in [overview].
 Future<void> showBudgetEditor(
   BuildContext context, {
   required BudgetOverview overview,
   Budget? existing,
+  bool allowDelete = true,
 }) =>
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => BudgetEditorSheet(overview: overview, existing: existing),
+      builder: (_) =>
+          BudgetEditorSheet(overview: overview, existing: existing, allowDelete: allowDelete),
     );
 
 /// Value used in the category dropdown for the overall budget
@@ -27,12 +30,20 @@ Future<void> showBudgetEditor(
 const _overallKey = '__overall__';
 
 class BudgetEditorSheet extends ConsumerStatefulWidget {
-  const BudgetEditorSheet({super.key, required this.overview, this.existing});
+  const BudgetEditorSheet({
+    super.key,
+    required this.overview,
+    this.existing,
+    this.allowDelete = true,
+  });
 
   final BudgetOverview overview;
 
   /// Null = new budget.
   final Budget? existing;
+
+  /// False when the caller has its own Delete (the detail screen).
+  final bool allowDelete;
 
   @override
   ConsumerState<BudgetEditorSheet> createState() => _BudgetEditorSheetState();
@@ -96,28 +107,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
 
   /// Ask first, then delete (SQFLite lab, step 4).
   Future<void> _delete() async {
-    final t = AppLocalizations.of(context);
-    final confirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(t.deleteBudgetTitle),
-        content: Text(t.deleteBudgetBody),
-        actions: [
-          TextButton(
-            key: const Key('budget-delete-cancel'),
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(t.cancel),
-          ),
-          TextButton(
-            key: const Key('budget-delete-confirm'),
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            style: TextButton.styleFrom(foregroundColor: Theme.of(dialogContext).colorScheme.error),
-            child: Text(t.delete),
-          ),
-        ],
-      ),
-    );
-    if (confirmed != true || !mounted) return;
+    if (!await confirmDeleteBudget(context) || !mounted) return;
     await _run(() => ref.read(budgetRepositoryProvider).deleteBudget(widget.existing!.id));
   }
 
@@ -205,7 +195,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
                 onPressed: _busy ? null : _save,
                 child: Text(t.save),
               ),
-            if (!_isNew) ...[
+            if (!_isNew && widget.allowDelete) ...[
               const SizedBox(height: 8),
               TextButton.icon(
                 key: const Key('budget-delete'),

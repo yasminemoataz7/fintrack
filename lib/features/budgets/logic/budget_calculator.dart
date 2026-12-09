@@ -246,6 +246,7 @@ class BudgetOverview {
     required this.categoriesById,
     required this.availableCategories,
     this.extraIncome = const [],
+    this.monthExtraIncome = const [],
   });
 
   final DateTime month;
@@ -266,6 +267,10 @@ class BudgetOverview {
   /// Current month only: extra income since the allowance (or since the 1st
   /// if the allowance day is unknown), undecided first.
   final List<ExtraIncome> extraIncome;
+
+  /// All extra income that arrived in [month], with decisions (the detail
+  /// screen shows what was put toward each budget).
+  final List<ExtraIncome> monthExtraIncome;
 
   int get pendingIncomeCount => extraIncome.where((e) => e.isPending).length;
 
@@ -299,13 +304,14 @@ BudgetOverview buildOverview({
   final monthStart = monthOf(month);
 
   // Income put toward a category counts in the budget of the income's month.
-  final boosts = extraByCategory(extraIncomeIn(
+  final monthExtra = extraIncomeIn(
     monthTxns,
     from: monthStart,
     to: DateTime(monthStart.year, monthStart.month + 1).subtract(const Duration(microseconds: 1)),
     allowanceCategoryIds: allowanceIds,
     allocations: allocations,
-  ));
+  );
+  final boosts = extraByCategory(monthExtra);
 
   // What the current-month screen lists and safe-to-spend uses.
   final extraNow = isCurrent
@@ -349,5 +355,106 @@ BudgetOverview buildOverview({
     categoriesById: {for (final c in [...incomeCategories, ...expenseCategories]) c.id: c},
     availableCategories: expenseCategories.where((c) => !budgeted.contains(c.id)).toList(),
     extraIncome: extraNow,
+    monthExtraIncome: monthExtra,
+  );
+}
+
+/// How fast a budget is being used up this month.
+class BudgetPace {
+  const BudgetPace({
+    required this.perDay,
+    required this.daysLeft,
+    required this.projected,
+    required this.willGoOver,
+  });
+
+  /// What can still be spent per day without going over (0 when nothing is left).
+  final double perDay;
+
+  /// Days left in the month, today included.
+  final int daysLeft;
+
+  /// Spending by the end of the month if the student keeps the same daily pace.
+  final double projected;
+
+  /// Not over yet, but on track to be.
+  final bool willGoOver;
+}
+
+/// perDay    = max(remaining, 0) / days left in the month (today included)
+/// projected = spent so far / days so far × days in the month
+/// Only for the current month; null otherwise.
+BudgetPace? paceFor(BudgetProgress p, DateTime now) {
+  final month = monthOf(p.budget.month);
+  if (monthOf(now) != month) return null;
+  final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
+  final daysLeft = daysInMonth - now.day + 1;
+  final projected = _cents(p.spent / now.day * daysInMonth);
+  return BudgetPace(
+    perDay: _cents(max(p.remaining, 0) / daysLeft),
+    daysLeft: daysLeft,
+    projected: projected,
+    willGoOver: p.status != BudgetStatus.exceeded && projected > p.limit,
+  );
+}
+
+/// Everything the budget detail screen shows.
+class BudgetDetail {
+  const BudgetDetail({
+    required this.overview,
+    required this.progress,
+    required this.transactions,
+    required this.extraIncome,
+    required this.pace,
+  });
+
+  /// The month's overview (names, icons, and what the edit sheet needs).
+  final BudgetOverview overview;
+  final BudgetProgress progress;
+
+  /// Expenses counted against this budget, newest first.
+  final List<AppTransaction> transactions;
+
+  /// Extra income the student put toward this budget.
+  final List<ExtraIncome> extraIncome;
+
+  /// Current month only.
+  final BudgetPace? pace;
+
+  Budget get budget => progress.budget;
+  Category? get category => overview.categoriesById[budget.categoryId];
+}
+
+BudgetDetail buildBudgetDetail({
+  required BudgetOverview overview,
+  required Budget budget,
+  required List<AppTransaction> monthTxns,
+  required DateTime now,
+}) {
+  // Normally already in the overview; computed here if its stream is a step behind.
+  final progress = [if (overview.overall != null) overview.overall!, ...overview.categoryBudgets]
+          .where((p) => p.budget.id == budget.id)
+          .firstOrNull ??
+      progressFor(budget, monthTxns);
+
+  final start = monthOf(budget.month);
+  final end = DateTime(start.year, start.month + 1);
+  final txns = monthTxns
+      .where((t) =>
+          t.type == EntryType.expense &&
+          !t.occurredAt.isBefore(start) &&
+          t.occurredAt.isBefore(end) &&
+          (budget.isOverall || t.categoryId == budget.categoryId))
+      .toList()
+    ..sort((a, b) => b.occurredAt.compareTo(a.occurredAt));
+
+  return BudgetDetail(
+    overview: overview,
+    progress: progress,
+    transactions: txns,
+    extraIncome: budget.isOverall
+        ? const []
+        : overview.monthExtraIncome.where((e) => e.categoryId == budget.categoryId).toList(),
+    pace: paceFor(progress, now),
   );
 }

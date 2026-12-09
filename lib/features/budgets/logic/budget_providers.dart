@@ -41,6 +41,11 @@ final budgetsProvider = StreamProvider.family<List<Budget>, DateTime>(
   (ref, month) => ref.watch(budgetRepositoryProvider).watchBudgets(monthOf(month)),
 );
 
+/// One budget by id; null once deleted.
+final budgetProvider = StreamProvider.family<Budget?, String>(
+  (ref, id) => ref.watch(budgetRepositoryProvider).watchBudget(id),
+);
+
 /// Everything the Budgets screen needs for [month], combined from budgets
 /// (M3), extra-income decisions (M3), transactions (M2), categories and the
 /// profile (M1).
@@ -92,6 +97,29 @@ final budgetOverviewProvider =
   ));
 });
 
+/// The detail screen for one budget: its month's overview plus the
+/// transactions behind it. Data(null) = the budget no longer exists.
+final budgetDetailProvider = Provider.family<AsyncValue<BudgetDetail?>, String>((ref, id) {
+  final budget = ref.watch(budgetProvider(id));
+  if (budget.hasError) return AsyncError(budget.error!, budget.stackTrace ?? StackTrace.current);
+  if (!budget.hasValue) return const AsyncLoading();
+  final b = budget.requireValue;
+  if (b == null) return const AsyncData(null);
+
+  // Same sources as the overview, so both screens always agree.
+  final overview = ref.watch(budgetOverviewProvider(b.month));
+  final txns = ref.watch(monthTransactionsProvider(b.month));
+  if (overview.hasError) return AsyncError(overview.error!, overview.stackTrace ?? StackTrace.current);
+  if (!overview.hasValue || !txns.hasValue) return const AsyncLoading();
+
+  return AsyncData(buildBudgetDetail(
+    overview: overview.requireValue,
+    budget: b,
+    monthTxns: txns.requireValue,
+    now: ref.watch(budgetClockProvider)(),
+  ));
+});
+
 /// Reloads the screen's data after an error. The profile is not reloaded on
 /// purpose: that would send the router back to the splash screen.
 void retryBudgetOverview(WidgetRef ref) {
@@ -99,4 +127,5 @@ void retryBudgetOverview(WidgetRef ref) {
   ref.invalidate(monthTransactionsProvider);
   ref.invalidate(pickableCategoriesProvider);
   ref.invalidate(incomeAllocationsProvider);
+  ref.invalidate(budgetProvider);
 }

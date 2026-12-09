@@ -1,105 +1,10 @@
-import 'dart:async';
-
-import 'package:fintrack/core/providers.dart';
-import 'package:fintrack/core/theme/app_theme.dart';
-import 'package:fintrack/features/auth/data/auth_models.dart';
-import 'package:fintrack/features/auth/data/auth_service.dart';
-import 'package:fintrack/features/auth/data/mock_auth_service.dart';
-import 'package:fintrack/features/auth/logic/auth_providers.dart';
-import 'package:fintrack/features/budgets/data/budget_models.dart';
 import 'package:fintrack/features/budgets/data/income_allocation_models.dart';
-import 'package:fintrack/features/budgets/data/mock_income_allocation_repository.dart';
 import 'package:fintrack/features/budgets/data/mock_budget_repository.dart';
-import 'package:fintrack/features/budgets/logic/budget_providers.dart';
-import 'package:fintrack/features/budgets/ui/budgets_screen.dart';
-import 'package:fintrack/features/transactions/data/mock_transaction_repository.dart';
-import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
-import 'package:fintrack/l10n/app_localizations.dart';
+import 'package:fintrack/features/budgets/data/mock_income_allocation_repository.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Pinned "today". Mock transactions are all in December 2026, spending
-/// 2830 EGP: food 180, groceries 320, transport 60, mobile 150, rent 2000,
-/// education 120. Extra income: tutoring 500 on Dec 21 (undecided).
-/// Mock profile: allowance 3000 on day 1.
-final now = DateTime(2026, 12, 25, 12);
-
-/// Fails the first time it is watched, then works (for "Try again").
-class FlakyBudgetRepository extends MockBudgetRepository {
-  FlakyBudgetRepository() : super(now: now);
-  int watches = 0;
-
-  @override
-  Stream<List<Budget>> watchBudgets(DateTime month) {
-    watches++;
-    if (watches == 1) return Stream.error(Exception('network down'));
-    return super.watchBudgets(month);
-  }
-}
-
-/// Never emits (for the loading state).
-class SlowBudgetRepository extends MockBudgetRepository {
-  SlowBudgetRepository() : super(seed: false);
-  final _never = StreamController<List<Budget>>();
-
-  @override
-  Stream<List<Budget>> watchBudgets(DateTime month) => _never.stream;
-}
-
-/// A tall portrait phone (tall so every tile is built without scrolling).
-const phone = Size(360, 2000);
-
-/// A phone in landscape / small tablet: wider than the 600 px breakpoint.
-const landscape = Size(900, 1200);
-
-Future<void> pumpScreen(
-  WidgetTester tester, {
-  MockBudgetRepository? budgets,
-  ProfileRepository? profiles,
-  MockIncomeAllocationRepository? allocations,
-  Locale locale = const Locale('en'),
-  bool settle = true,
-  Size logicalSize = phone,
-}) async {
-  tester.view.devicePixelRatio = 3;
-  tester.view.physicalSize = logicalSize * 3;
-  addTearDown(tester.view.reset);
-
-  await tester.pumpWidget(ProviderScope(
-    overrides: [
-      useMocksProvider.overrideWithValue(true),
-      budgetClockProvider.overrideWithValue(() => now),
-      transactionRepositoryProvider.overrideWithValue(MockTransactionRepository(now: now)),
-      budgetRepositoryProvider.overrideWithValue(budgets ?? MockBudgetRepository(now: now)),
-      if (profiles != null) profileRepositoryProvider.overrideWithValue(profiles),
-      if (allocations != null) incomeAllocationRepositoryProvider.overrideWithValue(allocations),
-    ],
-    child: MaterialApp(
-      theme: AppTheme.light,
-      locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      home: const BudgetsScreen(),
-    ),
-  ));
-  if (settle) await tester.pumpAndSettle();
-}
-
-/// Profile without allowance info (e.g. skipped / older account).
-class NoAllowanceProfiles extends MockProfileRepository {
-  @override
-  Future<Profile?> getMyProfile() async =>
-      Profile(id: MockAuthService.demoUser.id, onboardingDone: true);
-}
-
-Finder tile(String id) => find.byKey(Key('budget-tile-$id'));
+import 'budget_test_app.dart';
 
 final tutoring = find.byKey(const Key('extra-income-t-tutor'));
 
@@ -150,43 +55,50 @@ void main() {
       expect(y['b-food']! < y['b-transport']!, isTrue);
     });
 
-    testWidgets('edit a budget limit', (tester) async {
-      final repo = MockBudgetRepository(now: now);
-      await pumpScreen(tester, budgets: repo);
+    testWidgets('tapping a category budget opens its detail screen', (tester) async {
+      await pumpScreen(tester);
+      await tester.tap(tile('b-groceries'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('budget-detail-summary')), findsOneWidget);
+      expect(find.text('Carrefour'), findsOneWidget);
+    });
 
-      await tester.tap(tile('b-mobile'));
+    testWidgets('edit the overall budget in the sheet', (tester) async {
+      await pumpScreen(tester);
+
+      await tester.tap(tile('b-overall'));
       await tester.pumpAndSettle();
       expect(find.text('Edit budget'), findsOneWidget);
-      await tester.enterText(find.byKey(const Key('budget-limit')), '200');
+      await tester.enterText(find.byKey(const Key('budget-limit')), '4000');
       await tester.tap(find.byKey(const Key('budget-save')));
       await tester.pumpAndSettle();
 
       expect(find.text('Edit budget'), findsNothing);
-      expect(find.text('EGP 50.00 left'), findsOneWidget); // 150 / 200
-      expect(find.text('2 budgets need attention'), findsOneWidget);
+      expect(find.text('EGP 1,170.00 left'), findsOneWidget); // 2830 / 4000
+      expect(find.text('2 budgets need attention'), findsOneWidget); // overall now ok
     });
 
     testWidgets('delete asks first; confirm removes the budget', (tester) async {
       await pumpScreen(tester);
-      await tester.tap(tile('b-food'));
+      await tester.tap(tile('b-overall'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('budget-delete')));
       await tester.pumpAndSettle();
 
       expect(find.text('Delete this budget?'), findsOneWidget);
-      expect(tile('b-food'), findsOneWidget); // nothing deleted yet
+      expect(tile('b-overall'), findsOneWidget); // nothing deleted yet
 
       await tester.tap(find.byKey(const Key('budget-delete-confirm')));
       await tester.pumpAndSettle();
       expect(find.text('Delete this budget?'), findsNothing);
       expect(find.text('Edit budget'), findsNothing);
-      expect(tile('b-food'), findsNothing);
+      expect(tile('b-overall'), findsNothing);
     });
 
     testWidgets('cancelling the delete dialog keeps the budget', (tester) async {
       final repo = MockBudgetRepository(now: now);
       await pumpScreen(tester, budgets: repo);
-      await tester.tap(tile('b-food'));
+      await tester.tap(tile('b-overall'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('budget-delete')));
       await tester.pumpAndSettle();

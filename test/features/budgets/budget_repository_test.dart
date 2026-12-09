@@ -75,6 +75,23 @@ void contractTests(String name, BudgetRepository Function() create) {
       );
     });
 
+    test('watchBudget emits the budget, its edits, then null once deleted', () async {
+      final saved =
+          await repo.addBudget(Budget(id: '', categoryId: 'c-food', month: dec, limitAmount: 600));
+      final seen = <double?>[];
+      final sub = repo.watchBudget(saved.id).listen((b) => seen.add(b?.limitAmount));
+      await pumpEventQueue();
+      await repo.updateBudget(saved.copyWith(limitAmount: 700));
+      await pumpEventQueue();
+      await repo.deleteBudget(saved.id);
+      await pumpEventQueue();
+      await sub.cancel();
+      expect(seen.first, 600);
+      expect(seen, contains(700));
+      expect(seen.last, isNull);
+      expect(await repo.watchBudget('missing').first, isNull);
+    });
+
     test('delete removes it and watch emits the change', () async {
       final saved =
           await repo.addBudget(Budget(id: '', categoryId: 'c-food', month: dec, limitAmount: 600));

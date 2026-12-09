@@ -341,4 +341,94 @@ void main() {
       });
     });
   });
+
+  group('paceFor (detail screen)', () {
+    final dec25 = DateTime(2026, 12, 25, 12);
+    BudgetProgress progress(double limit, double spent) =>
+        BudgetProgress(budget: budget('b', 'c-food', limit), spent: spent);
+
+    test('per day = remaining / days left in the month, today included', () {
+      final pace = paceFor(progress(350, 320), dec25)!;
+      expect(pace.daysLeft, 7); // Dec 25..31
+      expect(pace.perDay, 4.29); // 30 / 7
+    });
+
+    test('projection: same daily pace until the end of the month', () {
+      final pace = paceFor(progress(350, 320), dec25)!;
+      expect(pace.projected, 396.8); // 320 / 25 × 31
+      expect(pace.willGoOver, isTrue);
+      expect(paceFor(progress(600, 180), dec25)!.willGoOver, isFalse); // ~223
+    });
+
+    test('already over → 0 per day, no "will go over"', () {
+      final pace = paceFor(progress(120, 150), dec25)!;
+      expect(pace.perDay, 0);
+      expect(pace.willGoOver, isFalse);
+    });
+
+    test('last day of the month → 1 day left', () {
+      expect(paceFor(progress(100, 40), DateTime(2026, 12, 31, 9))!.daysLeft, 1);
+    });
+
+    test('other months → no pace', () {
+      expect(paceFor(progress(100, 40), DateTime(2027, 1, 2)), isNull);
+    });
+  });
+
+  group('buildBudgetDetail', () {
+    final expense = defaultCategories.where((c) => c.type == EntryType.expense).toList();
+    final incomeCats = defaultCategories.where((c) => c.type == EntryType.income).toList();
+    final txns = [
+      tx('old', DateTime(2026, 12, 2), 40, category: 'c-food'),
+      tx('new', DateTime(2026, 12, 9), 60, category: 'c-food'),
+      tx('bus', DateTime(2026, 12, 5), 30, category: 'c-transport'),
+      tx('nov', DateTime(2026, 11, 28), 99, category: 'c-food'),
+      income('tutor', DateTime(2026, 12, 4), 200),
+      income('gift', DateTime(2026, 12, 6), 50, category: 'c-gift'),
+    ];
+    final food = budget('food', 'c-food', 300);
+    final overall = budget('overall', null, 1000);
+
+    BudgetDetail detailFor(Budget b) {
+      final overview = buildOverview(
+        month: DateTime(2026, 12),
+        now: DateTime(2026, 12, 10),
+        budgets: [overall, food],
+        monthTxns: txns,
+        periodTxns: txns,
+        expenseCategories: expense,
+        incomeCategories: incomeCats,
+        allocations: [toCategory('tutor', 'c-food'), toSafe('gift')],
+        monthlyAllowance: 3000,
+        allowanceDay: 1,
+      );
+      return buildBudgetDetail(overview: overview, budget: b, monthTxns: txns, now: DateTime(2026, 12, 10));
+    }
+
+    test("only this category's expenses in its month, newest first", () {
+      final d = detailFor(food);
+      expect(d.transactions.map((t) => t.id), ['new', 'old']);
+      expect(d.progress.spent, 100);
+      expect(d.category!.name, 'Food & Drinks');
+    });
+
+    test('extra income put toward this category, and the raised limit', () {
+      final d = detailFor(food);
+      expect(d.extraIncome.map((e) => e.transaction.id), ['tutor']);
+      expect(d.progress.limit, 500); // 300 + 200
+    });
+
+    test('overall budget: every expense, no extra income', () {
+      final d = detailFor(overall);
+      expect(d.transactions.map((t) => t.id), ['new', 'bus', 'old']);
+      expect(d.extraIncome, isEmpty);
+    });
+
+    test("works even if the overview doesn't have the budget yet", () {
+      final d = detailFor(budget('groc', 'c-groceries', 100));
+      expect(d.progress.spent, 0);
+      expect(d.transactions, isEmpty);
+      expect(d.pace!.perDay, 4.55); // 100 / 22 days (Dec 10..31)
+    });
+  });
 }

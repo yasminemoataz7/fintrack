@@ -130,5 +130,15 @@
   "incomeNoBudgetsHint": "حط ميزانية لفئة عشان تقدر تحط فيها فلوس.",
   "safeToSpendIncludesExtra": "شامل {amount} دخل إضافي",
   "safeToSpendPendingIncome": "{amount} دخل إضافي لسه مش محسوب",
-  "budgetIncludesExtra": "+{amount} دخل إضافي"
+  "budgetIncludesExtra": "+{amount} دخل إضافي",
+  "budgetDetailOf": "من {limit}",
+  "budgetDetailWarning": "استخدمت {percent}% من الميزانية دي.",
+  "budgetDetailOver": "عديت الميزانية دي بـ {amount}.",
+  "budgetPacePerDay": "{amount} في اليوم {days, plural, =1{النهارده بس} =2{لمدة يومين} few{لمدة {days} أيام} other{لمدة {days} يوم}}",
+  "budgetPaceNone": "مفيش فلوس فاضلة هنا الشهر ده.",
+  "budgetPaceWillExceed": "لو كملت بنفس المعدل هتعدي الميزانية قبل آخر الشهر.",
+  "budgetTransactions": "المعاملات",
+  "budgetNoTransactions": "مفيش مصاريف في الميزانية دي لسه.",
+  "budgetNotFound": "الميزانية دي مبقتش موجودة.",
+  "backToBudgets": "ارجع للميزانيات"
 }

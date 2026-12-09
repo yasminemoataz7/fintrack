@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../../../l10n/app_localizations.dart';
@@ -9,6 +11,7 @@ import '../logic/budget_calculator.dart';
 import '../logic/budget_providers.dart';
 import 'budget_editor_sheet.dart';
 import 'budget_icons.dart';
+import 'budget_widgets.dart';
 import 'income_decision_sheet.dart';
 
 /// Budgets tab (M3): safe-to-spend, overall budget and category budgets for
@@ -62,7 +65,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
           Expanded(
             child: overview.when(
               loading: () => const Center(child: CircularProgressIndicator()),
-              error: (e, _) => _ErrorState(onRetry: () => retryBudgetOverview(ref)),
+              error: (e, _) => BudgetsErrorView(onRetry: () => retryBudgetOverview(ref)),
               data: (o) => _OverviewList(overview: o),
             ),
           ),
@@ -166,7 +169,7 @@ class _OverviewList extends StatelessWidget {
           progress: p,
           title: o.categoriesById[p.budget.categoryId]?.name ?? t.deletedCategory,
           icon: budgetIconFor(o.categoriesById[p.budget.categoryId]?.icon),
-          onTap: () => showBudgetEditor(context, overview: o, existing: p.budget),
+          onTap: () => context.push(Routes.budgetDetail(p.budget.id)),
         ),
         const SizedBox(height: 8),
       ],
@@ -343,16 +346,10 @@ class _BudgetTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
-    final scheme = Theme.of(context).colorScheme;
     final p = progress;
     String egp(num v) => formatEgp(v, locale: locale);
 
-    final (color, status) = switch (p.status) {
-      BudgetStatus.ok => (AppColors.mint, t.budgetLeft(egp(p.remaining))),
-      BudgetStatus.warning =>
-        (AppColors.amber, t.budgetWarning((p.ratio * 100).floor(), egp(p.remaining))),
-      BudgetStatus.exceeded => (scheme.error, t.budgetOver(egp(-p.remaining))),
-    };
+    final (color, status) = budgetStatusLook(context, p);
 
     return Card(
       key: Key('budget-tile-${p.budget.id}'),
@@ -446,33 +443,3 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-class _ErrorState extends StatelessWidget {
-  const _ErrorState({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    return Center(
-      key: const Key('budgets-error'),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.cloud_off_outlined, size: 48, color: Theme.of(context).colorScheme.error),
-            const SizedBox(height: 12),
-            Text(t.budgetsLoadError, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            OutlinedButton(
-              key: const Key('budgets-retry'),
-              onPressed: onRetry,
-              child: Text(t.tryAgain),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

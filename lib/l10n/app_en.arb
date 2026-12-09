@@ -282,5 +282,46 @@
         "type": "String"
       }
     }
-  }
+  },
+  "budgetDetailOf": "of {limit}",
+  "@budgetDetailOf": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDetailWarning": "You've used {percent}% of this budget.",
+  "@budgetDetailWarning": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetDetailOver": "You're over this budget by {amount}.",
+  "@budgetDetailOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPacePerDay": "{amount} a day {days, plural, =1{for today} other{for the next {days} days}}",
+  "@budgetPacePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetPaceNone": "Nothing left to spend here this month.",
+  "budgetPaceWillExceed": "At this pace you'll go over by the end of the month.",
+  "budgetTransactions": "Transactions",
+  "budgetNoTransactions": "No spending in this budget yet.",
+  "budgetNotFound": "This budget doesn't exist anymore.",
+  "backToBudgets": "Back to budgets"
 }

@@ -13,6 +13,7 @@ class Routes {
   // Bottom navigation tabs
   static const home = '/home';
   static const budgets = '/budgets';
+  static String budgetDetail(String budgetId) => '$budgets/$budgetId';
   static const groups = '/groups';
   static const reports = '/reports';
   static const profile = '/profile';

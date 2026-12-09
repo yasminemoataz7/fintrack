@@ -883,6 +883,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'+{amount} extra income'**
   String budgetIncludesExtra(String amount);
+
+  /// No description provided for @budgetDetailOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {limit}'**
+  String budgetDetailOf(String limit);
+
+  /// No description provided for @budgetDetailWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used {percent}% of this budget.'**
+  String budgetDetailWarning(int percent);
+
+  /// No description provided for @budgetDetailOver.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re over this budget by {amount}.'**
+  String budgetDetailOver(String amount);
+
+  /// No description provided for @budgetPacePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day {days, plural, =1{for today} other{for the next {days} days}}'**
+  String budgetPacePerDay(String amount, int days);
+
+  /// No description provided for @budgetPaceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to spend here this month.'**
+  String get budgetPaceNone;
+
+  /// No description provided for @budgetPaceWillExceed.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace you\'ll go over by the end of the month.'**
+  String get budgetPaceWillExceed;
+
+  /// No description provided for @budgetTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get budgetTransactions;
+
+  /// No description provided for @budgetNoTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending in this budget yet.'**
+  String get budgetNoTransactions;
+
+  /// No description provided for @budgetNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This budget doesn\'t exist anymore.'**
+  String get budgetNotFound;
+
+  /// No description provided for @backToBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to budgets'**
+  String get backToBudgets;
 }
 
 class _AppLocalizationsDelegate

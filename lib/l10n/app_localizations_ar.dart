@@ -463,4 +463,51 @@ class AppLocalizationsAr extends AppLocalizations {
   String budgetIncludesExtra(String amount) {
     return '+$amount دخل إضافي';
   }
+
+  @override
+  String budgetDetailOf(String limit) {
+    return 'من $limit';
+  }
+
+  @override
+  String budgetDetailWarning(int percent) {
+    return 'استخدمت $percent% من الميزانية دي.';
+  }
+
+  @override
+  String budgetDetailOver(String amount) {
+    return 'عديت الميزانية دي بـ $amount.';
+  }
+
+  @override
+  String budgetPacePerDay(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'لمدة $days يوم',
+      few: 'لمدة $days أيام',
+      two: 'لمدة يومين',
+      one: 'النهارده بس',
+    );
+    return '$amount في اليوم $_temp0';
+  }
+
+  @override
+  String get budgetPaceNone => 'مفيش فلوس فاضلة هنا الشهر ده.';
+
+  @override
+  String get budgetPaceWillExceed =>
+      'لو كملت بنفس المعدل هتعدي الميزانية قبل آخر الشهر.';
+
+  @override
+  String get budgetTransactions => 'المعاملات';
+
+  @override
+  String get budgetNoTransactions => 'مفيش مصاريف في الميزانية دي لسه.';
+
+  @override
+  String get budgetNotFound => 'الميزانية دي مبقتش موجودة.';
+
+  @override
+  String get backToBudgets => 'ارجع للميزانيات';
 }

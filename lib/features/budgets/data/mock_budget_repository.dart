@@ -34,6 +34,10 @@ class MockBudgetRepository implements BudgetRepository {
   @override
   Future<List<Budget>> getBudgets(DateTime month) async => _inMonth(_table.rows, month);
 
+  @override
+  Stream<Budget?> watchBudget(String id) =>
+      _table.watch().map((all) => all.where((b) => b.id == id).firstOrNull);
+
   /// Store the month as day 1, like the database does.
   Budget _normalised(Budget b, String id) =>
       Budget(id: id, categoryId: b.categoryId, month: monthOf(b.month), limitAmount: b.limitAmount);

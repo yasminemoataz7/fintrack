@@ -467,4 +467,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String budgetIncludesExtra(String amount) {
     return '+$amount extra income';
   }
+
+  @override
+  String budgetDetailOf(String limit) {
+    return 'of $limit';
+  }
+
+  @override
+  String budgetDetailWarning(int percent) {
+    return 'You\'ve used $percent% of this budget.';
+  }
+
+  @override
+  String budgetDetailOver(String amount) {
+    return 'You\'re over this budget by $amount.';
+  }
+
+  @override
+  String budgetPacePerDay(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'for the next $days days',
+      one: 'for today',
+    );
+    return '$amount a day $_temp0';
+  }
+
+  @override
+  String get budgetPaceNone => 'Nothing left to spend here this month.';
+
+  @override
+  String get budgetPaceWillExceed =>
+      'At this pace you\'ll go over by the end of the month.';
+
+  @override
+  String get budgetTransactions => 'Transactions';
+
+  @override
+  String get budgetNoTransactions => 'No spending in this budget yet.';
+
+  @override
+  String get budgetNotFound => 'This budget doesn\'t exist anymore.';
+
+  @override
+  String get backToBudgets => 'Back to budgets';
 }
