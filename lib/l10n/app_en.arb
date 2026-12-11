@@ -480,5 +480,79 @@
     }
   },
   "notifAllowanceTitle": "It's allowance day",
-  "notifAllowanceBody": "Log your allowance so your budget stays accurate."
+  "notifAllowanceBody": "Log your allowance so your budget stays accurate.",
+  "addTransaction": "Add transaction",
+  "editTransaction": "Edit transaction",
+  "expense": "Expense",
+  "income": "Income",
+  "amountEgp": "Amount (EGP)",
+  "wallet": "Wallet",
+  "category": "Category",
+  "chooseWallet": "Choose a wallet",
+  "noteHint": "Note, e.g. Uber to campus",
+  "merchantOptional": "Merchant (optional)",
+  "dateLabel": "Date",
+  "deleteTransactionConfirm": "Delete this transaction? Its amount goes back to the wallet.",
+  "transactionNotFound": "This transaction no longer exists.",
+  "notEnoughMoney": "Not enough money in this wallet",
+  "noTransactionsYet": "No transactions this month yet. Tap + to add one.",
+  "thisMonth": "This month",
+  "wallets": "Wallets",
+  "totalBalance": "Total balance",
+  "addWallet": "Add wallet",
+  "editWallet": "Edit wallet",
+  "openingBalance": "Opening balance (EGP)",
+  "allowNegativeBalance": "Allow negative balance",
+  "deleteWalletConfirm": "Delete this wallet?",
+  "walletInUse": "This wallet has transactions, so it can't be deleted",
+  "noWalletsYet": "Add a wallet first",
+  "transfer": "Transfer",
+  "fromWallet": "From",
+  "toWallet": "To",
+  "sameWalletError": "Choose two different wallets",
+  "transferSaved": "Transfer saved",
+  "seeAll": "See all",
+  "searchTransactions": "Search transactions",
+  "searchHint": "Search notes and merchants",
+  "filters": "Filters",
+  "applyFilters": "Apply",
+  "clearAll": "Clear all",
+  "clearSearch": "Clear search",
+  "filterAll": "All",
+  "anyDate": "Any date",
+  "minAmount": "Min (EGP)",
+  "maxAmount": "Max (EGP)",
+  "minAboveMax": "Min must not be more than max",
+  "noMatchingTransactions": "No transactions match your search.",
+  "resultsCount": "{count, plural, =1{1 result} other{{count} results}}",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "recurring": "Recurring",
+  "addRecurring": "Add recurring",
+  "editRecurring": "Edit recurring",
+  "noRecurringRules": "No recurring transactions yet. Add your rent, transport or subscriptions.",
+  "repeats": "Repeats",
+  "freqDaily": "Daily",
+  "freqWeekly": "Weekly",
+  "freqMonthly": "Monthly",
+  "freqYearly": "Yearly",
+  "nextDate": "Next date",
+  "nextDateHint": "The transaction is added automatically on this date.",
+  "nextOn": "Next: {date}",
+  "@nextOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paused": "Paused",
+  "ruleOverdue": "Overdue: check the wallet balance",
+  "deleteRecurringConfirm": "Delete this recurring transaction? Past transactions are kept.",
+  "ruleNotFound": "This recurring transaction no longer exists."
 }

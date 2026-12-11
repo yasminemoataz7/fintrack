@@ -716,4 +716,200 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get notifAllowanceBody =>
       'Log your allowance so your budget stays accurate.';
+
+  @override
+  String get addTransaction => 'Add transaction';
+
+  @override
+  String get editTransaction => 'Edit transaction';
+
+  @override
+  String get expense => 'Expense';
+
+  @override
+  String get income => 'Income';
+
+  @override
+  String get amountEgp => 'Amount (EGP)';
+
+  @override
+  String get wallet => 'Wallet';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get chooseWallet => 'Choose a wallet';
+
+  @override
+  String get noteHint => 'Note, e.g. Uber to campus';
+
+  @override
+  String get merchantOptional => 'Merchant (optional)';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String get deleteTransactionConfirm =>
+      'Delete this transaction? Its amount goes back to the wallet.';
+
+  @override
+  String get transactionNotFound => 'This transaction no longer exists.';
+
+  @override
+  String get notEnoughMoney => 'Not enough money in this wallet';
+
+  @override
+  String get noTransactionsYet =>
+      'No transactions this month yet. Tap + to add one.';
+
+  @override
+  String get thisMonth => 'This month';
+
+  @override
+  String get wallets => 'Wallets';
+
+  @override
+  String get totalBalance => 'Total balance';
+
+  @override
+  String get addWallet => 'Add wallet';
+
+  @override
+  String get editWallet => 'Edit wallet';
+
+  @override
+  String get openingBalance => 'Opening balance (EGP)';
+
+  @override
+  String get allowNegativeBalance => 'Allow negative balance';
+
+  @override
+  String get deleteWalletConfirm => 'Delete this wallet?';
+
+  @override
+  String get walletInUse =>
+      'This wallet has transactions, so it can\'t be deleted';
+
+  @override
+  String get noWalletsYet => 'Add a wallet first';
+
+  @override
+  String get transfer => 'Transfer';
+
+  @override
+  String get fromWallet => 'From';
+
+  @override
+  String get toWallet => 'To';
+
+  @override
+  String get sameWalletError => 'Choose two different wallets';
+
+  @override
+  String get transferSaved => 'Transfer saved';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get searchTransactions => 'Search transactions';
+
+  @override
+  String get searchHint => 'Search notes and merchants';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get applyFilters => 'Apply';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get anyDate => 'Any date';
+
+  @override
+  String get minAmount => 'Min (EGP)';
+
+  @override
+  String get maxAmount => 'Max (EGP)';
+
+  @override
+  String get minAboveMax => 'Min must not be more than max';
+
+  @override
+  String get noMatchingTransactions => 'No transactions match your search.';
+
+  @override
+  String resultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurring => 'Recurring';
+
+  @override
+  String get addRecurring => 'Add recurring';
+
+  @override
+  String get editRecurring => 'Edit recurring';
+
+  @override
+  String get noRecurringRules =>
+      'No recurring transactions yet. Add your rent, transport or subscriptions.';
+
+  @override
+  String get repeats => 'Repeats';
+
+  @override
+  String get freqDaily => 'Daily';
+
+  @override
+  String get freqWeekly => 'Weekly';
+
+  @override
+  String get freqMonthly => 'Monthly';
+
+  @override
+  String get freqYearly => 'Yearly';
+
+  @override
+  String get nextDate => 'Next date';
+
+  @override
+  String get nextDateHint =>
+      'The transaction is added automatically on this date.';
+
+  @override
+  String nextOn(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get paused => 'Paused';
+
+  @override
+  String get ruleOverdue => 'Overdue: check the wallet balance';
+
+  @override
+  String get deleteRecurringConfirm =>
+      'Delete this recurring transaction? Past transactions are kept.';
+
+  @override
+  String get ruleNotFound => 'This recurring transaction no longer exists.';
 }

@@ -711,4 +711,200 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifAllowanceBody => 'سجّل مصروفك عشان ميزانيتك تفضل دقيقة.';
+
+  @override
+  String get addTransaction => 'إضافة معاملة';
+
+  @override
+  String get editTransaction => 'تعديل المعاملة';
+
+  @override
+  String get expense => 'مصروف';
+
+  @override
+  String get income => 'دخل';
+
+  @override
+  String get amountEgp => 'المبلغ (ج.م.)';
+
+  @override
+  String get wallet => 'المحفظة';
+
+  @override
+  String get category => 'الفئة';
+
+  @override
+  String get chooseWallet => 'اختار محفظة';
+
+  @override
+  String get noteHint => 'ملاحظة، مثلاً أوبر للجامعة';
+
+  @override
+  String get merchantOptional => 'المكان (اختياري)';
+
+  @override
+  String get dateLabel => 'التاريخ';
+
+  @override
+  String get deleteTransactionConfirm =>
+      'تمسح المعاملة دي؟ المبلغ هيرجع للمحفظة.';
+
+  @override
+  String get transactionNotFound => 'المعاملة دي مش موجودة.';
+
+  @override
+  String get notEnoughMoney => 'الفلوس في المحفظة دي مش كفاية';
+
+  @override
+  String get noTransactionsYet =>
+      'مفيش معاملات الشهر ده لسه. اضغط + عشان تضيف.';
+
+  @override
+  String get thisMonth => 'الشهر ده';
+
+  @override
+  String get wallets => 'المحافظ';
+
+  @override
+  String get totalBalance => 'إجمالي الرصيد';
+
+  @override
+  String get addWallet => 'إضافة محفظة';
+
+  @override
+  String get editWallet => 'تعديل المحفظة';
+
+  @override
+  String get openingBalance => 'الرصيد الأول (ج.م.)';
+
+  @override
+  String get allowNegativeBalance => 'السماح برصيد بالسالب';
+
+  @override
+  String get deleteWalletConfirm => 'تمسح المحفظة دي؟';
+
+  @override
+  String get walletInUse => 'المحفظة دي عليها معاملات، مينفعش تتمسح';
+
+  @override
+  String get noWalletsYet => 'ضيف محفظة الأول';
+
+  @override
+  String get transfer => 'تحويل';
+
+  @override
+  String get fromWallet => 'من';
+
+  @override
+  String get toWallet => 'إلى';
+
+  @override
+  String get sameWalletError => 'اختار محفظتين مختلفين';
+
+  @override
+  String get transferSaved => 'تم حفظ التحويل';
+
+  @override
+  String get seeAll => 'عرض الكل';
+
+  @override
+  String get searchTransactions => 'البحث في المعاملات';
+
+  @override
+  String get searchHint => 'دوّر في الملاحظات والأماكن';
+
+  @override
+  String get filters => 'الفلاتر';
+
+  @override
+  String get applyFilters => 'تطبيق';
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String get clearSearch => 'مسح البحث';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get anyDate => 'أي تاريخ';
+
+  @override
+  String get minAmount => 'من (ج.م.)';
+
+  @override
+  String get maxAmount => 'لحد (ج.م.)';
+
+  @override
+  String get minAboveMax => 'أقل مبلغ لازم ميزيدش عن أكبر مبلغ';
+
+  @override
+  String get noMatchingTransactions => 'مفيش معاملات مطابقة لبحثك.';
+
+  @override
+  String resultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة',
+      few: '$count نتايج',
+      two: 'نتيجتين',
+      one: 'نتيجة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurring => 'المعاملات المتكررة';
+
+  @override
+  String get addRecurring => 'إضافة معاملة متكررة';
+
+  @override
+  String get editRecurring => 'تعديل المعاملة المتكررة';
+
+  @override
+  String get noRecurringRules =>
+      'لسه مفيش معاملات متكررة. ضيف الإيجار أو المواصلات أو الاشتراكات.';
+
+  @override
+  String get repeats => 'بتتكرر';
+
+  @override
+  String get freqDaily => 'كل يوم';
+
+  @override
+  String get freqWeekly => 'كل أسبوع';
+
+  @override
+  String get freqMonthly => 'كل شهر';
+
+  @override
+  String get freqYearly => 'كل سنة';
+
+  @override
+  String get nextDate => 'المعاد الجاي';
+
+  @override
+  String get nextDateHint => 'المعاملة بتتضاف لوحدها في المعاد ده.';
+
+  @override
+  String nextOn(String date) {
+    return 'الجاية: $date';
+  }
+
+  @override
+  String get paused => 'موقوفة';
+
+  @override
+  String get ruleOverdue => 'متأخرة: راجع رصيد المحفظة';
+
+  @override
+  String get deleteRecurringConfirm =>
+      'تمسح المعاملة المتكررة دي؟ المعاملات اللي فاتت هتفضل موجودة.';
+
+  @override
+  String get ruleNotFound => 'المعاملة المتكررة دي مبقتش موجودة.';
 }

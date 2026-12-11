@@ -19,8 +19,14 @@ import '../../features/goals/ui/goals_screen.dart';
 import '../../features/groups/ui/groups_screen.dart';
 import '../../features/notifications/ui/notification_settings_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
+import '../../features/recurring/ui/recurring_rule_form_screen.dart';
+import '../../features/recurring/ui/recurring_rules_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
+import '../../features/transactions/ui/add_transaction_screen.dart';
 import '../../features/transactions/ui/home_screen.dart';
+import '../../features/transactions/ui/search_transactions_screen.dart';
+import '../../features/wallets/ui/transfer_screen.dart';
+import '../../features/wallets/ui/wallets_screen.dart';
 import '../sync/ui/offline_test_screen.dart';
 import '../widgets/main_shell.dart';
 import 'routes.dart';
@@ -87,7 +93,38 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           // Each module adds its sub-routes (details, add/edit…) under its tab.
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.home, builder: (_, __) => const HomeScreen()),
+            GoRoute(
+              path: Routes.home,
+              builder: (_, __) => const HomeScreen(),
+              routes: [
+                GoRoute(path: 'add', builder: (_, __) => const AddTransactionScreen()),
+                GoRoute(
+                  path: 'transaction/:id',
+                  builder: (_, state) =>
+                      AddTransactionScreen(transactionId: state.pathParameters['id']),
+                ),
+                GoRoute(path: 'search', builder: (_, __) => const SearchTransactionsScreen()),
+                GoRoute(
+                  path: 'recurring',
+                  builder: (_, __) => const RecurringRulesScreen(),
+                  routes: [
+                    GoRoute(path: 'add', builder: (_, __) => const RecurringRuleFormScreen()),
+                    GoRoute(
+                      path: 'rule/:id',
+                      builder: (_, state) =>
+                          RecurringRuleFormScreen(ruleId: state.pathParameters['id']),
+                    ),
+                  ],
+                ),
+                GoRoute(
+                  path: 'wallets',
+                  builder: (_, __) => const WalletsScreen(),
+                  routes: [
+                    GoRoute(path: 'transfer', builder: (_, __) => const TransferScreen()),
+                  ],
+                ),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(
