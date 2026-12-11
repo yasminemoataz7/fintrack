@@ -270,4 +270,111 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tapToUse => 'اضغط للاستخدام';
+
+  @override
+  String get addTransaction => 'إضافة معاملة';
+
+  @override
+  String get editTransaction => 'تعديل المعاملة';
+
+  @override
+  String get expense => 'مصروف';
+
+  @override
+  String get income => 'دخل';
+
+  @override
+  String get amountEgp => 'المبلغ (ج.م.)';
+
+  @override
+  String get wallet => 'المحفظة';
+
+  @override
+  String get category => 'الفئة';
+
+  @override
+  String get pickCategory => 'اختار فئة';
+
+  @override
+  String get chooseWallet => 'اختار محفظة';
+
+  @override
+  String get noteHint => 'ملاحظة، مثلاً أوبر للجامعة';
+
+  @override
+  String get merchantOptional => 'المكان (اختياري)';
+
+  @override
+  String get dateLabel => 'التاريخ';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get deleteTransactionConfirm =>
+      'تمسح المعاملة دي؟ المبلغ هيرجع للمحفظة.';
+
+  @override
+  String get transactionNotFound => 'المعاملة دي مش موجودة.';
+
+  @override
+  String get notEnoughMoney => 'الفلوس في المحفظة دي مش كفاية';
+
+  @override
+  String get noTransactionsYet =>
+      'مفيش معاملات الشهر ده لسه. اضغط + عشان تضيف.';
+
+  @override
+  String get thisMonth => 'الشهر ده';
+
+  @override
+  String get wallets => 'المحافظ';
+
+  @override
+  String get totalBalance => 'إجمالي الرصيد';
+
+  @override
+  String get addWallet => 'إضافة محفظة';
+
+  @override
+  String get editWallet => 'تعديل المحفظة';
+
+  @override
+  String get openingBalance => 'الرصيد الأول (ج.م.)';
+
+  @override
+  String get allowNegativeBalance => 'السماح برصيد بالسالب';
+
+  @override
+  String get deleteWalletConfirm => 'تمسح المحفظة دي؟';
+
+  @override
+  String get walletInUse => 'المحفظة دي عليها معاملات، مينفعش تتمسح';
+
+  @override
+  String get noWalletsYet => 'ضيف محفظة الأول';
+
+  @override
+  String get transfer => 'تحويل';
+
+  @override
+  String get fromWallet => 'من';
+
+  @override
+  String get toWallet => 'إلى';
+
+  @override
+  String get sameWalletError => 'اختار محفظتين مختلفين';
+
+  @override
+  String get transferSaved => 'تم حفظ التحويل';
+
+  @override
+  String get seeAll => 'عرض الكل';
 }

@@ -12,6 +12,10 @@ class Routes {
 
   // Bottom navigation tabs
   static const home = '/home';
+  static const addTransaction = '/home/add';
+  static String editTransaction(String id) => '/home/transaction/$id';
+  static const wallets = '/home/wallets';
+  static const transfer = '/home/wallets/transfer';
   static const budgets = '/budgets';
   static const groups = '/groups';
   static const reports = '/reports';
