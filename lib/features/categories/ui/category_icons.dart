@@ -21,4 +21,26 @@ const _icons = <String, IconData>{
   'menu_book': Icons.menu_book,
   'card_giftcard': Icons.card_giftcard,
   'attach_money': Icons.attach_money,
+  // Extra icons for custom categories (M4's categories manager).
+  'local_cafe': Icons.local_cafe,
+  'fastfood': Icons.fastfood,
+  'local_taxi': Icons.local_taxi,
+  'local_gas_station': Icons.local_gas_station,
+  'flight': Icons.flight,
+  'sports_esports': Icons.sports_esports,
+  'fitness_center': Icons.fitness_center,
+  'checkroom': Icons.checkroom,
+  'spa': Icons.spa,
+  'pets': Icons.pets,
+  'celebration': Icons.celebration,
+  'volunteer_activism': Icons.volunteer_activism,
+  'work': Icons.work_outline,
+  'savings': Icons.savings_outlined,
+  'music_note': Icons.music_note,
+  'build': Icons.build_outlined,
+  'local_laundry_service': Icons.local_laundry_service,
+  'print': Icons.print_outlined,
 };
+
+/// Icon names offered when the user creates a category, in display order.
+List<String> get pickableCategoryIconNames => _icons.keys.toList();

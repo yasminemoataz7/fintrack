@@ -932,4 +932,348 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get useDetails => 'استخدم البيانات دي';
+
+  @override
+  String get newGroup => 'مجموعة جديدة';
+
+  @override
+  String get groupNameHint => 'مثلاً: شقة ١٢، رحلة دهب';
+
+  @override
+  String get groupNameRequired => 'اكتب اسم المجموعة';
+
+  @override
+  String nameTooLong(int max) {
+    return 'استخدم $max حرفاً أو أقل';
+  }
+
+  @override
+  String get renameGroup => 'تغيير اسم المجموعة';
+
+  @override
+  String get noGroups =>
+      'لا توجد مجموعات بعد. أنشئ مجموعة لتقسيم الإيجار أو الطلبات أو الرحلات مع أصدقائك.';
+
+  @override
+  String get groupsLoadError =>
+      'تعذر تحميل مجموعاتك. المجموعات تحتاج إلى اتصال بالإنترنت.';
+
+  @override
+  String get groupNotFound => 'هذه المجموعة لم تعد موجودة.';
+
+  @override
+  String youAreOwed(String amount) {
+    return 'لك $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'عليك $amount';
+  }
+
+  @override
+  String get settledUp => 'لا ديون';
+
+  @override
+  String getsBack(String amount) {
+    return 'يسترد $amount';
+  }
+
+  @override
+  String owes(String amount) {
+    return 'عليه $amount';
+  }
+
+  @override
+  String get you => 'أنت';
+
+  @override
+  String get groupExpenses => 'المصروفات';
+
+  @override
+  String get groupBalances => 'الأرصدة';
+
+  @override
+  String get groupMembers => 'الأعضاء';
+
+  @override
+  String get groupCreator => 'المنشئ';
+
+  @override
+  String get addExpense => 'إضافة مصروف';
+
+  @override
+  String get noGroupExpenses => 'لا توجد مصروفات بعد. أضف أول مصروف مشترك.';
+
+  @override
+  String paidByOn(String name, String date) {
+    return 'دفع $name · $date';
+  }
+
+  @override
+  String yourShare(String amount) {
+    return 'نصيبك: $amount';
+  }
+
+  @override
+  String get deleteExpenseTitle => 'حذف هذا المصروف؟';
+
+  @override
+  String get deleteExpenseBody => 'سيُعاد حساب الأرصدة بدونه.';
+
+  @override
+  String get addMember => 'إضافة عضو';
+
+  @override
+  String get memberEmail => 'البريد الإلكتروني لصديقك';
+
+  @override
+  String get memberEmailHint => 'يجب أن يكون لديه حساب FinTrack بهذا البريد.';
+
+  @override
+  String memberAdded(String name) {
+    return 'تمت إضافة $name';
+  }
+
+  @override
+  String get invalidEmail => 'اكتب بريداً إلكترونياً صحيحاً';
+
+  @override
+  String get leaveGroup => 'مغادرة المجموعة';
+
+  @override
+  String get leaveGroupTitle => 'مغادرة هذه المجموعة؟';
+
+  @override
+  String get leaveGroupBody => 'لن ترى مصروفاتها بعد الآن.';
+
+  @override
+  String get leaveGroupUnsettled => 'سوِّ رصيدك قبل المغادرة.';
+
+  @override
+  String get deleteGroup => 'حذف المجموعة';
+
+  @override
+  String get deleteGroupTitle => 'حذف هذه المجموعة؟';
+
+  @override
+  String get deleteGroupBody => 'ستُحذف مصروفاتها ومدفوعاتها لكل الأعضاء.';
+
+  @override
+  String get errUserNotFound => 'لا يوجد مستخدم FinTrack بهذا البريد.';
+
+  @override
+  String get errAlreadyMember => 'هذا الشخص موجود بالفعل في المجموعة.';
+
+  @override
+  String get errNotAllowed => 'منشئ المجموعة فقط يمكنه فعل ذلك.';
+
+  @override
+  String get errOffline =>
+      'لا يوجد اتصال بالإنترنت. المجموعات تحتاج إلى الإنترنت.';
+
+  @override
+  String get errGeneric => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get expenseDescription => 'على ماذا؟ مثلاً: الإيجار';
+
+  @override
+  String get expenseDescriptionRequired => 'اكتب وصفاً';
+
+  @override
+  String get invalidAmount => 'اكتب مبلغاً أكبر من 0 بحد أقصى رقمين عشريين';
+
+  @override
+  String get paidBy => 'دفع بواسطة';
+
+  @override
+  String get splitType => 'التقسيم';
+
+  @override
+  String get splitEqual => 'بالتساوي';
+
+  @override
+  String get splitExact => 'مبالغ';
+
+  @override
+  String get splitPercent => 'نسب';
+
+  @override
+  String splitEachPays(String amount) {
+    return '$amount لكل شخص';
+  }
+
+  @override
+  String splitLeft(String amount) {
+    return 'متبقٍ $amount للتوزيع';
+  }
+
+  @override
+  String splitOver(String amount) {
+    return 'زيادة $amount';
+  }
+
+  @override
+  String percentLeft(String percent) {
+    return 'متبقٍ $percent% للتوزيع';
+  }
+
+  @override
+  String percentOver(String percent) {
+    return 'زيادة $percent%';
+  }
+
+  @override
+  String get splitAllAssigned => 'تم توزيع المبلغ بالكامل';
+
+  @override
+  String get errNoParticipants => 'اختر شخصاً واحداً على الأقل للتقسيم.';
+
+  @override
+  String get errExactMismatch => 'يجب أن يساوي مجموع المبالغ الإجمالي.';
+
+  @override
+  String get errPercentMismatch => 'يجب أن يكون مجموع النسب 100%.';
+
+  @override
+  String get settleUp => 'تسوية الديون';
+
+  @override
+  String simplifiedHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة تسوي كل شيء',
+      few: '$count دفعات تسوي كل شيء',
+      two: 'دفعتان تسويان كل شيء',
+      one: 'دفعة واحدة تسوي كل شيء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allSettled => 'الجميع متساوون 🎉';
+
+  @override
+  String paysTo(String from, String to) {
+    return '$from يدفع لـ $to';
+  }
+
+  @override
+  String get markPaid => 'تم الدفع';
+
+  @override
+  String get settleUpTitle => 'تسجيل دفعة';
+
+  @override
+  String get settleHint => 'قلل المبلغ إذا كانت الدفعة جزئية.';
+
+  @override
+  String get settleConfirm => 'حفظ الدفعة';
+
+  @override
+  String settleTooMuch(String amount) {
+    return 'لا يمكن أن يزيد عن $amount';
+  }
+
+  @override
+  String get paymentRecorded => 'تم حفظ الدفعة';
+
+  @override
+  String get paymentsHistory => 'المدفوعات';
+
+  @override
+  String paidBack(String from, String to) {
+    return '$from دفع لـ $to';
+  }
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get preferences => 'التفضيلات';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get profileSaved => 'تم حفظ الملف الشخصي';
+
+  @override
+  String get fieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String allowanceOnDay(int day) {
+    return 'المصروف الشهري · يصل يوم $day';
+  }
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get settingsSubtitle => 'المظهر واللغة';
+
+  @override
+  String get theme => 'المظهر';
+
+  @override
+  String get themeSystem => 'مثل الهاتف';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get languageSystem => 'لغة الهاتف';
+
+  @override
+  String get signOutTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get signOutBody => 'سيتم حفظ بياناتك على السحابة أولاً.';
+
+  @override
+  String get categoriesManager => 'الفئات';
+
+  @override
+  String get myCategories => 'فئاتك';
+
+  @override
+  String get defaultCategories => 'الفئات الافتراضية';
+
+  @override
+  String get noCustomCategories => 'لا توجد فئات خاصة بك بعد. اضغط إضافة فئة.';
+
+  @override
+  String get addCategory => 'إضافة فئة';
+
+  @override
+  String get editCategory => 'تعديل الفئة';
+
+  @override
+  String get categoryName => 'اسم الفئة';
+
+  @override
+  String get categoryNameRequired => 'اكتب اسماً';
+
+  @override
+  String get categoryNameTaken => 'لديك فئة بهذا الاسم بالفعل.';
+
+  @override
+  String get categoryIcon => 'الأيقونة';
+
+  @override
+  String get defaultCategoryLocked => 'لا يمكن تغيير الفئات الافتراضية';
+
+  @override
+  String get deleteCategoryTitle => 'حذف هذه الفئة؟';
+
+  @override
+  String get deleteCategoryBody => 'ستبقى المعاملات وتظهر كفئة محذوفة.';
 }

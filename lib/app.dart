@@ -18,6 +18,7 @@ class FinTrackApp extends ConsumerWidget {
     ref.watch(syncLifecycleProvider); // offline sync runs while signed in
     ref.watch(notificationCoordinatorProvider); // budget alerts + allowance reminder (M3)
     ref.watch(recurringLifecycleProvider); // adds due recurring transactions
+    ref.watch(settingsPersistenceProvider); // saves theme + language (M4)
     final router = ref.watch(routerProvider);
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
