@@ -6,6 +6,7 @@ import 'core/router/app_router.dart';
 import 'core/settings/settings_providers.dart';
 import 'core/sync/sync_providers.dart';
 import 'core/theme/app_theme.dart';
+import 'features/notifications/logic/notification_providers.dart';
 import 'features/recurring/logic/recurring_providers.dart';
 import 'l10n/app_localizations.dart';
 
@@ -15,6 +16,7 @@ class FinTrackApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(syncLifecycleProvider); // offline sync runs while signed in
+    ref.watch(notificationCoordinatorProvider); // budget alerts + allowance reminder (M3)
     ref.watch(recurringLifecycleProvider); // adds due recurring transactions
     final router = ref.watch(routerProvider);
     final themeMode = ref.watch(themeModeProvider);

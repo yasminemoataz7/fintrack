@@ -137,6 +137,350 @@
     }
   },
   "tapToUse": "tap to use",
+  "previousMonth": "Previous month",
+  "nextMonth": "Next month",
+  "safeToSpendTitle": "Safe to spend today",
+  "safeToSpendDaysLeft": "{days, plural, =1{1 day until your allowance} other{{days} days until your allowance}}",
+  "@safeToSpendDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "safeToSpendOver": "You're over your allowance by {amount}",
+  "@safeToSpendOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "safeToSpendNoAllowance": "Add your allowance in Profile to see how much you can spend each day.",
+  "budgetsAttention": "{count, plural, =1{1 budget needs attention} other{{count} budgets need attention}}",
+  "@budgetsAttention": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "overallBudget": "Overall budget",
+  "categoryBudgets": "Category budgets",
+  "budgetSpentOf": "{spent} of {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetLeft": "{amount} left",
+  "@budgetLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetWarning": "{percent}% used · {amount} left",
+  "@budgetWarning": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Over by {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetsEmptyTitle": "No budgets for this month yet",
+  "budgetsEmptyBody": "Set a monthly limit and we'll warn you at 80% and 100%.",
+  "setBudget": "Set a budget",
+  "addBudget": "Add budget",
+  "budgetsLoadError": "Couldn't load your budgets.",
+  "tryAgain": "Try again",
+  "newBudget": "New budget",
+  "editBudget": "Edit budget",
+  "budgetCategory": "Category",
+  "budgetLimit": "Monthly limit (EGP)",
+  "pickCategory": "Pick a category",
+  "save": "Save",
+  "delete": "Delete",
+  "budgetDuplicate": "This category already has a budget this month.",
+  "deletedCategory": "Deleted category",
+  "allCategoriesBudgeted": "Every category already has a budget this month.",
+  "cancel": "Cancel",
+  "deleteBudgetTitle": "Delete this budget?",
+  "deleteBudgetBody": "Your transactions stay; only the limit is removed.",
+  "budgetSaveError": "Couldn't save. Please try again.",
+  "extraIncomeTitle": "Extra income",
+  "extraIncomePending": "Not used yet · tap to choose",
+  "extraIncomeCounted": "Counted in safe-to-spend",
+  "extraIncomeToBudget": "Added to the {category} budget",
+  "@extraIncomeToBudget": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeFallbackName": "Income",
+  "incomeDecisionTitle": "How should we use {amount}?",
+  "@incomeDecisionTitle": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeDecisionBody": "Extra income isn't counted anywhere until you choose.",
+  "incomeUseLabel": "Use this money for",
+  "incomeUseSafe": "Safe-to-spend (anything)",
+  "incomeUseBudget": "{category} budget",
+  "@incomeUseBudget": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "incomeUsePick": "Choose how to use it",
+  "incomeOnlySafeEarlier": "This came in last month, so it can only go to safe-to-spend.",
+  "incomeNoBudgetsHint": "Set a category budget to put money toward it.",
+  "safeToSpendIncludesExtra": "Includes {amount} extra income",
+  "@safeToSpendIncludesExtra": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "safeToSpendPendingIncome": "{amount} extra income not counted yet",
+  "@safeToSpendPendingIncome": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetIncludesExtra": "+{amount} extra income",
+  "@budgetIncludesExtra": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDetailOf": "of {limit}",
+  "@budgetDetailOf": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetDetailWarning": "You've used {percent}% of this budget.",
+  "@budgetDetailWarning": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetDetailOver": "You're over this budget by {amount}.",
+  "@budgetDetailOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetPacePerDay": "{amount} a day {days, plural, =1{for today} other{for the next {days} days}}",
+  "@budgetPacePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetPaceNone": "Nothing left to spend here this month.",
+  "budgetPaceWillExceed": "At this pace you'll go over by the end of the month.",
+  "budgetTransactions": "Transactions",
+  "budgetNoTransactions": "No spending in this budget yet.",
+  "budgetNotFound": "This budget doesn't exist anymore.",
+  "backToBudgets": "Back to budgets",
+  "goals": "Savings goals",
+  "goalsEmptyTitle": "No savings goals yet",
+  "goalsEmptyBody": "Pick something to save for and we'll tell you how much to put aside each month.",
+  "addGoal": "Add goal",
+  "newGoal": "New goal",
+  "editGoal": "Edit goal",
+  "goalName": "Goal name (e.g. Laptop)",
+  "goalTarget": "Target amount (EGP)",
+  "goalDeadline": "Deadline (optional)",
+  "goalNoDeadline": "No deadline",
+  "goalClearDeadline": "Remove deadline",
+  "goalNameRequired": "Enter a name",
+  "goalSavedOf": "{saved} of {target}",
+  "@goalSavedOf": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDue": "Due {date}",
+  "@goalDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Goal reached",
+  "goalOnTrack": "On track · save {amount} a month",
+  "@goalOnTrack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalBehind": "Behind by {shortfall} · save {amount} a month",
+  "@goalBehind": {
+    "placeholders": {
+      "shortfall": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalOverdue": "Deadline passed · {amount} to go",
+  "@goalOverdue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalToGo": "{amount} to go",
+  "@goalToGo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsLoadError": "Couldn't load your goals.",
+  "deleteGoalTitle": "Delete this goal?",
+  "deleteGoalBody": "The money you saved in it is deleted too.",
+  "goalDetailOf": "of {target}",
+  "@goalDetailOf": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalRowDeadline": "Deadline",
+  "goalRowPerMonth": "Needed per month",
+  "goalRowExpected": "Should have saved by today",
+  "addContribution": "Add contribution",
+  "contributionsTitle": "Contributions",
+  "goalNoContributions": "Nothing saved for this goal yet. Add your first contribution.",
+  "goalNotFound": "This goal doesn't exist anymore.",
+  "backToGoals": "Back to goals",
+  "contributionTo": "Adding to {goal}",
+  "@contributionTo": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionAmount": "Amount (EGP)",
+  "contributionDate": "Date",
+  "contributionAmountTooBig": "That's too much for one contribution. Check the amount.",
+  "contributionSaveError": "Couldn't save your contribution. Please try again.",
+  "notificationSettings": "Notifications",
+  "notifBudgetAlertsHeader": "Budget alerts",
+  "notifRemindersHeader": "Reminders",
+  "notifBudget80": "At 80% of a budget",
+  "notifBudget80Sub": "A heads-up while there's still some left.",
+  "notifBudget100": "When a budget is used up",
+  "notifBudget100Sub": "At 100% of the limit.",
+  "notifAllowance": "Allowance day",
+  "notifAllowanceOn": "A reminder on day {day} of every month, in the morning.",
+  "@notifAllowanceOn": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "notifAllowanceNoDay": "Add your allowance day in your profile to use this.",
+  "notifBills": "Bill reminders",
+  "notifBillsSub": "A day before a recurring bill is due.",
+  "notifPermissionDenied": "Notifications are turned off for FinTrack. Turn them on in your phone's settings.",
+  "notifSaveError": "Couldn't save that. Please try again.",
+  "notifLoadError": "Couldn't load your notification settings.",
+  "notifBudgetWarningTitle": "{name} is at {percent}%",
+  "@notifBudgetWarningTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "notifBudgetWarningBody": "{remaining} left in this budget.",
+  "@notifBudgetWarningBody": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBudgetExceededTitle": "{name} budget used up",
+  "@notifBudgetExceededTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBudgetExceededBody": "You're {over} over this month.",
+  "@notifBudgetExceededBody": {
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAllowanceTitle": "It's allowance day",
+  "notifAllowanceBody": "Log your allowance so your budget stays accurate.",
   "addTransaction": "Add transaction",
   "editTransaction": "Edit transaction",
   "expense": "Expense",
@@ -144,14 +488,10 @@
   "amountEgp": "Amount (EGP)",
   "wallet": "Wallet",
   "category": "Category",
-  "pickCategory": "Pick a category",
   "chooseWallet": "Choose a wallet",
   "noteHint": "Note, e.g. Uber to campus",
   "merchantOptional": "Merchant (optional)",
   "dateLabel": "Date",
-  "save": "Save",
-  "delete": "Delete",
-  "cancel": "Cancel",
   "deleteTransactionConfirm": "Delete this transaction? Its amount goes back to the wallet.",
   "transactionNotFound": "This transaction no longer exists.",
   "notEnoughMoney": "Not enough money in this wallet",

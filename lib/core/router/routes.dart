@@ -21,6 +21,11 @@ class Routes {
   static const wallets = '/home/wallets';
   static const transfer = '/home/wallets/transfer';
   static const budgets = '/budgets';
+  static String budgetDetail(String budgetId) => '$budgets/$budgetId';
+  static const goals = '/budgets/goals'; // savings goals list (M3)
+  static String goalDetail(String goalId) => '$goals/$goalId';
+  static String addContribution(String goalId) => '$goals/$goalId/contribute';
+  static const notificationSettings = '/budgets/notifications'; // M3
   static const groups = '/groups';
   static const reports = '/reports';
   static const profile = '/profile';

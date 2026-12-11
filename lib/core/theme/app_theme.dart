@@ -11,6 +11,9 @@ class AppColors {
   static const border = Color(0xFFE3E3E3);
   static const surfaceGrey = Color(0xFFF1F1F1);
 
+  /// Budget at 80% or more (warning). Exceeded uses colorScheme.error.
+  static const amber = Color(0xFFF5A524);
+
   static const darkBg = Color(0xFF111312);
   static const darkSurface = Color(0xFF1C1F1E);
   static const darkBorder = Color(0xFF2F3432);
