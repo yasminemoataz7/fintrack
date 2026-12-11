@@ -272,6 +272,447 @@ class AppLocalizationsAr extends AppLocalizations {
   String get tapToUse => 'اضغط للاستخدام';
 
   @override
+  String get previousMonth => 'الشهر اللي فات';
+
+  @override
+  String get nextMonth => 'الشهر الجاي';
+
+  @override
+  String get safeToSpendTitle => 'تقدر تصرف النهارده';
+
+  @override
+  String safeToSpendDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days يوم على المصروف',
+      few: '$days أيام على المصروف',
+      two: 'يومين على المصروف',
+      one: 'يوم واحد على المصروف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String safeToSpendOver(String amount) {
+    return 'صرفت أكتر من مصروفك بـ $amount';
+  }
+
+  @override
+  String get safeToSpendNoAllowance =>
+      'ضيف مصروفك الشهري من البروفايل علشان تعرف تقدر تصرف قد إيه كل يوم.';
+
+  @override
+  String budgetsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ميزانية محتاجة انتباه',
+      few: '$count ميزانيات محتاجة انتباه',
+      two: 'ميزانيتين محتاجين انتباه',
+      one: 'ميزانية واحدة محتاجة انتباه',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overallBudget => 'الميزانية الكلية';
+
+  @override
+  String get categoryBudgets => 'ميزانيات الفئات';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent من $limit';
+  }
+
+  @override
+  String budgetLeft(String amount) {
+    return 'فاضل $amount';
+  }
+
+  @override
+  String budgetWarning(int percent, String amount) {
+    return 'استخدمت $percent% · فاضل $amount';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return 'زيادة بـ $amount';
+  }
+
+  @override
+  String get budgetsEmptyTitle => 'مفيش ميزانيات للشهر ده لسه';
+
+  @override
+  String get budgetsEmptyBody => 'حط حد شهري وهننبهك عند ٨٠٪ و١٠٠٪.';
+
+  @override
+  String get setBudget => 'حط ميزانية';
+
+  @override
+  String get addBudget => 'إضافة ميزانية';
+
+  @override
+  String get budgetsLoadError => 'معرفناش نحمّل ميزانياتك.';
+
+  @override
+  String get tryAgain => 'حاول تاني';
+
+  @override
+  String get newBudget => 'ميزانية جديدة';
+
+  @override
+  String get editBudget => 'تعديل الميزانية';
+
+  @override
+  String get budgetCategory => 'الفئة';
+
+  @override
+  String get budgetLimit => 'الحد الشهري (ج.م)';
+
+  @override
+  String get pickCategory => 'اختار فئة';
+
+  @override
+  String get save => 'حفظ';
+
+  @override
+  String get delete => 'حذف';
+
+  @override
+  String get budgetDuplicate => 'الفئة دي ليها ميزانية الشهر ده بالفعل.';
+
+  @override
+  String get deletedCategory => 'فئة محذوفة';
+
+  @override
+  String get allCategoriesBudgeted => 'كل الفئات ليها ميزانية الشهر ده.';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get deleteBudgetTitle => 'تمسح الميزانية دي؟';
+
+  @override
+  String get deleteBudgetBody =>
+      'معاملاتك هتفضل زي ما هي، الحد بس هو اللي هيتمسح.';
+
+  @override
+  String get budgetSaveError => 'ماقدرناش نحفظ. جرّب تاني.';
+
+  @override
+  String get extraIncomeTitle => 'دخل إضافي';
+
+  @override
+  String get extraIncomePending => 'لسه ما اتحددش · دوس عشان تختار';
+
+  @override
+  String get extraIncomeCounted => 'محسوب في المصروف الآمن';
+
+  @override
+  String extraIncomeToBudget(String category) {
+    return 'اتضاف لميزانية $category';
+  }
+
+  @override
+  String get incomeFallbackName => 'دخل';
+
+  @override
+  String incomeDecisionTitle(String amount) {
+    return 'نستخدم $amount في إيه؟';
+  }
+
+  @override
+  String get incomeDecisionBody =>
+      'الدخل الإضافي مش بيتحسب في أي حاجة لحد ما تختار.';
+
+  @override
+  String get incomeUseLabel => 'استخدم الفلوس دي في';
+
+  @override
+  String get incomeUseSafe => 'المصروف الآمن (أي حاجة)';
+
+  @override
+  String incomeUseBudget(String category) {
+    return 'ميزانية $category';
+  }
+
+  @override
+  String get incomeUsePick => 'اختار هتستخدمها إزاي';
+
+  @override
+  String get incomeOnlySafeEarlier =>
+      'الفلوس دي جت الشهر اللي فات، فممكن تروح للمصروف الآمن بس.';
+
+  @override
+  String get incomeNoBudgetsHint => 'حط ميزانية لفئة عشان تقدر تحط فيها فلوس.';
+
+  @override
+  String safeToSpendIncludesExtra(String amount) {
+    return 'شامل $amount دخل إضافي';
+  }
+
+  @override
+  String safeToSpendPendingIncome(String amount) {
+    return '$amount دخل إضافي لسه مش محسوب';
+  }
+
+  @override
+  String budgetIncludesExtra(String amount) {
+    return '+$amount دخل إضافي';
+  }
+
+  @override
+  String budgetDetailOf(String limit) {
+    return 'من $limit';
+  }
+
+  @override
+  String budgetDetailWarning(int percent) {
+    return 'استخدمت $percent% من الميزانية دي.';
+  }
+
+  @override
+  String budgetDetailOver(String amount) {
+    return 'عديت الميزانية دي بـ $amount.';
+  }
+
+  @override
+  String budgetPacePerDay(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'لمدة $days يوم',
+      few: 'لمدة $days أيام',
+      two: 'لمدة يومين',
+      one: 'النهارده بس',
+    );
+    return '$amount في اليوم $_temp0';
+  }
+
+  @override
+  String get budgetPaceNone => 'مفيش فلوس فاضلة هنا الشهر ده.';
+
+  @override
+  String get budgetPaceWillExceed =>
+      'لو كملت بنفس المعدل هتعدي الميزانية قبل آخر الشهر.';
+
+  @override
+  String get budgetTransactions => 'المعاملات';
+
+  @override
+  String get budgetNoTransactions => 'مفيش مصاريف في الميزانية دي لسه.';
+
+  @override
+  String get budgetNotFound => 'الميزانية دي مبقتش موجودة.';
+
+  @override
+  String get backToBudgets => 'ارجع للميزانيات';
+
+  @override
+  String get goals => 'أهداف الادخار';
+
+  @override
+  String get goalsEmptyTitle => 'مفيش أهداف ادخار لسه';
+
+  @override
+  String get goalsEmptyBody =>
+      'اختار حاجة نفسك تجمع ليها فلوس وهنقولك تحوّش قد إيه كل شهر.';
+
+  @override
+  String get addGoal => 'ضيف هدف';
+
+  @override
+  String get newGoal => 'هدف جديد';
+
+  @override
+  String get editGoal => 'تعديل الهدف';
+
+  @override
+  String get goalName => 'اسم الهدف (مثلاً لابتوب)';
+
+  @override
+  String get goalTarget => 'المبلغ المطلوب (جنيه)';
+
+  @override
+  String get goalDeadline => 'الموعد النهائي (اختياري)';
+
+  @override
+  String get goalNoDeadline => 'من غير موعد';
+
+  @override
+  String get goalClearDeadline => 'شيل الموعد';
+
+  @override
+  String get goalNameRequired => 'اكتب اسم';
+
+  @override
+  String goalSavedOf(String saved, String target) {
+    return '$saved من $target';
+  }
+
+  @override
+  String goalDue(String date) {
+    return 'الموعد $date';
+  }
+
+  @override
+  String get goalReached => 'وصلت للهدف';
+
+  @override
+  String goalOnTrack(String amount) {
+    return 'ماشي صح · حوّش $amount في الشهر';
+  }
+
+  @override
+  String goalBehind(String shortfall, String amount) {
+    return 'متأخر بـ $shortfall · حوّش $amount في الشهر';
+  }
+
+  @override
+  String goalOverdue(String amount) {
+    return 'الموعد عدّى · فاضل $amount';
+  }
+
+  @override
+  String goalToGo(String amount) {
+    return 'فاضل $amount';
+  }
+
+  @override
+  String get goalsLoadError => 'ماقدرناش نحمّل أهدافك.';
+
+  @override
+  String get deleteGoalTitle => 'تمسح الهدف ده؟';
+
+  @override
+  String get deleteGoalBody => 'الفلوس اللي حوّشتها فيه هتتمسح كمان.';
+
+  @override
+  String goalDetailOf(String target) {
+    return 'من $target';
+  }
+
+  @override
+  String get goalRowDeadline => 'الموعد النهائي';
+
+  @override
+  String get goalRowPerMonth => 'المطلوب كل شهر';
+
+  @override
+  String get goalRowExpected => 'المفروض تكون حوّشت لحد النهارده';
+
+  @override
+  String get addContribution => 'ضيف مبلغ';
+
+  @override
+  String get contributionsTitle => 'المبالغ اللي اتضافت';
+
+  @override
+  String get goalNoContributions => 'لسه ماحوّشتش حاجة للهدف ده. ضيف أول مبلغ.';
+
+  @override
+  String get goalNotFound => 'الهدف ده مبقاش موجود.';
+
+  @override
+  String get backToGoals => 'ارجع للأهداف';
+
+  @override
+  String contributionTo(String goal) {
+    return 'بتضيف لـ $goal';
+  }
+
+  @override
+  String get contributionAmount => 'المبلغ (جنيه)';
+
+  @override
+  String get contributionDate => 'التاريخ';
+
+  @override
+  String get contributionAmountTooBig =>
+      'المبلغ كبير قوي على إضافة واحدة. راجع المبلغ.';
+
+  @override
+  String get contributionSaveError => 'ماقدرناش نحفظ المبلغ. جرّب تاني.';
+
+  @override
+  String get notificationSettings => 'الإشعارات';
+
+  @override
+  String get notifBudgetAlertsHeader => 'تنبيهات الميزانية';
+
+  @override
+  String get notifRemindersHeader => 'التذكيرات';
+
+  @override
+  String get notifBudget80 => 'لما الميزانية توصل ٨٠٪';
+
+  @override
+  String get notifBudget80Sub => 'تنبيه وانت لسه فاضلك حاجة.';
+
+  @override
+  String get notifBudget100 => 'لما الميزانية تخلص';
+
+  @override
+  String get notifBudget100Sub => 'عند ١٠٠٪ من الحد.';
+
+  @override
+  String get notifAllowance => 'يوم المصروف';
+
+  @override
+  String notifAllowanceOn(int day) {
+    return 'تذكير يوم $day من كل شهر الصبح.';
+  }
+
+  @override
+  String get notifAllowanceNoDay =>
+      'ضيف يوم المصروف في بروفايلك عشان تشغّل ده.';
+
+  @override
+  String get notifBills => 'تذكير الفواتير';
+
+  @override
+  String get notifBillsSub => 'قبل ميعاد الفاتورة المتكررة بيوم.';
+
+  @override
+  String get notifPermissionDenied =>
+      'الإشعارات مقفولة لـ FinTrack. افتحها من إعدادات تليفونك.';
+
+  @override
+  String get notifSaveError => 'ماقدرناش نحفظ ده. جرّب تاني.';
+
+  @override
+  String get notifLoadError => 'ماقدرناش نحمّل إعدادات الإشعارات.';
+
+  @override
+  String notifBudgetWarningTitle(String name, int percent) {
+    return '$name وصلت $percent٪';
+  }
+
+  @override
+  String notifBudgetWarningBody(String remaining) {
+    return 'فاضل $remaining في الميزانية دي.';
+  }
+
+  @override
+  String notifBudgetExceededTitle(String name) {
+    return 'ميزانية $name خلصت';
+  }
+
+  @override
+  String notifBudgetExceededBody(String over) {
+    return 'انت زايد $over الشهر ده.';
+  }
+
+  @override
+  String get notifAllowanceTitle => 'النهارده يوم المصروف';
+
+  @override
+  String get notifAllowanceBody => 'سجّل مصروفك عشان ميزانيتك تفضل دقيقة.';
+
+  @override
   String get addTransaction => 'إضافة معاملة';
 
   @override
@@ -293,9 +734,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get category => 'الفئة';
 
   @override
-  String get pickCategory => 'اختار فئة';
-
-  @override
   String get chooseWallet => 'اختار محفظة';
 
   @override
@@ -306,15 +744,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dateLabel => 'التاريخ';
-
-  @override
-  String get save => 'حفظ';
-
-  @override
-  String get delete => 'حذف';
-
-  @override
-  String get cancel => 'إلغاء';
 
   @override
   String get deleteTransactionConfirm =>
@@ -377,4 +806,474 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seeAll => 'عرض الكل';
+
+  @override
+  String get searchTransactions => 'البحث في المعاملات';
+
+  @override
+  String get searchHint => 'دوّر في الملاحظات والأماكن';
+
+  @override
+  String get filters => 'الفلاتر';
+
+  @override
+  String get applyFilters => 'تطبيق';
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String get clearSearch => 'مسح البحث';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get anyDate => 'أي تاريخ';
+
+  @override
+  String get minAmount => 'من (ج.م.)';
+
+  @override
+  String get maxAmount => 'لحد (ج.م.)';
+
+  @override
+  String get minAboveMax => 'أقل مبلغ لازم ميزيدش عن أكبر مبلغ';
+
+  @override
+  String get noMatchingTransactions => 'مفيش معاملات مطابقة لبحثك.';
+
+  @override
+  String resultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة',
+      few: '$count نتايج',
+      two: 'نتيجتين',
+      one: 'نتيجة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurring => 'المعاملات المتكررة';
+
+  @override
+  String get addRecurring => 'إضافة معاملة متكررة';
+
+  @override
+  String get editRecurring => 'تعديل المعاملة المتكررة';
+
+  @override
+  String get noRecurringRules =>
+      'لسه مفيش معاملات متكررة. ضيف الإيجار أو المواصلات أو الاشتراكات.';
+
+  @override
+  String get repeats => 'بتتكرر';
+
+  @override
+  String get freqDaily => 'كل يوم';
+
+  @override
+  String get freqWeekly => 'كل أسبوع';
+
+  @override
+  String get freqMonthly => 'كل شهر';
+
+  @override
+  String get freqYearly => 'كل سنة';
+
+  @override
+  String get nextDate => 'المعاد الجاي';
+
+  @override
+  String get nextDateHint => 'المعاملة بتتضاف لوحدها في المعاد ده.';
+
+  @override
+  String nextOn(String date) {
+    return 'الجاية: $date';
+  }
+
+  @override
+  String get paused => 'موقوفة';
+
+  @override
+  String get ruleOverdue => 'متأخرة: راجع رصيد المحفظة';
+
+  @override
+  String get deleteRecurringConfirm =>
+      'تمسح المعاملة المتكررة دي؟ المعاملات اللي فاتت هتفضل موجودة.';
+
+  @override
+  String get ruleNotFound => 'المعاملة المتكررة دي مبقتش موجودة.';
+
+  @override
+  String get scanReceipt => 'امسح الفاتورة';
+
+  @override
+  String get takePhoto => 'صوّر الفاتورة';
+
+  @override
+  String get chooseFromGallery => 'اختار من المعرض';
+
+  @override
+  String get receiptConfirmTitle => 'راجع بيانات الفاتورة';
+
+  @override
+  String get receiptCheckHint => 'راجع كل خانة قبل ما تستخدمها.';
+
+  @override
+  String get receiptNoAmount => 'مقدرناش نلاقي المبلغ. اكتبه من الفاتورة.';
+
+  @override
+  String get receiptScanFailed =>
+      'مقدرناش نقرا الفاتورة. جرّب صورة أوضح، أو اكتب البيانات بنفسك.';
+
+  @override
+  String get useDetails => 'استخدم البيانات دي';
+
+  @override
+  String get newGroup => 'مجموعة جديدة';
+
+  @override
+  String get groupNameHint => 'مثلاً: شقة ١٢، رحلة دهب';
+
+  @override
+  String get groupNameRequired => 'اكتب اسم المجموعة';
+
+  @override
+  String nameTooLong(int max) {
+    return 'استخدم $max حرفاً أو أقل';
+  }
+
+  @override
+  String get renameGroup => 'تغيير اسم المجموعة';
+
+  @override
+  String get noGroups =>
+      'لا توجد مجموعات بعد. أنشئ مجموعة لتقسيم الإيجار أو الطلبات أو الرحلات مع أصدقائك.';
+
+  @override
+  String get groupsLoadError =>
+      'تعذر تحميل مجموعاتك. المجموعات تحتاج إلى اتصال بالإنترنت.';
+
+  @override
+  String get groupNotFound => 'هذه المجموعة لم تعد موجودة.';
+
+  @override
+  String youAreOwed(String amount) {
+    return 'لك $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'عليك $amount';
+  }
+
+  @override
+  String get settledUp => 'لا ديون';
+
+  @override
+  String getsBack(String amount) {
+    return 'يسترد $amount';
+  }
+
+  @override
+  String owes(String amount) {
+    return 'عليه $amount';
+  }
+
+  @override
+  String get you => 'أنت';
+
+  @override
+  String get groupExpenses => 'المصروفات';
+
+  @override
+  String get groupBalances => 'الأرصدة';
+
+  @override
+  String get groupMembers => 'الأعضاء';
+
+  @override
+  String get groupCreator => 'المنشئ';
+
+  @override
+  String get addExpense => 'إضافة مصروف';
+
+  @override
+  String get noGroupExpenses => 'لا توجد مصروفات بعد. أضف أول مصروف مشترك.';
+
+  @override
+  String paidByOn(String name, String date) {
+    return 'دفع $name · $date';
+  }
+
+  @override
+  String yourShare(String amount) {
+    return 'نصيبك: $amount';
+  }
+
+  @override
+  String get deleteExpenseTitle => 'حذف هذا المصروف؟';
+
+  @override
+  String get deleteExpenseBody => 'سيُعاد حساب الأرصدة بدونه.';
+
+  @override
+  String get addMember => 'إضافة عضو';
+
+  @override
+  String get memberEmail => 'البريد الإلكتروني لصديقك';
+
+  @override
+  String get memberEmailHint => 'يجب أن يكون لديه حساب FinTrack بهذا البريد.';
+
+  @override
+  String memberAdded(String name) {
+    return 'تمت إضافة $name';
+  }
+
+  @override
+  String get invalidEmail => 'اكتب بريداً إلكترونياً صحيحاً';
+
+  @override
+  String get leaveGroup => 'مغادرة المجموعة';
+
+  @override
+  String get leaveGroupTitle => 'مغادرة هذه المجموعة؟';
+
+  @override
+  String get leaveGroupBody => 'لن ترى مصروفاتها بعد الآن.';
+
+  @override
+  String get leaveGroupUnsettled => 'سوِّ رصيدك قبل المغادرة.';
+
+  @override
+  String get deleteGroup => 'حذف المجموعة';
+
+  @override
+  String get deleteGroupTitle => 'حذف هذه المجموعة؟';
+
+  @override
+  String get deleteGroupBody => 'ستُحذف مصروفاتها ومدفوعاتها لكل الأعضاء.';
+
+  @override
+  String get errUserNotFound => 'لا يوجد مستخدم FinTrack بهذا البريد.';
+
+  @override
+  String get errAlreadyMember => 'هذا الشخص موجود بالفعل في المجموعة.';
+
+  @override
+  String get errNotAllowed => 'منشئ المجموعة فقط يمكنه فعل ذلك.';
+
+  @override
+  String get errOffline =>
+      'لا يوجد اتصال بالإنترنت. المجموعات تحتاج إلى الإنترنت.';
+
+  @override
+  String get errGeneric => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get expenseDescription => 'على ماذا؟ مثلاً: الإيجار';
+
+  @override
+  String get expenseDescriptionRequired => 'اكتب وصفاً';
+
+  @override
+  String get invalidAmount => 'اكتب مبلغاً أكبر من 0 بحد أقصى رقمين عشريين';
+
+  @override
+  String get paidBy => 'دفع بواسطة';
+
+  @override
+  String get splitType => 'التقسيم';
+
+  @override
+  String get splitEqual => 'بالتساوي';
+
+  @override
+  String get splitExact => 'مبالغ';
+
+  @override
+  String get splitPercent => 'نسب';
+
+  @override
+  String splitEachPays(String amount) {
+    return '$amount لكل شخص';
+  }
+
+  @override
+  String splitLeft(String amount) {
+    return 'متبقٍ $amount للتوزيع';
+  }
+
+  @override
+  String splitOver(String amount) {
+    return 'زيادة $amount';
+  }
+
+  @override
+  String percentLeft(String percent) {
+    return 'متبقٍ $percent% للتوزيع';
+  }
+
+  @override
+  String percentOver(String percent) {
+    return 'زيادة $percent%';
+  }
+
+  @override
+  String get splitAllAssigned => 'تم توزيع المبلغ بالكامل';
+
+  @override
+  String get errNoParticipants => 'اختر شخصاً واحداً على الأقل للتقسيم.';
+
+  @override
+  String get errExactMismatch => 'يجب أن يساوي مجموع المبالغ الإجمالي.';
+
+  @override
+  String get errPercentMismatch => 'يجب أن يكون مجموع النسب 100%.';
+
+  @override
+  String get settleUp => 'تسوية الديون';
+
+  @override
+  String simplifiedHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count دفعة تسوي كل شيء',
+      few: '$count دفعات تسوي كل شيء',
+      two: 'دفعتان تسويان كل شيء',
+      one: 'دفعة واحدة تسوي كل شيء',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allSettled => 'الجميع متساوون 🎉';
+
+  @override
+  String paysTo(String from, String to) {
+    return '$from يدفع لـ $to';
+  }
+
+  @override
+  String get markPaid => 'تم الدفع';
+
+  @override
+  String get settleUpTitle => 'تسجيل دفعة';
+
+  @override
+  String get settleHint => 'قلل المبلغ إذا كانت الدفعة جزئية.';
+
+  @override
+  String get settleConfirm => 'حفظ الدفعة';
+
+  @override
+  String settleTooMuch(String amount) {
+    return 'لا يمكن أن يزيد عن $amount';
+  }
+
+  @override
+  String get paymentRecorded => 'تم حفظ الدفعة';
+
+  @override
+  String get paymentsHistory => 'المدفوعات';
+
+  @override
+  String paidBack(String from, String to) {
+    return '$from دفع لـ $to';
+  }
+
+  @override
+  String get account => 'الحساب';
+
+  @override
+  String get preferences => 'التفضيلات';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get profileSaved => 'تم حفظ الملف الشخصي';
+
+  @override
+  String get fieldRequired => 'هذا الحقل مطلوب';
+
+  @override
+  String allowanceOnDay(int day) {
+    return 'المصروف الشهري · يصل يوم $day';
+  }
+
+  @override
+  String get settings => 'الإعدادات';
+
+  @override
+  String get settingsSubtitle => 'المظهر واللغة';
+
+  @override
+  String get theme => 'المظهر';
+
+  @override
+  String get themeSystem => 'مثل الهاتف';
+
+  @override
+  String get themeLight => 'فاتح';
+
+  @override
+  String get themeDark => 'داكن';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get languageSystem => 'لغة الهاتف';
+
+  @override
+  String get signOutTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get signOutBody => 'سيتم حفظ بياناتك على السحابة أولاً.';
+
+  @override
+  String get categoriesManager => 'الفئات';
+
+  @override
+  String get myCategories => 'فئاتك';
+
+  @override
+  String get defaultCategories => 'الفئات الافتراضية';
+
+  @override
+  String get noCustomCategories => 'لا توجد فئات خاصة بك بعد. اضغط إضافة فئة.';
+
+  @override
+  String get addCategory => 'إضافة فئة';
+
+  @override
+  String get editCategory => 'تعديل الفئة';
+
+  @override
+  String get categoryName => 'اسم الفئة';
+
+  @override
+  String get categoryNameRequired => 'اكتب اسماً';
+
+  @override
+  String get categoryNameTaken => 'لديك فئة بهذا الاسم بالفعل.';
+
+  @override
+  String get categoryIcon => 'الأيقونة';
+
+  @override
+  String get defaultCategoryLocked => 'لا يمكن تغيير الفئات الافتراضية';
+
+  @override
+  String get deleteCategoryTitle => 'حذف هذه الفئة؟';
+
+  @override
+  String get deleteCategoryBody => 'ستبقى المعاملات وتظهر كفئة محذوفة.';
 }

@@ -276,6 +276,448 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tapToUse => 'tap to use';
 
   @override
+  String get previousMonth => 'Previous month';
+
+  @override
+  String get nextMonth => 'Next month';
+
+  @override
+  String get safeToSpendTitle => 'Safe to spend today';
+
+  @override
+  String safeToSpendDaysLeft(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days until your allowance',
+      one: '1 day until your allowance',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String safeToSpendOver(String amount) {
+    return 'You\'re over your allowance by $amount';
+  }
+
+  @override
+  String get safeToSpendNoAllowance =>
+      'Add your allowance in Profile to see how much you can spend each day.';
+
+  @override
+  String budgetsAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count budgets need attention',
+      one: '1 budget needs attention',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get overallBudget => 'Overall budget';
+
+  @override
+  String get categoryBudgets => 'Category budgets';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String budgetLeft(String amount) {
+    return '$amount left';
+  }
+
+  @override
+  String budgetWarning(int percent, String amount) {
+    return '$percent% used · $amount left';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get budgetsEmptyTitle => 'No budgets for this month yet';
+
+  @override
+  String get budgetsEmptyBody =>
+      'Set a monthly limit and we\'ll warn you at 80% and 100%.';
+
+  @override
+  String get setBudget => 'Set a budget';
+
+  @override
+  String get addBudget => 'Add budget';
+
+  @override
+  String get budgetsLoadError => 'Couldn\'t load your budgets.';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get newBudget => 'New budget';
+
+  @override
+  String get editBudget => 'Edit budget';
+
+  @override
+  String get budgetCategory => 'Category';
+
+  @override
+  String get budgetLimit => 'Monthly limit (EGP)';
+
+  @override
+  String get pickCategory => 'Pick a category';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get budgetDuplicate =>
+      'This category already has a budget this month.';
+
+  @override
+  String get deletedCategory => 'Deleted category';
+
+  @override
+  String get allCategoriesBudgeted =>
+      'Every category already has a budget this month.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get deleteBudgetTitle => 'Delete this budget?';
+
+  @override
+  String get deleteBudgetBody =>
+      'Your transactions stay; only the limit is removed.';
+
+  @override
+  String get budgetSaveError => 'Couldn\'t save. Please try again.';
+
+  @override
+  String get extraIncomeTitle => 'Extra income';
+
+  @override
+  String get extraIncomePending => 'Not used yet · tap to choose';
+
+  @override
+  String get extraIncomeCounted => 'Counted in safe-to-spend';
+
+  @override
+  String extraIncomeToBudget(String category) {
+    return 'Added to the $category budget';
+  }
+
+  @override
+  String get incomeFallbackName => 'Income';
+
+  @override
+  String incomeDecisionTitle(String amount) {
+    return 'How should we use $amount?';
+  }
+
+  @override
+  String get incomeDecisionBody =>
+      'Extra income isn\'t counted anywhere until you choose.';
+
+  @override
+  String get incomeUseLabel => 'Use this money for';
+
+  @override
+  String get incomeUseSafe => 'Safe-to-spend (anything)';
+
+  @override
+  String incomeUseBudget(String category) {
+    return '$category budget';
+  }
+
+  @override
+  String get incomeUsePick => 'Choose how to use it';
+
+  @override
+  String get incomeOnlySafeEarlier =>
+      'This came in last month, so it can only go to safe-to-spend.';
+
+  @override
+  String get incomeNoBudgetsHint =>
+      'Set a category budget to put money toward it.';
+
+  @override
+  String safeToSpendIncludesExtra(String amount) {
+    return 'Includes $amount extra income';
+  }
+
+  @override
+  String safeToSpendPendingIncome(String amount) {
+    return '$amount extra income not counted yet';
+  }
+
+  @override
+  String budgetIncludesExtra(String amount) {
+    return '+$amount extra income';
+  }
+
+  @override
+  String budgetDetailOf(String limit) {
+    return 'of $limit';
+  }
+
+  @override
+  String budgetDetailWarning(int percent) {
+    return 'You\'ve used $percent% of this budget.';
+  }
+
+  @override
+  String budgetDetailOver(String amount) {
+    return 'You\'re over this budget by $amount.';
+  }
+
+  @override
+  String budgetPacePerDay(String amount, int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'for the next $days days',
+      one: 'for today',
+    );
+    return '$amount a day $_temp0';
+  }
+
+  @override
+  String get budgetPaceNone => 'Nothing left to spend here this month.';
+
+  @override
+  String get budgetPaceWillExceed =>
+      'At this pace you\'ll go over by the end of the month.';
+
+  @override
+  String get budgetTransactions => 'Transactions';
+
+  @override
+  String get budgetNoTransactions => 'No spending in this budget yet.';
+
+  @override
+  String get budgetNotFound => 'This budget doesn\'t exist anymore.';
+
+  @override
+  String get backToBudgets => 'Back to budgets';
+
+  @override
+  String get goals => 'Savings goals';
+
+  @override
+  String get goalsEmptyTitle => 'No savings goals yet';
+
+  @override
+  String get goalsEmptyBody =>
+      'Pick something to save for and we\'ll tell you how much to put aside each month.';
+
+  @override
+  String get addGoal => 'Add goal';
+
+  @override
+  String get newGoal => 'New goal';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get goalName => 'Goal name (e.g. Laptop)';
+
+  @override
+  String get goalTarget => 'Target amount (EGP)';
+
+  @override
+  String get goalDeadline => 'Deadline (optional)';
+
+  @override
+  String get goalNoDeadline => 'No deadline';
+
+  @override
+  String get goalClearDeadline => 'Remove deadline';
+
+  @override
+  String get goalNameRequired => 'Enter a name';
+
+  @override
+  String goalSavedOf(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String goalDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get goalReached => 'Goal reached';
+
+  @override
+  String goalOnTrack(String amount) {
+    return 'On track · save $amount a month';
+  }
+
+  @override
+  String goalBehind(String shortfall, String amount) {
+    return 'Behind by $shortfall · save $amount a month';
+  }
+
+  @override
+  String goalOverdue(String amount) {
+    return 'Deadline passed · $amount to go';
+  }
+
+  @override
+  String goalToGo(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String get goalsLoadError => 'Couldn\'t load your goals.';
+
+  @override
+  String get deleteGoalTitle => 'Delete this goal?';
+
+  @override
+  String get deleteGoalBody => 'The money you saved in it is deleted too.';
+
+  @override
+  String goalDetailOf(String target) {
+    return 'of $target';
+  }
+
+  @override
+  String get goalRowDeadline => 'Deadline';
+
+  @override
+  String get goalRowPerMonth => 'Needed per month';
+
+  @override
+  String get goalRowExpected => 'Should have saved by today';
+
+  @override
+  String get addContribution => 'Add contribution';
+
+  @override
+  String get contributionsTitle => 'Contributions';
+
+  @override
+  String get goalNoContributions =>
+      'Nothing saved for this goal yet. Add your first contribution.';
+
+  @override
+  String get goalNotFound => 'This goal doesn\'t exist anymore.';
+
+  @override
+  String get backToGoals => 'Back to goals';
+
+  @override
+  String contributionTo(String goal) {
+    return 'Adding to $goal';
+  }
+
+  @override
+  String get contributionAmount => 'Amount (EGP)';
+
+  @override
+  String get contributionDate => 'Date';
+
+  @override
+  String get contributionAmountTooBig =>
+      'That\'s too much for one contribution. Check the amount.';
+
+  @override
+  String get contributionSaveError =>
+      'Couldn\'t save your contribution. Please try again.';
+
+  @override
+  String get notificationSettings => 'Notifications';
+
+  @override
+  String get notifBudgetAlertsHeader => 'Budget alerts';
+
+  @override
+  String get notifRemindersHeader => 'Reminders';
+
+  @override
+  String get notifBudget80 => 'At 80% of a budget';
+
+  @override
+  String get notifBudget80Sub => 'A heads-up while there\'s still some left.';
+
+  @override
+  String get notifBudget100 => 'When a budget is used up';
+
+  @override
+  String get notifBudget100Sub => 'At 100% of the limit.';
+
+  @override
+  String get notifAllowance => 'Allowance day';
+
+  @override
+  String notifAllowanceOn(int day) {
+    return 'A reminder on day $day of every month, in the morning.';
+  }
+
+  @override
+  String get notifAllowanceNoDay =>
+      'Add your allowance day in your profile to use this.';
+
+  @override
+  String get notifBills => 'Bill reminders';
+
+  @override
+  String get notifBillsSub => 'A day before a recurring bill is due.';
+
+  @override
+  String get notifPermissionDenied =>
+      'Notifications are turned off for FinTrack. Turn them on in your phone\'s settings.';
+
+  @override
+  String get notifSaveError => 'Couldn\'t save that. Please try again.';
+
+  @override
+  String get notifLoadError => 'Couldn\'t load your notification settings.';
+
+  @override
+  String notifBudgetWarningTitle(String name, int percent) {
+    return '$name is at $percent%';
+  }
+
+  @override
+  String notifBudgetWarningBody(String remaining) {
+    return '$remaining left in this budget.';
+  }
+
+  @override
+  String notifBudgetExceededTitle(String name) {
+    return '$name budget used up';
+  }
+
+  @override
+  String notifBudgetExceededBody(String over) {
+    return 'You\'re $over over this month.';
+  }
+
+  @override
+  String get notifAllowanceTitle => 'It\'s allowance day';
+
+  @override
+  String get notifAllowanceBody =>
+      'Log your allowance so your budget stays accurate.';
+
+  @override
   String get addTransaction => 'Add transaction';
 
   @override
@@ -297,9 +739,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get category => 'Category';
 
   @override
-  String get pickCategory => 'Pick a category';
-
-  @override
   String get chooseWallet => 'Choose a wallet';
 
   @override
@@ -310,15 +749,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dateLabel => 'Date';
-
-  @override
-  String get save => 'Save';
-
-  @override
-  String get delete => 'Delete';
-
-  @override
-  String get cancel => 'Cancel';
 
   @override
   String get deleteTransactionConfirm =>
@@ -382,4 +812,474 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeAll => 'See all';
+
+  @override
+  String get searchTransactions => 'Search transactions';
+
+  @override
+  String get searchHint => 'Search notes and merchants';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get applyFilters => 'Apply';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get anyDate => 'Any date';
+
+  @override
+  String get minAmount => 'Min (EGP)';
+
+  @override
+  String get maxAmount => 'Max (EGP)';
+
+  @override
+  String get minAboveMax => 'Min must not be more than max';
+
+  @override
+  String get noMatchingTransactions => 'No transactions match your search.';
+
+  @override
+  String resultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurring => 'Recurring';
+
+  @override
+  String get addRecurring => 'Add recurring';
+
+  @override
+  String get editRecurring => 'Edit recurring';
+
+  @override
+  String get noRecurringRules =>
+      'No recurring transactions yet. Add your rent, transport or subscriptions.';
+
+  @override
+  String get repeats => 'Repeats';
+
+  @override
+  String get freqDaily => 'Daily';
+
+  @override
+  String get freqWeekly => 'Weekly';
+
+  @override
+  String get freqMonthly => 'Monthly';
+
+  @override
+  String get freqYearly => 'Yearly';
+
+  @override
+  String get nextDate => 'Next date';
+
+  @override
+  String get nextDateHint =>
+      'The transaction is added automatically on this date.';
+
+  @override
+  String nextOn(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get paused => 'Paused';
+
+  @override
+  String get ruleOverdue => 'Overdue: check the wallet balance';
+
+  @override
+  String get deleteRecurringConfirm =>
+      'Delete this recurring transaction? Past transactions are kept.';
+
+  @override
+  String get ruleNotFound => 'This recurring transaction no longer exists.';
+
+  @override
+  String get scanReceipt => 'Scan receipt';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get receiptConfirmTitle => 'Check the receipt details';
+
+  @override
+  String get receiptCheckHint => 'Please check each field before using it.';
+
+  @override
+  String get receiptNoAmount =>
+      'We couldn\'t find the amount. Please type it from the receipt.';
+
+  @override
+  String get receiptScanFailed =>
+      'Couldn\'t read the receipt. Try a clearer photo, or enter the details by hand.';
+
+  @override
+  String get useDetails => 'Use these details';
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get groupNameHint => 'e.g. Flat 12, Dahab trip';
+
+  @override
+  String get groupNameRequired => 'Enter a group name';
+
+  @override
+  String nameTooLong(int max) {
+    return 'Use $max characters or fewer';
+  }
+
+  @override
+  String get renameGroup => 'Rename group';
+
+  @override
+  String get noGroups =>
+      'No groups yet. Create one to split rent, food orders or trips with friends.';
+
+  @override
+  String get groupsLoadError =>
+      'Couldn\'t load your groups. Groups need an internet connection.';
+
+  @override
+  String get groupNotFound => 'This group no longer exists.';
+
+  @override
+  String youAreOwed(String amount) {
+    return 'You are owed $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String get settledUp => 'Settled up';
+
+  @override
+  String getsBack(String amount) {
+    return 'gets back $amount';
+  }
+
+  @override
+  String owes(String amount) {
+    return 'owes $amount';
+  }
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get groupExpenses => 'Expenses';
+
+  @override
+  String get groupBalances => 'Balances';
+
+  @override
+  String get groupMembers => 'Members';
+
+  @override
+  String get groupCreator => 'Creator';
+
+  @override
+  String get addExpense => 'Add expense';
+
+  @override
+  String get noGroupExpenses => 'No expenses yet. Add the first shared cost.';
+
+  @override
+  String paidByOn(String name, String date) {
+    return '$name paid · $date';
+  }
+
+  @override
+  String yourShare(String amount) {
+    return 'Your share: $amount';
+  }
+
+  @override
+  String get deleteExpenseTitle => 'Delete this expense?';
+
+  @override
+  String get deleteExpenseBody => 'Balances are worked out again without it.';
+
+  @override
+  String get addMember => 'Add member';
+
+  @override
+  String get memberEmail => 'Friend\'s email';
+
+  @override
+  String get memberEmailHint => 'They need a FinTrack account with this email.';
+
+  @override
+  String memberAdded(String name) {
+    return '$name was added';
+  }
+
+  @override
+  String get invalidEmail => 'Enter a valid email';
+
+  @override
+  String get leaveGroup => 'Leave group';
+
+  @override
+  String get leaveGroupTitle => 'Leave this group?';
+
+  @override
+  String get leaveGroupBody => 'You won\'t see its expenses any more.';
+
+  @override
+  String get leaveGroupUnsettled => 'Settle your balance before leaving.';
+
+  @override
+  String get deleteGroup => 'Delete group';
+
+  @override
+  String get deleteGroupTitle => 'Delete this group?';
+
+  @override
+  String get deleteGroupBody =>
+      'Its expenses and payments are deleted for everyone.';
+
+  @override
+  String get errUserNotFound => 'No FinTrack user has this email.';
+
+  @override
+  String get errAlreadyMember => 'This person is already in the group.';
+
+  @override
+  String get errNotAllowed => 'Only the group creator can do this.';
+
+  @override
+  String get errOffline => 'No internet connection. Groups need to be online.';
+
+  @override
+  String get errGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get expenseDescription => 'What was it for? e.g. Rent';
+
+  @override
+  String get expenseDescriptionRequired => 'Enter a description';
+
+  @override
+  String get invalidAmount => 'Enter an amount above 0 with up to 2 decimals';
+
+  @override
+  String get paidBy => 'Paid by';
+
+  @override
+  String get splitType => 'Split';
+
+  @override
+  String get splitEqual => 'Equally';
+
+  @override
+  String get splitExact => 'Amounts';
+
+  @override
+  String get splitPercent => 'Percent';
+
+  @override
+  String splitEachPays(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String splitLeft(String amount) {
+    return '$amount left to assign';
+  }
+
+  @override
+  String splitOver(String amount) {
+    return '$amount too much';
+  }
+
+  @override
+  String percentLeft(String percent) {
+    return '$percent% left to assign';
+  }
+
+  @override
+  String percentOver(String percent) {
+    return '$percent% too much';
+  }
+
+  @override
+  String get splitAllAssigned => 'Everything is assigned';
+
+  @override
+  String get errNoParticipants => 'Choose at least one person to split with.';
+
+  @override
+  String get errExactMismatch => 'The amounts must add up to the total.';
+
+  @override
+  String get errPercentMismatch => 'The percentages must add up to 100%.';
+
+  @override
+  String get settleUp => 'Settle up';
+
+  @override
+  String simplifiedHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments settle everything',
+      one: '1 payment settles everything',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allSettled => 'Everyone is settled up 🎉';
+
+  @override
+  String paysTo(String from, String to) {
+    return '$from pays $to';
+  }
+
+  @override
+  String get markPaid => 'Mark paid';
+
+  @override
+  String get settleUpTitle => 'Record a payment';
+
+  @override
+  String get settleHint => 'Lower the amount for a partial payment.';
+
+  @override
+  String get settleConfirm => 'Save payment';
+
+  @override
+  String settleTooMuch(String amount) {
+    return 'Can\'t be more than $amount';
+  }
+
+  @override
+  String get paymentRecorded => 'Payment saved';
+
+  @override
+  String get paymentsHistory => 'Payments';
+
+  @override
+  String paidBack(String from, String to) {
+    return '$from paid $to';
+  }
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String allowanceOnDay(int day) {
+    return 'Monthly allowance · arrives on day $day';
+  }
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get settingsSubtitle => 'Theme and language';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeSystem => 'Same as phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageSystem => 'Phone language';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutBody => 'Your data is saved to the cloud first.';
+
+  @override
+  String get categoriesManager => 'Categories';
+
+  @override
+  String get myCategories => 'Your categories';
+
+  @override
+  String get defaultCategories => 'Default categories';
+
+  @override
+  String get noCustomCategories =>
+      'No categories of your own yet. Tap Add category.';
+
+  @override
+  String get addCategory => 'Add category';
+
+  @override
+  String get editCategory => 'Edit category';
+
+  @override
+  String get categoryName => 'Category name';
+
+  @override
+  String get categoryNameRequired => 'Enter a name';
+
+  @override
+  String get categoryNameTaken => 'You already have a category with this name.';
+
+  @override
+  String get categoryIcon => 'Icon';
+
+  @override
+  String get defaultCategoryLocked => 'Default categories can\'t be changed';
+
+  @override
+  String get deleteCategoryTitle => 'Delete this category?';
+
+  @override
+  String get deleteCategoryBody =>
+      'Transactions in it are kept and show as a deleted category.';
 }

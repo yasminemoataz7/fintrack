@@ -590,6 +590,702 @@ abstract class AppLocalizations {
   /// **'tap to use'**
   String get tapToUse;
 
+  /// No description provided for @previousMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get nextMonth;
+
+  /// No description provided for @safeToSpendTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe to spend today'**
+  String get safeToSpendTitle;
+
+  /// No description provided for @safeToSpendDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day until your allowance} other{{days} days until your allowance}}'**
+  String safeToSpendDaysLeft(int days);
+
+  /// No description provided for @safeToSpendOver.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re over your allowance by {amount}'**
+  String safeToSpendOver(String amount);
+
+  /// No description provided for @safeToSpendNoAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your allowance in Profile to see how much you can spend each day.'**
+  String get safeToSpendNoAllowance;
+
+  /// No description provided for @budgetsAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 budget needs attention} other{{count} budgets need attention}}'**
+  String budgetsAttention(int count);
+
+  /// No description provided for @overallBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall budget'**
+  String get overallBudget;
+
+  /// No description provided for @categoryBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Category budgets'**
+  String get categoryBudgets;
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @budgetLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left'**
+  String budgetLeft(String amount);
+
+  /// No description provided for @budgetWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% used · {amount} left'**
+  String budgetWarning(int percent, String amount);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String budgetOver(String amount);
+
+  /// No description provided for @budgetsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No budgets for this month yet'**
+  String get budgetsEmptyTitle;
+
+  /// No description provided for @budgetsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a monthly limit and we\'ll warn you at 80% and 100%.'**
+  String get budgetsEmptyBody;
+
+  /// No description provided for @setBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a budget'**
+  String get setBudget;
+
+  /// No description provided for @addBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Add budget'**
+  String get addBudget;
+
+  /// No description provided for @budgetsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your budgets.'**
+  String get budgetsLoadError;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgain;
+
+  /// No description provided for @newBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'New budget'**
+  String get newBudget;
+
+  /// No description provided for @editBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit budget'**
+  String get editBudget;
+
+  /// No description provided for @budgetCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get budgetCategory;
+
+  /// No description provided for @budgetLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly limit (EGP)'**
+  String get budgetLimit;
+
+  /// No description provided for @pickCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category'**
+  String get pickCategory;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @budgetDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'This category already has a budget this month.'**
+  String get budgetDuplicate;
+
+  /// No description provided for @deletedCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted category'**
+  String get deletedCategory;
+
+  /// No description provided for @allCategoriesBudgeted.
+  ///
+  /// In en, this message translates to:
+  /// **'Every category already has a budget this month.'**
+  String get allCategoriesBudgeted;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @deleteBudgetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this budget?'**
+  String get deleteBudgetTitle;
+
+  /// No description provided for @deleteBudgetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your transactions stay; only the limit is removed.'**
+  String get deleteBudgetBody;
+
+  /// No description provided for @budgetSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save. Please try again.'**
+  String get budgetSaveError;
+
+  /// No description provided for @extraIncomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra income'**
+  String get extraIncomeTitle;
+
+  /// No description provided for @extraIncomePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Not used yet · tap to choose'**
+  String get extraIncomePending;
+
+  /// No description provided for @extraIncomeCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted in safe-to-spend'**
+  String get extraIncomeCounted;
+
+  /// No description provided for @extraIncomeToBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the {category} budget'**
+  String extraIncomeToBudget(String category);
+
+  /// No description provided for @incomeFallbackName.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get incomeFallbackName;
+
+  /// No description provided for @incomeDecisionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How should we use {amount}?'**
+  String incomeDecisionTitle(String amount);
+
+  /// No description provided for @incomeDecisionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra income isn\'t counted anywhere until you choose.'**
+  String get incomeDecisionBody;
+
+  /// No description provided for @incomeUseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this money for'**
+  String get incomeUseLabel;
+
+  /// No description provided for @incomeUseSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Safe-to-spend (anything)'**
+  String get incomeUseSafe;
+
+  /// No description provided for @incomeUseBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} budget'**
+  String incomeUseBudget(String category);
+
+  /// No description provided for @incomeUsePick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how to use it'**
+  String get incomeUsePick;
+
+  /// No description provided for @incomeOnlySafeEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'This came in last month, so it can only go to safe-to-spend.'**
+  String get incomeOnlySafeEarlier;
+
+  /// No description provided for @incomeNoBudgetsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a category budget to put money toward it.'**
+  String get incomeNoBudgetsHint;
+
+  /// No description provided for @safeToSpendIncludesExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes {amount} extra income'**
+  String safeToSpendIncludesExtra(String amount);
+
+  /// No description provided for @safeToSpendPendingIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} extra income not counted yet'**
+  String safeToSpendPendingIncome(String amount);
+
+  /// No description provided for @budgetIncludesExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'+{amount} extra income'**
+  String budgetIncludesExtra(String amount);
+
+  /// No description provided for @budgetDetailOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {limit}'**
+  String budgetDetailOf(String limit);
+
+  /// No description provided for @budgetDetailWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve used {percent}% of this budget.'**
+  String budgetDetailWarning(int percent);
+
+  /// No description provided for @budgetDetailOver.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re over this budget by {amount}.'**
+  String budgetDetailOver(String amount);
+
+  /// No description provided for @budgetPacePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a day {days, plural, =1{for today} other{for the next {days} days}}'**
+  String budgetPacePerDay(String amount, int days);
+
+  /// No description provided for @budgetPaceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing left to spend here this month.'**
+  String get budgetPaceNone;
+
+  /// No description provided for @budgetPaceWillExceed.
+  ///
+  /// In en, this message translates to:
+  /// **'At this pace you\'ll go over by the end of the month.'**
+  String get budgetPaceWillExceed;
+
+  /// No description provided for @budgetTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get budgetTransactions;
+
+  /// No description provided for @budgetNoTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No spending in this budget yet.'**
+  String get budgetNoTransactions;
+
+  /// No description provided for @budgetNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This budget doesn\'t exist anymore.'**
+  String get budgetNotFound;
+
+  /// No description provided for @backToBudgets.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to budgets'**
+  String get backToBudgets;
+
+  /// No description provided for @goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get goals;
+
+  /// No description provided for @goalsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No savings goals yet'**
+  String get goalsEmptyTitle;
+
+  /// No description provided for @goalsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick something to save for and we\'ll tell you how much to put aside each month.'**
+  String get goalsEmptyBody;
+
+  /// No description provided for @addGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get addGoal;
+
+  /// No description provided for @newGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get newGoal;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editGoal;
+
+  /// No description provided for @goalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name (e.g. Laptop)'**
+  String get goalName;
+
+  /// No description provided for @goalTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount (EGP)'**
+  String get goalTarget;
+
+  /// No description provided for @goalDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline (optional)'**
+  String get goalDeadline;
+
+  /// No description provided for @goalNoDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'No deadline'**
+  String get goalNoDeadline;
+
+  /// No description provided for @goalClearDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove deadline'**
+  String get goalClearDeadline;
+
+  /// No description provided for @goalNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get goalNameRequired;
+
+  /// No description provided for @goalSavedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String goalSavedOf(String saved, String target);
+
+  /// No description provided for @goalDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String goalDue(String date);
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get goalReached;
+
+  /// No description provided for @goalOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track · save {amount} a month'**
+  String goalOnTrack(String amount);
+
+  /// No description provided for @goalBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind by {shortfall} · save {amount} a month'**
+  String goalBehind(String shortfall, String amount);
+
+  /// No description provided for @goalOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline passed · {amount} to go'**
+  String goalOverdue(String amount);
+
+  /// No description provided for @goalToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String goalToGo(String amount);
+
+  /// No description provided for @goalsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your goals.'**
+  String get goalsLoadError;
+
+  /// No description provided for @deleteGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this goal?'**
+  String get deleteGoalTitle;
+
+  /// No description provided for @deleteGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The money you saved in it is deleted too.'**
+  String get deleteGoalBody;
+
+  /// No description provided for @goalDetailOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target}'**
+  String goalDetailOf(String target);
+
+  /// No description provided for @goalRowDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get goalRowDeadline;
+
+  /// No description provided for @goalRowPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed per month'**
+  String get goalRowPerMonth;
+
+  /// No description provided for @goalRowExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Should have saved by today'**
+  String get goalRowExpected;
+
+  /// No description provided for @addContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contribution'**
+  String get addContribution;
+
+  /// No description provided for @contributionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributions'**
+  String get contributionsTitle;
+
+  /// No description provided for @goalNoContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved for this goal yet. Add your first contribution.'**
+  String get goalNoContributions;
+
+  /// No description provided for @goalNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal doesn\'t exist anymore.'**
+  String get goalNotFound;
+
+  /// No description provided for @backToGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to goals'**
+  String get backToGoals;
+
+  /// No description provided for @contributionTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding to {goal}'**
+  String contributionTo(String goal);
+
+  /// No description provided for @contributionAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (EGP)'**
+  String get contributionAmount;
+
+  /// No description provided for @contributionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get contributionDate;
+
+  /// No description provided for @contributionAmountTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s too much for one contribution. Check the amount.'**
+  String get contributionAmountTooBig;
+
+  /// No description provided for @contributionSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your contribution. Please try again.'**
+  String get contributionSaveError;
+
+  /// No description provided for @notificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationSettings;
+
+  /// No description provided for @notifBudgetAlertsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget alerts'**
+  String get notifBudgetAlertsHeader;
+
+  /// No description provided for @notifRemindersHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifRemindersHeader;
+
+  /// No description provided for @notifBudget80.
+  ///
+  /// In en, this message translates to:
+  /// **'At 80% of a budget'**
+  String get notifBudget80;
+
+  /// No description provided for @notifBudget80Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'A heads-up while there\'s still some left.'**
+  String get notifBudget80Sub;
+
+  /// No description provided for @notifBudget100.
+  ///
+  /// In en, this message translates to:
+  /// **'When a budget is used up'**
+  String get notifBudget100;
+
+  /// No description provided for @notifBudget100Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'At 100% of the limit.'**
+  String get notifBudget100Sub;
+
+  /// No description provided for @notifAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance day'**
+  String get notifAllowance;
+
+  /// No description provided for @notifAllowanceOn.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder on day {day} of every month, in the morning.'**
+  String notifAllowanceOn(int day);
+
+  /// No description provided for @notifAllowanceNoDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your allowance day in your profile to use this.'**
+  String get notifAllowanceNoDay;
+
+  /// No description provided for @notifBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminders'**
+  String get notifBills;
+
+  /// No description provided for @notifBillsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A day before a recurring bill is due.'**
+  String get notifBillsSub;
+
+  /// No description provided for @notifPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for FinTrack. Turn them on in your phone\'s settings.'**
+  String get notifPermissionDenied;
+
+  /// No description provided for @notifSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that. Please try again.'**
+  String get notifSaveError;
+
+  /// No description provided for @notifLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your notification settings.'**
+  String get notifLoadError;
+
+  /// No description provided for @notifBudgetWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is at {percent}%'**
+  String notifBudgetWarningTitle(String name, int percent);
+
+  /// No description provided for @notifBudgetWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} left in this budget.'**
+  String notifBudgetWarningBody(String remaining);
+
+  /// No description provided for @notifBudgetExceededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} budget used up'**
+  String notifBudgetExceededTitle(String name);
+
+  /// No description provided for @notifBudgetExceededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re {over} over this month.'**
+  String notifBudgetExceededBody(String over);
+
+  /// No description provided for @notifAllowanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s allowance day'**
+  String get notifAllowanceTitle;
+
+  /// No description provided for @notifAllowanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your allowance so your budget stays accurate.'**
+  String get notifAllowanceBody;
+
   /// No description provided for @addTransaction.
   ///
   /// In en, this message translates to:
@@ -632,12 +1328,6 @@ abstract class AppLocalizations {
   /// **'Category'**
   String get category;
 
-  /// No description provided for @pickCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick a category'**
-  String get pickCategory;
-
   /// No description provided for @chooseWallet.
   ///
   /// In en, this message translates to:
@@ -661,24 +1351,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Date'**
   String get dateLabel;
-
-  /// No description provided for @save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
-
-  /// No description provided for @delete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
 
   /// No description provided for @deleteTransactionConfirm.
   ///
@@ -799,6 +1471,822 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See all'**
   String get seeAll;
+
+  /// No description provided for @searchTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transactions'**
+  String get searchTransactions;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search notes and merchants'**
+  String get searchHint;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @applyFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get applyFilters;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @filterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get filterAll;
+
+  /// No description provided for @anyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Any date'**
+  String get anyDate;
+
+  /// No description provided for @minAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Min (EGP)'**
+  String get minAmount;
+
+  /// No description provided for @maxAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Max (EGP)'**
+  String get maxAmount;
+
+  /// No description provided for @minAboveMax.
+  ///
+  /// In en, this message translates to:
+  /// **'Min must not be more than max'**
+  String get minAboveMax;
+
+  /// No description provided for @noMatchingTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions match your search.'**
+  String get noMatchingTransactions;
+
+  /// No description provided for @resultsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 result} other{{count} results}}'**
+  String resultsCount(int count);
+
+  /// No description provided for @recurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get recurring;
+
+  /// No description provided for @addRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring'**
+  String get addRecurring;
+
+  /// No description provided for @editRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring'**
+  String get editRecurring;
+
+  /// No description provided for @noRecurringRules.
+  ///
+  /// In en, this message translates to:
+  /// **'No recurring transactions yet. Add your rent, transport or subscriptions.'**
+  String get noRecurringRules;
+
+  /// No description provided for @repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get repeats;
+
+  /// No description provided for @freqDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get freqDaily;
+
+  /// No description provided for @freqWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get freqWeekly;
+
+  /// No description provided for @freqMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get freqMonthly;
+
+  /// No description provided for @freqYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get freqYearly;
+
+  /// No description provided for @nextDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next date'**
+  String get nextDate;
+
+  /// No description provided for @nextDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The transaction is added automatically on this date.'**
+  String get nextDateHint;
+
+  /// No description provided for @nextOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String nextOn(String date);
+
+  /// No description provided for @paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get paused;
+
+  /// No description provided for @ruleOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue: check the wallet balance'**
+  String get ruleOverdue;
+
+  /// No description provided for @deleteRecurringConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recurring transaction? Past transactions are kept.'**
+  String get deleteRecurringConfirm;
+
+  /// No description provided for @ruleNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This recurring transaction no longer exists.'**
+  String get ruleNotFound;
+
+  /// No description provided for @scanReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan receipt'**
+  String get scanReceipt;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @receiptConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the receipt details'**
+  String get receiptConfirmTitle;
+
+  /// No description provided for @receiptCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check each field before using it.'**
+  String get receiptCheckHint;
+
+  /// No description provided for @receiptNoAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find the amount. Please type it from the receipt.'**
+  String get receiptNoAmount;
+
+  /// No description provided for @receiptScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the receipt. Try a clearer photo, or enter the details by hand.'**
+  String get receiptScanFailed;
+
+  /// No description provided for @useDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these details'**
+  String get useDetails;
+
+  /// No description provided for @newGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'New group'**
+  String get newGroup;
+
+  /// No description provided for @groupNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Flat 12, Dahab trip'**
+  String get groupNameHint;
+
+  /// No description provided for @groupNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a group name'**
+  String get groupNameRequired;
+
+  /// No description provided for @nameTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Use {max} characters or fewer'**
+  String nameTooLong(int max);
+
+  /// No description provided for @renameGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename group'**
+  String get renameGroup;
+
+  /// No description provided for @noGroups.
+  ///
+  /// In en, this message translates to:
+  /// **'No groups yet. Create one to split rent, food orders or trips with friends.'**
+  String get noGroups;
+
+  /// No description provided for @groupsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your groups. Groups need an internet connection.'**
+  String get groupsLoadError;
+
+  /// No description provided for @groupNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This group no longer exists.'**
+  String get groupNotFound;
+
+  /// No description provided for @youAreOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are owed {amount}'**
+  String youAreOwed(String amount);
+
+  /// No description provided for @youOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount}'**
+  String youOwe(String amount);
+
+  /// No description provided for @settledUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled up'**
+  String get settledUp;
+
+  /// No description provided for @getsBack.
+  ///
+  /// In en, this message translates to:
+  /// **'gets back {amount}'**
+  String getsBack(String amount);
+
+  /// No description provided for @owes.
+  ///
+  /// In en, this message translates to:
+  /// **'owes {amount}'**
+  String owes(String amount);
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
+
+  /// No description provided for @groupExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get groupExpenses;
+
+  /// No description provided for @groupBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances'**
+  String get groupBalances;
+
+  /// No description provided for @groupMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Members'**
+  String get groupMembers;
+
+  /// No description provided for @groupCreator.
+  ///
+  /// In en, this message translates to:
+  /// **'Creator'**
+  String get groupCreator;
+
+  /// No description provided for @addExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add expense'**
+  String get addExpense;
+
+  /// No description provided for @noGroupExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses yet. Add the first shared cost.'**
+  String get noGroupExpenses;
+
+  /// No description provided for @paidByOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid · {date}'**
+  String paidByOn(String name, String date);
+
+  /// No description provided for @yourShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share: {amount}'**
+  String yourShare(String amount);
+
+  /// No description provided for @deleteExpenseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this expense?'**
+  String get deleteExpenseTitle;
+
+  /// No description provided for @deleteExpenseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances are worked out again without it.'**
+  String get deleteExpenseBody;
+
+  /// No description provided for @addMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Add member'**
+  String get addMember;
+
+  /// No description provided for @memberEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend\'s email'**
+  String get memberEmail;
+
+  /// No description provided for @memberEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'They need a FinTrack account with this email.'**
+  String get memberEmailHint;
+
+  /// No description provided for @memberAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} was added'**
+  String memberAdded(String name);
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email'**
+  String get invalidEmail;
+
+  /// No description provided for @leaveGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave group'**
+  String get leaveGroup;
+
+  /// No description provided for @leaveGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this group?'**
+  String get leaveGroupTitle;
+
+  /// No description provided for @leaveGroupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You won\'t see its expenses any more.'**
+  String get leaveGroupBody;
+
+  /// No description provided for @leaveGroupUnsettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle your balance before leaving.'**
+  String get leaveGroupUnsettled;
+
+  /// No description provided for @deleteGroup.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete group'**
+  String get deleteGroup;
+
+  /// No description provided for @deleteGroupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this group?'**
+  String get deleteGroupTitle;
+
+  /// No description provided for @deleteGroupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its expenses and payments are deleted for everyone.'**
+  String get deleteGroupBody;
+
+  /// No description provided for @errUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No FinTrack user has this email.'**
+  String get errUserNotFound;
+
+  /// No description provided for @errAlreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'This person is already in the group.'**
+  String get errAlreadyMember;
+
+  /// No description provided for @errNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the group creator can do this.'**
+  String get errNotAllowed;
+
+  /// No description provided for @errOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Groups need to be online.'**
+  String get errOffline;
+
+  /// No description provided for @errGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errGeneric;
+
+  /// No description provided for @expenseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What was it for? e.g. Rent'**
+  String get expenseDescription;
+
+  /// No description provided for @expenseDescriptionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a description'**
+  String get expenseDescriptionRequired;
+
+  /// No description provided for @invalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above 0 with up to 2 decimals'**
+  String get invalidAmount;
+
+  /// No description provided for @paidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid by'**
+  String get paidBy;
+
+  /// No description provided for @splitType.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get splitType;
+
+  /// No description provided for @splitEqual.
+  ///
+  /// In en, this message translates to:
+  /// **'Equally'**
+  String get splitEqual;
+
+  /// No description provided for @splitExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Amounts'**
+  String get splitExact;
+
+  /// No description provided for @splitPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get splitPercent;
+
+  /// No description provided for @splitEachPays.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} each'**
+  String splitEachPays(String amount);
+
+  /// No description provided for @splitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left to assign'**
+  String splitLeft(String amount);
+
+  /// No description provided for @splitOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} too much'**
+  String splitOver(String amount);
+
+  /// No description provided for @percentLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% left to assign'**
+  String percentLeft(String percent);
+
+  /// No description provided for @percentOver.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% too much'**
+  String percentOver(String percent);
+
+  /// No description provided for @splitAllAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is assigned'**
+  String get splitAllAssigned;
+
+  /// No description provided for @errNoParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose at least one person to split with.'**
+  String get errNoParticipants;
+
+  /// No description provided for @errExactMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The amounts must add up to the total.'**
+  String get errExactMismatch;
+
+  /// No description provided for @errPercentMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The percentages must add up to 100%.'**
+  String get errPercentMismatch;
+
+  /// No description provided for @settleUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle up'**
+  String get settleUp;
+
+  /// No description provided for @simplifiedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 payment settles everything} other{{count} payments settle everything}}'**
+  String simplifiedHint(int count);
+
+  /// No description provided for @allSettled.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone is settled up 🎉'**
+  String get allSettled;
+
+  /// No description provided for @paysTo.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} pays {to}'**
+  String paysTo(String from, String to);
+
+  /// No description provided for @markPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark paid'**
+  String get markPaid;
+
+  /// No description provided for @settleUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a payment'**
+  String get settleUpTitle;
+
+  /// No description provided for @settleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower the amount for a partial payment.'**
+  String get settleHint;
+
+  /// No description provided for @settleConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Save payment'**
+  String get settleConfirm;
+
+  /// No description provided for @settleTooMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be more than {amount}'**
+  String settleTooMuch(String amount);
+
+  /// No description provided for @paymentRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment saved'**
+  String get paymentRecorded;
+
+  /// No description provided for @paymentsHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get paymentsHistory;
+
+  /// No description provided for @paidBack.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} paid {to}'**
+  String paidBack(String from, String to);
+
+  /// No description provided for @account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account;
+
+  /// No description provided for @preferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get preferences;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @fieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'This field is required'**
+  String get fieldRequired;
+
+  /// No description provided for @allowanceOnDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly allowance · arrives on day {day}'**
+  String allowanceOnDay(int day);
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @settingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme and language'**
+  String get settingsSubtitle;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as phone'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get languageSystem;
+
+  /// No description provided for @signOutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// No description provided for @signOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data is saved to the cloud first.'**
+  String get signOutBody;
+
+  /// No description provided for @categoriesManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesManager;
+
+  /// No description provided for @myCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Your categories'**
+  String get myCategories;
+
+  /// No description provided for @defaultCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Default categories'**
+  String get defaultCategories;
+
+  /// No description provided for @noCustomCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories of your own yet. Tap Add category.'**
+  String get noCustomCategories;
+
+  /// No description provided for @addCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get addCategory;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit category'**
+  String get editCategory;
+
+  /// No description provided for @categoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name'**
+  String get categoryName;
+
+  /// No description provided for @categoryNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get categoryNameRequired;
+
+  /// No description provided for @categoryNameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a category with this name.'**
+  String get categoryNameTaken;
+
+  /// No description provided for @categoryIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get categoryIcon;
+
+  /// No description provided for @defaultCategoryLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Default categories can\'t be changed'**
+  String get defaultCategoryLocked;
+
+  /// No description provided for @deleteCategoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this category?'**
+  String get deleteCategoryTitle;
+
+  /// No description provided for @deleteCategoryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions in it are kept and show as a deleted category.'**
+  String get deleteCategoryBody;
 }
 
 class _AppLocalizationsDelegate

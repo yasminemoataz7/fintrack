@@ -10,13 +10,26 @@ import '../../features/auth/ui/reset_password_screen.dart';
 import '../../features/auth/ui/sign_up_screen.dart';
 import '../../features/auth/ui/splash_screen.dart';
 import '../../features/auth/ui/welcome_screen.dart';
+import '../../features/budgets/ui/budget_detail_screen.dart';
 import '../../features/budgets/ui/budgets_screen.dart';
 import '../../features/categories/ui/categorise_test_screen.dart';
+import '../../features/goals/ui/add_contribution_screen.dart';
+import '../../features/goals/ui/goal_detail_screen.dart';
+import '../../features/goals/ui/goals_screen.dart';
+import '../../features/groups/ui/add_shared_expense_screen.dart';
+import '../../features/groups/ui/group_detail_screen.dart';
 import '../../features/groups/ui/groups_screen.dart';
+import '../../features/notifications/ui/notification_settings_screen.dart';
+import '../../features/profile/ui/categories_manager_screen.dart';
+import '../../features/profile/ui/edit_profile_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
+import '../../features/profile/ui/settings_screen.dart';
+import '../../features/recurring/ui/recurring_rule_form_screen.dart';
+import '../../features/recurring/ui/recurring_rules_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
 import '../../features/transactions/ui/add_transaction_screen.dart';
 import '../../features/transactions/ui/home_screen.dart';
+import '../../features/transactions/ui/search_transactions_screen.dart';
 import '../../features/wallets/ui/transfer_screen.dart';
 import '../../features/wallets/ui/wallets_screen.dart';
 import '../sync/ui/offline_test_screen.dart';
@@ -66,7 +79,9 @@ final routerProvider = Provider<GoRouter>((ref) {
       final signedIn = auth.valueOrNull != null;
       return authRedirect(
         location: state.matchedLocation,
-        loading: auth.isLoading || (signedIn && profile.isLoading),
+        // Only the first profile load counts: reloading it after an edit
+        // (Edit profile, M4) must not bounce the user to the splash screen.
+        loading: auth.isLoading || (signedIn && profile.isLoading && !profile.hasValue),
         signedIn: signedIn,
         onboardingDone: profile.valueOrNull?.onboardingDone ?? false,
         recoveringPassword: ref.read(passwordRecoveryProvider),
@@ -95,6 +110,19 @@ final routerProvider = Provider<GoRouter>((ref) {
                   builder: (_, state) =>
                       AddTransactionScreen(transactionId: state.pathParameters['id']),
                 ),
+                GoRoute(path: 'search', builder: (_, __) => const SearchTransactionsScreen()),
+                GoRoute(
+                  path: 'recurring',
+                  builder: (_, __) => const RecurringRulesScreen(),
+                  routes: [
+                    GoRoute(path: 'add', builder: (_, __) => const RecurringRuleFormScreen()),
+                    GoRoute(
+                      path: 'rule/:id',
+                      builder: (_, state) =>
+                          RecurringRuleFormScreen(ruleId: state.pathParameters['id']),
+                    ),
+                  ],
+                ),
                 GoRoute(
                   path: 'wallets',
                   builder: (_, __) => const WalletsScreen(),
@@ -106,10 +134,59 @@ final routerProvider = Provider<GoRouter>((ref) {
             ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.budgets, builder: (_, __) => const BudgetsScreen()),
+            GoRoute(
+              path: Routes.budgets,
+              builder: (_, __) => const BudgetsScreen(),
+              routes: [
+                // Before ':budgetId' so "goals" isn't read as a budget id.
+                GoRoute(
+                  path: 'notifications',
+                  builder: (_, __) => const NotificationSettingsScreen(),
+                ),
+                GoRoute(
+                  path: 'goals',
+                  builder: (_, __) => const GoalsScreen(),
+                  routes: [
+                    GoRoute(
+                      path: ':goalId',
+                      builder: (_, state) =>
+                          GoalDetailScreen(goalId: state.pathParameters['goalId']!),
+                      routes: [
+                        GoRoute(
+                          path: 'contribute',
+                          builder: (_, state) =>
+                              AddContributionScreen(goalId: state.pathParameters['goalId']!),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                GoRoute(
+                  path: ':budgetId',
+                  builder: (_, state) =>
+                      BudgetDetailScreen(budgetId: state.pathParameters['budgetId']!),
+                ),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.groups, builder: (_, __) => const GroupsScreen()),
+            GoRoute(
+              path: Routes.groups,
+              builder: (_, __) => const GroupsScreen(),
+              routes: [
+                GoRoute(
+                  path: ':groupId',
+                  builder: (_, state) => GroupDetailScreen(groupId: state.pathParameters['groupId']!),
+                  routes: [
+                    GoRoute(
+                      path: 'add-expense',
+                      builder: (_, state) =>
+                          AddSharedExpenseScreen(groupId: state.pathParameters['groupId']!),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: Routes.reports, builder: (_, __) => const ReportsScreen()),
@@ -119,6 +196,9 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: Routes.profile,
               builder: (_, __) => const ProfileScreen(),
               routes: [
+                GoRoute(path: 'settings', builder: (_, __) => const SettingsScreen()),
+                GoRoute(path: 'edit', builder: (_, __) => const EditProfileScreen()),
+                GoRoute(path: 'categories', builder: (_, __) => const CategoriesManagerScreen()),
                 GoRoute(path: 'offline-test', builder: (_, __) => const OfflineTestScreen()),
                 GoRoute(path: 'categorise-test', builder: (_, __) => const CategoriseTestScreen()),
               ],

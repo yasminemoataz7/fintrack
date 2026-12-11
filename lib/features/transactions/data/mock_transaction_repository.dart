@@ -47,6 +47,16 @@ class MockTransactionRepository implements TransactionRepository {
       e('t-3', 12, 60, 'c-transport', 'w-voda', 'Uber to campus'),
       e('t-4', 9, 150, 'c-mobile', 'w-voda', 'Vodafone recharge'),
       e('t-5', 6, 320, 'c-groceries', 'w-bank', 'Carrefour'),
+      // Extra income (not the allowance): M3 asks how to use it.
+      AppTransaction(
+        id: 't-tutor',
+        walletId: 'w-voda',
+        categoryId: 'c-tutoring',
+        type: EntryType.income,
+        amount: 500,
+        note: 'Tutoring session',
+        occurredAt: d(4),
+      ),
       e('t-6', 3, 120, 'c-education', 'w-cash', 'Printing notes'),
       e('t-7', 1, 95, 'c-food', 'w-cash', 'Talabat order'),
     ];
@@ -115,6 +125,9 @@ class MockTransactionRepository implements TransactionRepository {
   @override
   Future<List<AppTransaction>> list({TransactionFilter filter = const TransactionFilter()}) async =>
       _sorted(_table.rows.where(filter.matches));
+
+  @override
+  Stream<List<AppTransaction>> watchAll() => _table.watch().map(_sorted);
 
   @override
   Stream<List<AppTransaction>> watchByMonth(DateTime month) {
