@@ -17,6 +17,7 @@ import '../../features/profile/ui/profile_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
 import '../../features/transactions/ui/add_transaction_screen.dart';
 import '../../features/transactions/ui/home_screen.dart';
+import '../../features/transactions/ui/search_transactions_screen.dart';
 import '../../features/wallets/ui/transfer_screen.dart';
 import '../../features/wallets/ui/wallets_screen.dart';
 import '../sync/ui/offline_test_screen.dart';
@@ -95,6 +96,7 @@ final routerProvider = Provider<GoRouter>((ref) {
                   builder: (_, state) =>
                       AddTransactionScreen(transactionId: state.pathParameters['id']),
                 ),
+                GoRoute(path: 'search', builder: (_, __) => const SearchTransactionsScreen()),
                 GoRoute(
                   path: 'wallets',
                   builder: (_, __) => const WalletsScreen(),

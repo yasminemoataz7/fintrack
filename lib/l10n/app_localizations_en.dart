@@ -382,4 +382,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get seeAll => 'See all';
+
+  @override
+  String get searchTransactions => 'Search transactions';
+
+  @override
+  String get searchHint => 'Search notes and merchants';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get applyFilters => 'Apply';
+
+  @override
+  String get clearAll => 'Clear all';
+
+  @override
+  String get clearSearch => 'Clear search';
+
+  @override
+  String get filterAll => 'All';
+
+  @override
+  String get anyDate => 'Any date';
+
+  @override
+  String get minAmount => 'Min (EGP)';
+
+  @override
+  String get maxAmount => 'Max (EGP)';
+
+  @override
+  String get minAboveMax => 'Min must not be more than max';
+
+  @override
+  String get noMatchingTransactions => 'No transactions match your search.';
+
+  @override
+  String resultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+    );
+    return '$_temp0';
+  }
 }

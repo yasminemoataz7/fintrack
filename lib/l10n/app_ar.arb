@@ -116,5 +116,18 @@
   "toWallet": "إلى",
   "sameWalletError": "اختار محفظتين مختلفين",
   "transferSaved": "تم حفظ التحويل",
-  "seeAll": "عرض الكل"
+  "seeAll": "عرض الكل",
+  "searchTransactions": "البحث في المعاملات",
+  "searchHint": "دوّر في الملاحظات والأماكن",
+  "filters": "الفلاتر",
+  "applyFilters": "تطبيق",
+  "clearAll": "مسح الكل",
+  "clearSearch": "مسح البحث",
+  "filterAll": "الكل",
+  "anyDate": "أي تاريخ",
+  "minAmount": "من (ج.م.)",
+  "maxAmount": "لحد (ج.م.)",
+  "minAboveMax": "أقل مبلغ لازم ميزيدش عن أكبر مبلغ",
+  "noMatchingTransactions": "مفيش معاملات مطابقة لبحثك.",
+  "resultsCount": "{count, plural, =1{نتيجة واحدة} =2{نتيجتين} few{{count} نتايج} other{{count} نتيجة}}"
 }

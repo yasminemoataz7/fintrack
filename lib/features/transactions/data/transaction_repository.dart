@@ -16,6 +16,9 @@ abstract class TransactionRepository {
   /// Newest first.
   Future<List<AppTransaction>> list({TransactionFilter filter = const TransactionFilter()});
 
+  /// Every transaction, newest first; emits again whenever something changes.
+  Stream<List<AppTransaction>> watchAll();
+
   /// All transactions in the calendar month of [month], newest first;
   /// emits again whenever something changes.
   Stream<List<AppTransaction>> watchByMonth(DateTime month);

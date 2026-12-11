@@ -100,6 +100,10 @@ class LocalTransactionRepository implements TransactionRepository {
       _sorted(_parse(await _transactions.getAll()).where(filter.matches));
 
   @override
+  Stream<List<AppTransaction>> watchAll() =>
+      _transactions.watchAll().map((rows) => _sorted(_parse(rows)));
+
+  @override
   Stream<List<AppTransaction>> watchByMonth(DateTime month) {
     final f = TransactionFilter(
       from: DateTime(month.year, month.month),

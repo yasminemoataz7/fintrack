@@ -8,11 +8,9 @@ import '../../../core/utils/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/logic/auth_providers.dart';
 import '../../categories/data/category_models.dart';
-import '../../categories/logic/category_providers.dart';
-import '../../categories/ui/category_icons.dart';
 import '../../wallets/logic/wallet_providers.dart';
-import '../data/transaction_models.dart';
 import '../logic/transaction_providers.dart';
+import 'transaction_tile.dart';
 
 /// Home feed (M2): total balance, this month's income / spending, and the
 /// month's transactions. Tap a row to edit it, + to add one.
@@ -28,15 +26,20 @@ class HomeScreen extends ConsumerWidget {
     final txns = ref.watch(monthTransactionsProvider(DateTime(now.year, now.month)));
     final total = ref.watch(totalBalanceProvider).valueOrNull ?? 0;
 
-    // Category id → category, for names and icons in the list.
-    final categories = <String, Category>{
-      for (final type in EntryType.values)
-        for (final c in ref.watch(pickableCategoriesProvider(type)).valueOrNull ?? const <Category>[])
-          c.id: c,
-    };
+    final categories = ref.watch(categoriesByIdProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.hello(profile?.fullName ?? ''))),
+      appBar: AppBar(
+        title: Text(t.hello(profile?.fullName ?? '')),
+        actions: [
+          IconButton(
+            key: const Key('home-search'),
+            tooltip: t.searchTransactions,
+            icon: const Icon(Icons.search),
+            onPressed: () => context.push(Routes.searchTransactions),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton(
         key: const Key('home-add-transaction'),
         tooltip: t.addTransaction,
@@ -66,8 +69,18 @@ class HomeScreen extends ConsumerWidget {
                 onWallets: () => context.push(Routes.wallets),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
-                child: Text(t.thisMonth, style: const TextStyle(fontWeight: FontWeight.w700)),
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(t.thisMonth, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    ),
+                    TextButton(
+                      onPressed: () => context.push(Routes.searchTransactions),
+                      child: Text(t.seeAll),
+                    ),
+                  ],
+                ),
               ),
               if (items.isEmpty)
                 Padding(
@@ -81,7 +94,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 ),
               for (final tx in items)
-                _TransactionTile(
+                TransactionTile(
                   tx: tx,
                   category: categories[tx.categoryId],
                   amount: formatEgp(tx.signedAmount, locale: locale),
@@ -177,38 +190,4 @@ class _Stat extends StatelessWidget {
           ),
         ],
       );
-}
-
-class _TransactionTile extends StatelessWidget {
-  const _TransactionTile({
-    required this.tx,
-    required this.category,
-    required this.amount,
-    required this.onTap,
-  });
-
-  final AppTransaction tx;
-  final Category? category;
-  final String amount;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final income = tx.type == EntryType.income;
-    final title = tx.note ?? tx.merchant ?? category?.name ?? '';
-    final date = MaterialLocalizations.of(context).formatMediumDate(tx.occurredAt);
-    return ListTile(
-      onTap: onTap,
-      leading: CircleAvatar(child: Icon(categoryIcon(category?.icon), size: 20)),
-      title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(category == null ? date : '${category!.name} · $date'),
-      trailing: Text(
-        amount,
-        style: TextStyle(
-          fontWeight: FontWeight.w600,
-          color: income ? AppColors.mint : Theme.of(context).colorScheme.error,
-        ),
-      ),
-    );
-  }
 }

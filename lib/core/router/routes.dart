@@ -14,6 +14,7 @@ class Routes {
   static const home = '/home';
   static const addTransaction = '/home/add';
   static String editTransaction(String id) => '/home/transaction/$id';
+  static const searchTransactions = '/home/search';
   static const wallets = '/home/wallets';
   static const transfer = '/home/wallets/transfer';
   static const budgets = '/budgets';

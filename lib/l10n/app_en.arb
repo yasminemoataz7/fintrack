@@ -171,5 +171,25 @@
   "toWallet": "To",
   "sameWalletError": "Choose two different wallets",
   "transferSaved": "Transfer saved",
-  "seeAll": "See all"
+  "seeAll": "See all",
+  "searchTransactions": "Search transactions",
+  "searchHint": "Search notes and merchants",
+  "filters": "Filters",
+  "applyFilters": "Apply",
+  "clearAll": "Clear all",
+  "clearSearch": "Clear search",
+  "filterAll": "All",
+  "anyDate": "Any date",
+  "minAmount": "Min (EGP)",
+  "maxAmount": "Max (EGP)",
+  "minAboveMax": "Min must not be more than max",
+  "noMatchingTransactions": "No transactions match your search.",
+  "resultsCount": "{count, plural, =1{1 result} other{{count} results}}",
+  "@resultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

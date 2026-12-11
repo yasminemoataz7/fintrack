@@ -377,4 +377,53 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seeAll => 'عرض الكل';
+
+  @override
+  String get searchTransactions => 'البحث في المعاملات';
+
+  @override
+  String get searchHint => 'دوّر في الملاحظات والأماكن';
+
+  @override
+  String get filters => 'الفلاتر';
+
+  @override
+  String get applyFilters => 'تطبيق';
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String get clearSearch => 'مسح البحث';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get anyDate => 'أي تاريخ';
+
+  @override
+  String get minAmount => 'من (ج.م.)';
+
+  @override
+  String get maxAmount => 'لحد (ج.م.)';
+
+  @override
+  String get minAboveMax => 'أقل مبلغ لازم ميزيدش عن أكبر مبلغ';
+
+  @override
+  String get noMatchingTransactions => 'مفيش معاملات مطابقة لبحثك.';
+
+  @override
+  String resultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة',
+      few: '$count نتايج',
+      two: 'نتيجتين',
+      one: 'نتيجة واحدة',
+    );
+    return '$_temp0';
+  }
 }
