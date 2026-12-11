@@ -24,6 +24,8 @@ dependencies:
   intl: any
   drift: ^2.34.4
   drift_flutter: ^0.3.1
+  google_mlkit_text_recognition: ^0.16.0
+  image_picker: ^1.2.3
 
   # Added later by their owners (see README):
   #   drift / sqlite3_flutter_libs  – M1, week 4 (offline DB)

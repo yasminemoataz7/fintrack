@@ -482,4 +482,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ruleNotFound => 'This recurring transaction no longer exists.';
+
+  @override
+  String get scanReceipt => 'Scan receipt';
+
+  @override
+  String get takePhoto => 'Take a photo';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get receiptConfirmTitle => 'Check the receipt details';
+
+  @override
+  String get receiptCheckHint => 'Please check each field before using it.';
+
+  @override
+  String get receiptNoAmount =>
+      'We couldn\'t find the amount. Please type it from the receipt.';
+
+  @override
+  String get receiptScanFailed =>
+      'Couldn\'t read the receipt. Try a clearer photo, or enter the details by hand.';
+
+  @override
+  String get useDetails => 'Use these details';
 }

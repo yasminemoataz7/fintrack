@@ -973,6 +973,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This recurring transaction no longer exists.'**
   String get ruleNotFound;
+
+  /// No description provided for @scanReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan receipt'**
+  String get scanReceipt;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a photo'**
+  String get takePhoto;
+
+  /// No description provided for @chooseFromGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose from gallery'**
+  String get chooseFromGallery;
+
+  /// No description provided for @receiptConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the receipt details'**
+  String get receiptConfirmTitle;
+
+  /// No description provided for @receiptCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check each field before using it.'**
+  String get receiptCheckHint;
+
+  /// No description provided for @receiptNoAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find the amount. Please type it from the receipt.'**
+  String get receiptNoAmount;
+
+  /// No description provided for @receiptScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the receipt. Try a clearer photo, or enter the details by hand.'**
+  String get receiptScanFailed;
+
+  /// No description provided for @useDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these details'**
+  String get useDetails;
 }
 
 class _AppLocalizationsDelegate

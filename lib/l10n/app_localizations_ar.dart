@@ -478,4 +478,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get ruleNotFound => 'المعاملة المتكررة دي مبقتش موجودة.';
+
+  @override
+  String get scanReceipt => 'امسح الفاتورة';
+
+  @override
+  String get takePhoto => 'صوّر الفاتورة';
+
+  @override
+  String get chooseFromGallery => 'اختار من المعرض';
+
+  @override
+  String get receiptConfirmTitle => 'راجع بيانات الفاتورة';
+
+  @override
+  String get receiptCheckHint => 'راجع كل خانة قبل ما تستخدمها.';
+
+  @override
+  String get receiptNoAmount => 'مقدرناش نلاقي المبلغ. اكتبه من الفاتورة.';
+
+  @override
+  String get receiptScanFailed =>
+      'مقدرناش نقرا الفاتورة. جرّب صورة أوضح، أو اكتب البيانات بنفسك.';
+
+  @override
+  String get useDetails => 'استخدم البيانات دي';
 }
