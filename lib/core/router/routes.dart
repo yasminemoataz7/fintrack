@@ -27,8 +27,13 @@ class Routes {
   static String addContribution(String goalId) => '$goals/$goalId/contribute';
   static const notificationSettings = '/budgets/notifications'; // M3
   static const groups = '/groups';
+  static String groupDetail(String groupId) => '$groups/$groupId'; // M4
+  static String addSharedExpense(String groupId) => '$groups/$groupId/add-expense'; // M4
   static const reports = '/reports';
   static const profile = '/profile';
+  static const settings = '/profile/settings'; // M4
+  static const editProfile = '/profile/edit'; // M4
+  static const categoriesManager = '/profile/categories'; // M4
   static const offlineTest = '/profile/offline-test'; // debug builds only
   static const categoriseTest = '/profile/categorise-test'; // debug builds only
 

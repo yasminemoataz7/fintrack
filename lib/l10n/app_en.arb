@@ -562,5 +562,239 @@
   "receiptCheckHint": "Please check each field before using it.",
   "receiptNoAmount": "We couldn't find the amount. Please type it from the receipt.",
   "receiptScanFailed": "Couldn't read the receipt. Try a clearer photo, or enter the details by hand.",
-  "useDetails": "Use these details"
+  "useDetails": "Use these details",
+  "newGroup": "New group",
+  "groupNameHint": "e.g. Flat 12, Dahab trip",
+  "groupNameRequired": "Enter a group name",
+  "nameTooLong": "Use {max} characters or fewer",
+  "@nameTooLong": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "renameGroup": "Rename group",
+  "noGroups": "No groups yet. Create one to split rent, food orders or trips with friends.",
+  "groupsLoadError": "Couldn't load your groups. Groups need an internet connection.",
+  "groupNotFound": "This group no longer exists.",
+  "youAreOwed": "You are owed {amount}",
+  "@youAreOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "youOwe": "You owe {amount}",
+  "@youOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "settledUp": "Settled up",
+  "getsBack": "gets back {amount}",
+  "@getsBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "owes": "owes {amount}",
+  "@owes": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "you": "You",
+  "groupExpenses": "Expenses",
+  "groupBalances": "Balances",
+  "groupMembers": "Members",
+  "groupCreator": "Creator",
+  "addExpense": "Add expense",
+  "noGroupExpenses": "No expenses yet. Add the first shared cost.",
+  "paidByOn": "{name} paid · {date}",
+  "@paidByOn": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "yourShare": "Your share: {amount}",
+  "@yourShare": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteExpenseTitle": "Delete this expense?",
+  "deleteExpenseBody": "Balances are worked out again without it.",
+  "addMember": "Add member",
+  "memberEmail": "Friend's email",
+  "memberEmailHint": "They need a FinTrack account with this email.",
+  "memberAdded": "{name} was added",
+  "@memberAdded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "invalidEmail": "Enter a valid email",
+  "leaveGroup": "Leave group",
+  "leaveGroupTitle": "Leave this group?",
+  "leaveGroupBody": "You won't see its expenses any more.",
+  "leaveGroupUnsettled": "Settle your balance before leaving.",
+  "deleteGroup": "Delete group",
+  "deleteGroupTitle": "Delete this group?",
+  "deleteGroupBody": "Its expenses and payments are deleted for everyone.",
+  "errUserNotFound": "No FinTrack user has this email.",
+  "errAlreadyMember": "This person is already in the group.",
+  "errNotAllowed": "Only the group creator can do this.",
+  "errOffline": "No internet connection. Groups need to be online.",
+  "errGeneric": "Something went wrong. Please try again.",
+  "expenseDescription": "What was it for? e.g. Rent",
+  "expenseDescriptionRequired": "Enter a description",
+  "invalidAmount": "Enter an amount above 0 with up to 2 decimals",
+  "paidBy": "Paid by",
+  "splitType": "Split",
+  "splitEqual": "Equally",
+  "splitExact": "Amounts",
+  "splitPercent": "Percent",
+  "splitEachPays": "{amount} each",
+  "@splitEachPays": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "splitLeft": "{amount} left to assign",
+  "@splitLeft": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "splitOver": "{amount} too much",
+  "@splitOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "percentLeft": "{percent}% left to assign",
+  "@percentLeft": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "percentOver": "{percent}% too much",
+  "@percentOver": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "splitAllAssigned": "Everything is assigned",
+  "errNoParticipants": "Choose at least one person to split with.",
+  "errExactMismatch": "The amounts must add up to the total.",
+  "errPercentMismatch": "The percentages must add up to 100%.",
+  "settleUp": "Settle up",
+  "simplifiedHint": "{count, plural, =1{1 payment settles everything} other{{count} payments settle everything}}",
+  "@simplifiedHint": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allSettled": "Everyone is settled up 🎉",
+  "paysTo": "{from} pays {to}",
+  "@paysTo": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "markPaid": "Mark paid",
+  "settleUpTitle": "Record a payment",
+  "settleHint": "Lower the amount for a partial payment.",
+  "settleConfirm": "Save payment",
+  "settleTooMuch": "Can't be more than {amount}",
+  "@settleTooMuch": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "paymentRecorded": "Payment saved",
+  "paymentsHistory": "Payments",
+  "paidBack": "{from} paid {to}",
+  "@paidBack": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "account": "Account",
+  "preferences": "Preferences",
+  "editProfile": "Edit profile",
+  "profileSaved": "Profile saved",
+  "fieldRequired": "This field is required",
+  "allowanceOnDay": "Monthly allowance · arrives on day {day}",
+  "@allowanceOnDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "settings": "Settings",
+  "settingsSubtitle": "Theme and language",
+  "theme": "Theme",
+  "themeSystem": "Same as phone",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "language": "Language",
+  "languageSystem": "Phone language",
+  "signOutTitle": "Sign out?",
+  "signOutBody": "Your data is saved to the cloud first.",
+  "categoriesManager": "Categories",
+  "myCategories": "Your categories",
+  "defaultCategories": "Default categories",
+  "noCustomCategories": "No categories of your own yet. Tap Add category.",
+  "addCategory": "Add category",
+  "editCategory": "Edit category",
+  "categoryName": "Category name",
+  "categoryNameRequired": "Enter a name",
+  "categoryNameTaken": "You already have a category with this name.",
+  "categoryIcon": "Icon",
+  "defaultCategoryLocked": "Default categories can't be changed",
+  "deleteCategoryTitle": "Delete this category?",
+  "deleteCategoryBody": "Transactions in it are kept and show as a deleted category."
 }

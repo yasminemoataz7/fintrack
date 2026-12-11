@@ -938,4 +938,348 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get useDetails => 'Use these details';
+
+  @override
+  String get newGroup => 'New group';
+
+  @override
+  String get groupNameHint => 'e.g. Flat 12, Dahab trip';
+
+  @override
+  String get groupNameRequired => 'Enter a group name';
+
+  @override
+  String nameTooLong(int max) {
+    return 'Use $max characters or fewer';
+  }
+
+  @override
+  String get renameGroup => 'Rename group';
+
+  @override
+  String get noGroups =>
+      'No groups yet. Create one to split rent, food orders or trips with friends.';
+
+  @override
+  String get groupsLoadError =>
+      'Couldn\'t load your groups. Groups need an internet connection.';
+
+  @override
+  String get groupNotFound => 'This group no longer exists.';
+
+  @override
+  String youAreOwed(String amount) {
+    return 'You are owed $amount';
+  }
+
+  @override
+  String youOwe(String amount) {
+    return 'You owe $amount';
+  }
+
+  @override
+  String get settledUp => 'Settled up';
+
+  @override
+  String getsBack(String amount) {
+    return 'gets back $amount';
+  }
+
+  @override
+  String owes(String amount) {
+    return 'owes $amount';
+  }
+
+  @override
+  String get you => 'You';
+
+  @override
+  String get groupExpenses => 'Expenses';
+
+  @override
+  String get groupBalances => 'Balances';
+
+  @override
+  String get groupMembers => 'Members';
+
+  @override
+  String get groupCreator => 'Creator';
+
+  @override
+  String get addExpense => 'Add expense';
+
+  @override
+  String get noGroupExpenses => 'No expenses yet. Add the first shared cost.';
+
+  @override
+  String paidByOn(String name, String date) {
+    return '$name paid · $date';
+  }
+
+  @override
+  String yourShare(String amount) {
+    return 'Your share: $amount';
+  }
+
+  @override
+  String get deleteExpenseTitle => 'Delete this expense?';
+
+  @override
+  String get deleteExpenseBody => 'Balances are worked out again without it.';
+
+  @override
+  String get addMember => 'Add member';
+
+  @override
+  String get memberEmail => 'Friend\'s email';
+
+  @override
+  String get memberEmailHint => 'They need a FinTrack account with this email.';
+
+  @override
+  String memberAdded(String name) {
+    return '$name was added';
+  }
+
+  @override
+  String get invalidEmail => 'Enter a valid email';
+
+  @override
+  String get leaveGroup => 'Leave group';
+
+  @override
+  String get leaveGroupTitle => 'Leave this group?';
+
+  @override
+  String get leaveGroupBody => 'You won\'t see its expenses any more.';
+
+  @override
+  String get leaveGroupUnsettled => 'Settle your balance before leaving.';
+
+  @override
+  String get deleteGroup => 'Delete group';
+
+  @override
+  String get deleteGroupTitle => 'Delete this group?';
+
+  @override
+  String get deleteGroupBody =>
+      'Its expenses and payments are deleted for everyone.';
+
+  @override
+  String get errUserNotFound => 'No FinTrack user has this email.';
+
+  @override
+  String get errAlreadyMember => 'This person is already in the group.';
+
+  @override
+  String get errNotAllowed => 'Only the group creator can do this.';
+
+  @override
+  String get errOffline => 'No internet connection. Groups need to be online.';
+
+  @override
+  String get errGeneric => 'Something went wrong. Please try again.';
+
+  @override
+  String get expenseDescription => 'What was it for? e.g. Rent';
+
+  @override
+  String get expenseDescriptionRequired => 'Enter a description';
+
+  @override
+  String get invalidAmount => 'Enter an amount above 0 with up to 2 decimals';
+
+  @override
+  String get paidBy => 'Paid by';
+
+  @override
+  String get splitType => 'Split';
+
+  @override
+  String get splitEqual => 'Equally';
+
+  @override
+  String get splitExact => 'Amounts';
+
+  @override
+  String get splitPercent => 'Percent';
+
+  @override
+  String splitEachPays(String amount) {
+    return '$amount each';
+  }
+
+  @override
+  String splitLeft(String amount) {
+    return '$amount left to assign';
+  }
+
+  @override
+  String splitOver(String amount) {
+    return '$amount too much';
+  }
+
+  @override
+  String percentLeft(String percent) {
+    return '$percent% left to assign';
+  }
+
+  @override
+  String percentOver(String percent) {
+    return '$percent% too much';
+  }
+
+  @override
+  String get splitAllAssigned => 'Everything is assigned';
+
+  @override
+  String get errNoParticipants => 'Choose at least one person to split with.';
+
+  @override
+  String get errExactMismatch => 'The amounts must add up to the total.';
+
+  @override
+  String get errPercentMismatch => 'The percentages must add up to 100%.';
+
+  @override
+  String get settleUp => 'Settle up';
+
+  @override
+  String simplifiedHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count payments settle everything',
+      one: '1 payment settles everything',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get allSettled => 'Everyone is settled up 🎉';
+
+  @override
+  String paysTo(String from, String to) {
+    return '$from pays $to';
+  }
+
+  @override
+  String get markPaid => 'Mark paid';
+
+  @override
+  String get settleUpTitle => 'Record a payment';
+
+  @override
+  String get settleHint => 'Lower the amount for a partial payment.';
+
+  @override
+  String get settleConfirm => 'Save payment';
+
+  @override
+  String settleTooMuch(String amount) {
+    return 'Can\'t be more than $amount';
+  }
+
+  @override
+  String get paymentRecorded => 'Payment saved';
+
+  @override
+  String get paymentsHistory => 'Payments';
+
+  @override
+  String paidBack(String from, String to) {
+    return '$from paid $to';
+  }
+
+  @override
+  String get account => 'Account';
+
+  @override
+  String get preferences => 'Preferences';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get fieldRequired => 'This field is required';
+
+  @override
+  String allowanceOnDay(int day) {
+    return 'Monthly allowance · arrives on day $day';
+  }
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get settingsSubtitle => 'Theme and language';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeSystem => 'Same as phone';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get languageSystem => 'Phone language';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutBody => 'Your data is saved to the cloud first.';
+
+  @override
+  String get categoriesManager => 'Categories';
+
+  @override
+  String get myCategories => 'Your categories';
+
+  @override
+  String get defaultCategories => 'Default categories';
+
+  @override
+  String get noCustomCategories =>
+      'No categories of your own yet. Tap Add category.';
+
+  @override
+  String get addCategory => 'Add category';
+
+  @override
+  String get editCategory => 'Edit category';
+
+  @override
+  String get categoryName => 'Category name';
+
+  @override
+  String get categoryNameRequired => 'Enter a name';
+
+  @override
+  String get categoryNameTaken => 'You already have a category with this name.';
+
+  @override
+  String get categoryIcon => 'Icon';
+
+  @override
+  String get defaultCategoryLocked => 'Default categories can\'t be changed';
+
+  @override
+  String get deleteCategoryTitle => 'Delete this category?';
+
+  @override
+  String get deleteCategoryBody =>
+      'Transactions in it are kept and show as a deleted category.';
 }
