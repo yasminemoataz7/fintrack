@@ -554,5 +554,13 @@
   "paused": "Paused",
   "ruleOverdue": "Overdue: check the wallet balance",
   "deleteRecurringConfirm": "Delete this recurring transaction? Past transactions are kept.",
-  "ruleNotFound": "This recurring transaction no longer exists."
+  "ruleNotFound": "This recurring transaction no longer exists.",
+  "scanReceipt": "Scan receipt",
+  "takePhoto": "Take a photo",
+  "chooseFromGallery": "Choose from gallery",
+  "receiptConfirmTitle": "Check the receipt details",
+  "receiptCheckHint": "Please check each field before using it.",
+  "receiptNoAmount": "We couldn't find the amount. Please type it from the receipt.",
+  "receiptScanFailed": "Couldn't read the receipt. Try a clearer photo, or enter the details by hand.",
+  "useDetails": "Use these details"
 }

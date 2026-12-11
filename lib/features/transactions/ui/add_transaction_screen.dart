@@ -11,6 +11,10 @@ import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
 import '../../categories/ui/category_icons.dart';
 import '../../categories/ui/category_suggestion_chip.dart';
+import '../../receipts/data/receipt_scanner.dart';
+import '../../receipts/logic/receipt_parser.dart';
+import '../../receipts/logic/receipt_providers.dart';
+import '../../receipts/ui/receipt_sheets.dart';
 import '../../wallets/data/wallet_models.dart';
 import '../../wallets/logic/wallet_providers.dart';
 import '../../wallets/ui/wallet_icons.dart';
@@ -45,6 +49,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   AppTransaction? _original;
   bool _loading = false;
   bool _saving = false;
+  bool _scanning = false;
 
   bool get _isEdit => widget.transactionId != null;
 
@@ -95,6 +100,49 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         picked.year == now.year && picked.month == now.month && picked.day == now.day;
     // Today keeps the current time; other days get midday (safe across time zones).
     setState(() => _date = isToday ? now : DateTime(picked.year, picked.month, picked.day, 12));
+  }
+
+  /// Photo or gallery → read the text → let the user check it → fill the form.
+  Future<void> _scanReceipt() async {
+    final t = AppLocalizations.of(context);
+    final source = await showReceiptSourceSheet(context);
+    if (source == null || !mounted) return;
+
+    ReceiptScan? scan;
+    setState(() => _scanning = true);
+    try {
+      scan = await ref.read(receiptScannerProvider).scan(source);
+    } catch (_) {
+      if (mounted) showErrorSnackBar(context, t.receiptScanFailed);
+    } finally {
+      if (mounted) setState(() => _scanning = false);
+    }
+    if (scan == null || !mounted) return;
+
+    final picked = await showReceiptConfirmSheet(context, parseReceipt(scan.text));
+    if (picked == null || !mounted) return;
+    setState(() {
+      if (_type != EntryType.expense) {
+        _type = EntryType.expense; // a receipt is something that was paid
+        _categoryId = null;
+        _suggestedId = null;
+        _aiConfidence = null;
+      }
+      _amount.text = picked.total! == picked.total!.roundToDouble()
+          ? picked.total!.toStringAsFixed(0)
+          : picked.total!.toStringAsFixed(2);
+      if (picked.merchant != null) {
+        _merchant.text = picked.merchant!;
+        // The note drives the category suggestion, so it starts as the shop name.
+        if (_note.text.trim().isEmpty) _note.text = picked.merchant!;
+      }
+      final d = picked.date;
+      if (d != null) {
+        final now = DateTime.now();
+        final isToday = d.year == now.year && d.month == now.month && d.day == now.day;
+        _date = isToday ? now : DateTime(d.year, d.month, d.day, 12);
+      }
+    });
   }
 
   double? _confidenceToSave() {
@@ -227,6 +275,18 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                   child: ListView(
                     padding: const EdgeInsets.all(20),
                     children: [
+                      OutlinedButton.icon(
+                        key: const Key('scan-receipt'),
+                        onPressed: _scanning || _saving ? null : _scanReceipt,
+                        icon: _scanning
+                            ? const SizedBox.square(
+                                dimension: 18,
+                                child: CircularProgressIndicator(strokeWidth: 2),
+                              )
+                            : const Icon(Icons.document_scanner_outlined),
+                        label: Text(t.scanReceipt),
+                      ),
+                      const SizedBox(height: 20),
                       SegmentedButton<EntryType>(
                         segments: [
                           ButtonSegment(
