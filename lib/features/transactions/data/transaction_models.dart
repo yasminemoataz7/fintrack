@@ -1,4 +1,5 @@
 import '../../categories/data/category_models.dart';
+import '../../categories/logic/text_normalizer.dart';
 
 /// Mirrors the `transactions` table. (Named AppTransaction to avoid clashing
 /// with other "Transaction" classes.)
@@ -74,7 +75,10 @@ class TransactionFilter {
     this.search,
   });
 
+  /// Inclusive.
   final DateTime? from;
+
+  /// Exclusive: for a whole last day, pass the start of the next day.
   final DateTime? to;
   final String? walletId;
   final String? categoryId;
@@ -82,8 +86,42 @@ class TransactionFilter {
   final double? minAmount;
   final double? maxAmount;
 
-  /// Matches note or merchant.
+  /// Matches note or merchant, ignoring case and Arabic spelling variants
+  /// (أ/ا, ة/ه, diacritics).
   final String? search;
+
+  /// How many filters are on, not counting [search]. A date range or an
+  /// amount range counts once.
+  int get activeCount => [
+        from != null || to != null,
+        walletId != null,
+        categoryId != null,
+        type != null,
+        minAmount != null || maxAmount != null,
+      ].where((on) => on).length;
+
+  /// Values are passed as functions so a filter can also be set back to null:
+  /// `filter.copyWith(walletId: () => null)`.
+  TransactionFilter copyWith({
+    DateTime? Function()? from,
+    DateTime? Function()? to,
+    String? Function()? walletId,
+    String? Function()? categoryId,
+    EntryType? Function()? type,
+    double? Function()? minAmount,
+    double? Function()? maxAmount,
+    String? Function()? search,
+  }) =>
+      TransactionFilter(
+        from: from == null ? this.from : from(),
+        to: to == null ? this.to : to(),
+        walletId: walletId == null ? this.walletId : walletId(),
+        categoryId: categoryId == null ? this.categoryId : categoryId(),
+        type: type == null ? this.type : type(),
+        minAmount: minAmount == null ? this.minAmount : minAmount(),
+        maxAmount: maxAmount == null ? this.maxAmount : maxAmount(),
+        search: search == null ? this.search : search(),
+      );
 
   bool matches(AppTransaction t) {
     if (from != null && t.occurredAt.isBefore(from!)) return false;
@@ -93,9 +131,9 @@ class TransactionFilter {
     if (type != null && t.type != type) return false;
     if (minAmount != null && t.amount < minAmount!) return false;
     if (maxAmount != null && t.amount > maxAmount!) return false;
-    final q = search?.trim().toLowerCase();
-    if (q != null && q.isNotEmpty) {
-      final hay = '${t.note ?? ''} ${t.merchant ?? ''}'.toLowerCase();
+    final q = normalizeText(search ?? '');
+    if (q.isNotEmpty) {
+      final hay = normalizeText('${t.note ?? ''} ${t.merchant ?? ''}');
       if (!hay.contains(q)) return false;
     }
     return true;

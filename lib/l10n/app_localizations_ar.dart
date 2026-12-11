@@ -377,4 +377,105 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get seeAll => 'عرض الكل';
+
+  @override
+  String get searchTransactions => 'البحث في المعاملات';
+
+  @override
+  String get searchHint => 'دوّر في الملاحظات والأماكن';
+
+  @override
+  String get filters => 'الفلاتر';
+
+  @override
+  String get applyFilters => 'تطبيق';
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String get clearSearch => 'مسح البحث';
+
+  @override
+  String get filterAll => 'الكل';
+
+  @override
+  String get anyDate => 'أي تاريخ';
+
+  @override
+  String get minAmount => 'من (ج.م.)';
+
+  @override
+  String get maxAmount => 'لحد (ج.م.)';
+
+  @override
+  String get minAboveMax => 'أقل مبلغ لازم ميزيدش عن أكبر مبلغ';
+
+  @override
+  String get noMatchingTransactions => 'مفيش معاملات مطابقة لبحثك.';
+
+  @override
+  String resultsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة',
+      few: '$count نتايج',
+      two: 'نتيجتين',
+      one: 'نتيجة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get recurring => 'المعاملات المتكررة';
+
+  @override
+  String get addRecurring => 'إضافة معاملة متكررة';
+
+  @override
+  String get editRecurring => 'تعديل المعاملة المتكررة';
+
+  @override
+  String get noRecurringRules =>
+      'لسه مفيش معاملات متكررة. ضيف الإيجار أو المواصلات أو الاشتراكات.';
+
+  @override
+  String get repeats => 'بتتكرر';
+
+  @override
+  String get freqDaily => 'كل يوم';
+
+  @override
+  String get freqWeekly => 'كل أسبوع';
+
+  @override
+  String get freqMonthly => 'كل شهر';
+
+  @override
+  String get freqYearly => 'كل سنة';
+
+  @override
+  String get nextDate => 'المعاد الجاي';
+
+  @override
+  String get nextDateHint => 'المعاملة بتتضاف لوحدها في المعاد ده.';
+
+  @override
+  String nextOn(String date) {
+    return 'الجاية: $date';
+  }
+
+  @override
+  String get paused => 'موقوفة';
+
+  @override
+  String get ruleOverdue => 'متأخرة: راجع رصيد المحفظة';
+
+  @override
+  String get deleteRecurringConfirm =>
+      'تمسح المعاملة المتكررة دي؟ المعاملات اللي فاتت هتفضل موجودة.';
+
+  @override
+  String get ruleNotFound => 'المعاملة المتكررة دي مبقتش موجودة.';
 }

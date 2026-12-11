@@ -117,6 +117,9 @@ class MockTransactionRepository implements TransactionRepository {
       _sorted(_table.rows.where(filter.matches));
 
   @override
+  Stream<List<AppTransaction>> watchAll() => _table.watch().map(_sorted);
+
+  @override
   Stream<List<AppTransaction>> watchByMonth(DateTime month) {
     final f = TransactionFilter(
       from: DateTime(month.year, month.month),
