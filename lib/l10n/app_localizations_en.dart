@@ -512,4 +512,208 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToBudgets => 'Back to budgets';
+
+  @override
+  String get goals => 'Savings goals';
+
+  @override
+  String get goalsEmptyTitle => 'No savings goals yet';
+
+  @override
+  String get goalsEmptyBody =>
+      'Pick something to save for and we\'ll tell you how much to put aside each month.';
+
+  @override
+  String get addGoal => 'Add goal';
+
+  @override
+  String get newGoal => 'New goal';
+
+  @override
+  String get editGoal => 'Edit goal';
+
+  @override
+  String get goalName => 'Goal name (e.g. Laptop)';
+
+  @override
+  String get goalTarget => 'Target amount (EGP)';
+
+  @override
+  String get goalDeadline => 'Deadline (optional)';
+
+  @override
+  String get goalNoDeadline => 'No deadline';
+
+  @override
+  String get goalClearDeadline => 'Remove deadline';
+
+  @override
+  String get goalNameRequired => 'Enter a name';
+
+  @override
+  String goalSavedOf(String saved, String target) {
+    return '$saved of $target';
+  }
+
+  @override
+  String goalDue(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get goalReached => 'Goal reached';
+
+  @override
+  String goalOnTrack(String amount) {
+    return 'On track · save $amount a month';
+  }
+
+  @override
+  String goalBehind(String shortfall, String amount) {
+    return 'Behind by $shortfall · save $amount a month';
+  }
+
+  @override
+  String goalOverdue(String amount) {
+    return 'Deadline passed · $amount to go';
+  }
+
+  @override
+  String goalToGo(String amount) {
+    return '$amount to go';
+  }
+
+  @override
+  String get goalsLoadError => 'Couldn\'t load your goals.';
+
+  @override
+  String get deleteGoalTitle => 'Delete this goal?';
+
+  @override
+  String get deleteGoalBody => 'The money you saved in it is deleted too.';
+
+  @override
+  String goalDetailOf(String target) {
+    return 'of $target';
+  }
+
+  @override
+  String get goalRowDeadline => 'Deadline';
+
+  @override
+  String get goalRowPerMonth => 'Needed per month';
+
+  @override
+  String get goalRowExpected => 'Should have saved by today';
+
+  @override
+  String get addContribution => 'Add contribution';
+
+  @override
+  String get contributionsTitle => 'Contributions';
+
+  @override
+  String get goalNoContributions =>
+      'Nothing saved for this goal yet. Add your first contribution.';
+
+  @override
+  String get goalNotFound => 'This goal doesn\'t exist anymore.';
+
+  @override
+  String get backToGoals => 'Back to goals';
+
+  @override
+  String contributionTo(String goal) {
+    return 'Adding to $goal';
+  }
+
+  @override
+  String get contributionAmount => 'Amount (EGP)';
+
+  @override
+  String get contributionDate => 'Date';
+
+  @override
+  String get contributionAmountTooBig =>
+      'That\'s too much for one contribution. Check the amount.';
+
+  @override
+  String get contributionSaveError =>
+      'Couldn\'t save your contribution. Please try again.';
+
+  @override
+  String get notificationSettings => 'Notifications';
+
+  @override
+  String get notifBudgetAlertsHeader => 'Budget alerts';
+
+  @override
+  String get notifRemindersHeader => 'Reminders';
+
+  @override
+  String get notifBudget80 => 'At 80% of a budget';
+
+  @override
+  String get notifBudget80Sub => 'A heads-up while there\'s still some left.';
+
+  @override
+  String get notifBudget100 => 'When a budget is used up';
+
+  @override
+  String get notifBudget100Sub => 'At 100% of the limit.';
+
+  @override
+  String get notifAllowance => 'Allowance day';
+
+  @override
+  String notifAllowanceOn(int day) {
+    return 'A reminder on day $day of every month, in the morning.';
+  }
+
+  @override
+  String get notifAllowanceNoDay =>
+      'Add your allowance day in your profile to use this.';
+
+  @override
+  String get notifBills => 'Bill reminders';
+
+  @override
+  String get notifBillsSub => 'A day before a recurring bill is due.';
+
+  @override
+  String get notifPermissionDenied =>
+      'Notifications are turned off for FinTrack. Turn them on in your phone\'s settings.';
+
+  @override
+  String get notifSaveError => 'Couldn\'t save that. Please try again.';
+
+  @override
+  String get notifLoadError => 'Couldn\'t load your notification settings.';
+
+  @override
+  String notifBudgetWarningTitle(String name, int percent) {
+    return '$name is at $percent%';
+  }
+
+  @override
+  String notifBudgetWarningBody(String remaining) {
+    return '$remaining left in this budget.';
+  }
+
+  @override
+  String notifBudgetExceededTitle(String name) {
+    return '$name budget used up';
+  }
+
+  @override
+  String notifBudgetExceededBody(String over) {
+    return 'You\'re $over over this month.';
+  }
+
+  @override
+  String get notifAllowanceTitle => 'It\'s allowance day';
+
+  @override
+  String get notifAllowanceBody =>
+      'Log your allowance so your budget stays accurate.';
 }

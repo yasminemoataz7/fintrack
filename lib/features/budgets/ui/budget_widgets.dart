@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
+import '../../../core/widgets/confirm_delete.dart';
+import '../../../core/widgets/load_error_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../logic/budget_calculator.dart';
 
@@ -21,59 +23,23 @@ import '../logic/budget_calculator.dart';
 }
 
 /// Asks "Delete this budget?". True only if the student confirms.
-Future<bool> confirmDeleteBudget(BuildContext context) async {
+Future<bool> confirmDeleteBudget(BuildContext context) {
   final t = AppLocalizations.of(context);
-  final confirmed = await showDialog<bool>(
-    context: context,
-    builder: (dialogContext) => AlertDialog(
-      title: Text(t.deleteBudgetTitle),
-      content: Text(t.deleteBudgetBody),
-      actions: [
-        TextButton(
-          key: const Key('budget-delete-cancel'),
-          onPressed: () => Navigator.of(dialogContext).pop(false),
-          child: Text(t.cancel),
-        ),
-        TextButton(
-          key: const Key('budget-delete-confirm'),
-          onPressed: () => Navigator.of(dialogContext).pop(true),
-          style: TextButton.styleFrom(foregroundColor: Theme.of(dialogContext).colorScheme.error),
-          child: Text(t.delete),
-        ),
-      ],
-    ),
-  );
-  return confirmed ?? false;
+  return confirmDelete(context,
+      title: t.deleteBudgetTitle, body: t.deleteBudgetBody, keyPrefix: 'budget');
 }
 
-/// Friendly "couldn't load" message with a Try again button.
+/// Friendly "couldn't load your budgets" message with a Try again button.
 class BudgetsErrorView extends StatelessWidget {
   const BudgetsErrorView({super.key, required this.onRetry});
 
   final VoidCallback onRetry;
 
   @override
-  Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
-    return Center(
-      key: const Key('budgets-error'),
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.cloud_off_outlined, size: 48, color: Theme.of(context).colorScheme.error),
-            const SizedBox(height: 12),
-            Text(t.budgetsLoadError, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            OutlinedButton(
-              key: const Key('budgets-retry'),
-              onPressed: onRetry,
-              child: Text(t.tryAgain),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => LoadErrorView(
+        key: const Key('budgets-error'),
+        message: AppLocalizations.of(context).budgetsLoadError,
+        retryKey: const Key('budgets-retry'),
+        onRetry: onRetry,
+      );
 }

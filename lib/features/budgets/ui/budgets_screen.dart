@@ -46,7 +46,23 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
     final data = overview.valueOrNull;
 
     return Scaffold(
-      appBar: AppBar(title: Text(t.budgets)),
+      appBar: AppBar(
+        title: Text(t.budgets),
+        actions: [
+          IconButton(
+            key: const Key('budgets-goals'),
+            tooltip: t.goals,
+            icon: const Icon(Icons.savings_outlined),
+            onPressed: () => context.push(Routes.goals),
+          ),
+          IconButton(
+            key: const Key('budgets-notifications'),
+            tooltip: t.notificationSettings,
+            icon: const Icon(Icons.notifications_outlined),
+            onPressed: () => context.push(Routes.notificationSettings),
+          ),
+        ],
+      ),
       floatingActionButton: data != null && !data.isEmpty && data.canAddMore
           ? FloatingActionButton.extended(
               key: const Key('budgets-fab'),

@@ -55,6 +55,21 @@ void main() {
       expect(y['b-food']! < y['b-transport']!, isTrue);
     });
 
+    testWidgets('the goals icon opens the savings goals list', (tester) async {
+      await pumpScreen(tester);
+      await tester.tap(find.byKey(const Key('budgets-goals')));
+      await tester.pumpAndSettle();
+      expect(find.text('Savings goals'), findsOneWidget);
+      expect(find.byKey(const Key('goals-list')), findsOneWidget);
+    });
+
+    testWidgets('the bell icon opens the notification settings', (tester) async {
+      await pumpScreen(tester);
+      await tester.tap(find.byKey(const Key('budgets-notifications')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('notif-list')), findsOneWidget);
+    });
+
     testWidgets('tapping a category budget opens its detail screen', (tester) async {
       await pumpScreen(tester);
       await tester.tap(tile('b-groceries'));

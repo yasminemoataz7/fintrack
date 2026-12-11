@@ -323,5 +323,162 @@
   "budgetTransactions": "Transactions",
   "budgetNoTransactions": "No spending in this budget yet.",
   "budgetNotFound": "This budget doesn't exist anymore.",
-  "backToBudgets": "Back to budgets"
+  "backToBudgets": "Back to budgets",
+  "goals": "Savings goals",
+  "goalsEmptyTitle": "No savings goals yet",
+  "goalsEmptyBody": "Pick something to save for and we'll tell you how much to put aside each month.",
+  "addGoal": "Add goal",
+  "newGoal": "New goal",
+  "editGoal": "Edit goal",
+  "goalName": "Goal name (e.g. Laptop)",
+  "goalTarget": "Target amount (EGP)",
+  "goalDeadline": "Deadline (optional)",
+  "goalNoDeadline": "No deadline",
+  "goalClearDeadline": "Remove deadline",
+  "goalNameRequired": "Enter a name",
+  "goalSavedOf": "{saved} of {target}",
+  "@goalSavedOf": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDue": "Due {date}",
+  "@goalDue": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReached": "Goal reached",
+  "goalOnTrack": "On track · save {amount} a month",
+  "@goalOnTrack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalBehind": "Behind by {shortfall} · save {amount} a month",
+  "@goalBehind": {
+    "placeholders": {
+      "shortfall": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalOverdue": "Deadline passed · {amount} to go",
+  "@goalOverdue": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalToGo": "{amount} to go",
+  "@goalToGo": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsLoadError": "Couldn't load your goals.",
+  "deleteGoalTitle": "Delete this goal?",
+  "deleteGoalBody": "The money you saved in it is deleted too.",
+  "goalDetailOf": "of {target}",
+  "@goalDetailOf": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "goalRowDeadline": "Deadline",
+  "goalRowPerMonth": "Needed per month",
+  "goalRowExpected": "Should have saved by today",
+  "addContribution": "Add contribution",
+  "contributionsTitle": "Contributions",
+  "goalNoContributions": "Nothing saved for this goal yet. Add your first contribution.",
+  "goalNotFound": "This goal doesn't exist anymore.",
+  "backToGoals": "Back to goals",
+  "contributionTo": "Adding to {goal}",
+  "@contributionTo": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "contributionAmount": "Amount (EGP)",
+  "contributionDate": "Date",
+  "contributionAmountTooBig": "That's too much for one contribution. Check the amount.",
+  "contributionSaveError": "Couldn't save your contribution. Please try again.",
+  "notificationSettings": "Notifications",
+  "notifBudgetAlertsHeader": "Budget alerts",
+  "notifRemindersHeader": "Reminders",
+  "notifBudget80": "At 80% of a budget",
+  "notifBudget80Sub": "A heads-up while there's still some left.",
+  "notifBudget100": "When a budget is used up",
+  "notifBudget100Sub": "At 100% of the limit.",
+  "notifAllowance": "Allowance day",
+  "notifAllowanceOn": "A reminder on day {day} of every month, in the morning.",
+  "@notifAllowanceOn": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "notifAllowanceNoDay": "Add your allowance day in your profile to use this.",
+  "notifBills": "Bill reminders",
+  "notifBillsSub": "A day before a recurring bill is due.",
+  "notifPermissionDenied": "Notifications are turned off for FinTrack. Turn them on in your phone's settings.",
+  "notifSaveError": "Couldn't save that. Please try again.",
+  "notifLoadError": "Couldn't load your notification settings.",
+  "notifBudgetWarningTitle": "{name} is at {percent}%",
+  "@notifBudgetWarningTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "notifBudgetWarningBody": "{remaining} left in this budget.",
+  "@notifBudgetWarningBody": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBudgetExceededTitle": "{name} budget used up",
+  "@notifBudgetExceededTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBudgetExceededBody": "You're {over} over this month.",
+  "@notifBudgetExceededBody": {
+    "placeholders": {
+      "over": {
+        "type": "String"
+      }
+    }
+  },
+  "notifAllowanceTitle": "It's allowance day",
+  "notifAllowanceBody": "Log your allowance so your budget stays accurate."
 }

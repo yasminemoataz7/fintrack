@@ -510,4 +510,205 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToBudgets => 'ارجع للميزانيات';
+
+  @override
+  String get goals => 'أهداف الادخار';
+
+  @override
+  String get goalsEmptyTitle => 'مفيش أهداف ادخار لسه';
+
+  @override
+  String get goalsEmptyBody =>
+      'اختار حاجة نفسك تجمع ليها فلوس وهنقولك تحوّش قد إيه كل شهر.';
+
+  @override
+  String get addGoal => 'ضيف هدف';
+
+  @override
+  String get newGoal => 'هدف جديد';
+
+  @override
+  String get editGoal => 'تعديل الهدف';
+
+  @override
+  String get goalName => 'اسم الهدف (مثلاً لابتوب)';
+
+  @override
+  String get goalTarget => 'المبلغ المطلوب (جنيه)';
+
+  @override
+  String get goalDeadline => 'الموعد النهائي (اختياري)';
+
+  @override
+  String get goalNoDeadline => 'من غير موعد';
+
+  @override
+  String get goalClearDeadline => 'شيل الموعد';
+
+  @override
+  String get goalNameRequired => 'اكتب اسم';
+
+  @override
+  String goalSavedOf(String saved, String target) {
+    return '$saved من $target';
+  }
+
+  @override
+  String goalDue(String date) {
+    return 'الموعد $date';
+  }
+
+  @override
+  String get goalReached => 'وصلت للهدف';
+
+  @override
+  String goalOnTrack(String amount) {
+    return 'ماشي صح · حوّش $amount في الشهر';
+  }
+
+  @override
+  String goalBehind(String shortfall, String amount) {
+    return 'متأخر بـ $shortfall · حوّش $amount في الشهر';
+  }
+
+  @override
+  String goalOverdue(String amount) {
+    return 'الموعد عدّى · فاضل $amount';
+  }
+
+  @override
+  String goalToGo(String amount) {
+    return 'فاضل $amount';
+  }
+
+  @override
+  String get goalsLoadError => 'ماقدرناش نحمّل أهدافك.';
+
+  @override
+  String get deleteGoalTitle => 'تمسح الهدف ده؟';
+
+  @override
+  String get deleteGoalBody => 'الفلوس اللي حوّشتها فيه هتتمسح كمان.';
+
+  @override
+  String goalDetailOf(String target) {
+    return 'من $target';
+  }
+
+  @override
+  String get goalRowDeadline => 'الموعد النهائي';
+
+  @override
+  String get goalRowPerMonth => 'المطلوب كل شهر';
+
+  @override
+  String get goalRowExpected => 'المفروض تكون حوّشت لحد النهارده';
+
+  @override
+  String get addContribution => 'ضيف مبلغ';
+
+  @override
+  String get contributionsTitle => 'المبالغ اللي اتضافت';
+
+  @override
+  String get goalNoContributions => 'لسه ماحوّشتش حاجة للهدف ده. ضيف أول مبلغ.';
+
+  @override
+  String get goalNotFound => 'الهدف ده مبقاش موجود.';
+
+  @override
+  String get backToGoals => 'ارجع للأهداف';
+
+  @override
+  String contributionTo(String goal) {
+    return 'بتضيف لـ $goal';
+  }
+
+  @override
+  String get contributionAmount => 'المبلغ (جنيه)';
+
+  @override
+  String get contributionDate => 'التاريخ';
+
+  @override
+  String get contributionAmountTooBig =>
+      'المبلغ كبير قوي على إضافة واحدة. راجع المبلغ.';
+
+  @override
+  String get contributionSaveError => 'ماقدرناش نحفظ المبلغ. جرّب تاني.';
+
+  @override
+  String get notificationSettings => 'الإشعارات';
+
+  @override
+  String get notifBudgetAlertsHeader => 'تنبيهات الميزانية';
+
+  @override
+  String get notifRemindersHeader => 'التذكيرات';
+
+  @override
+  String get notifBudget80 => 'لما الميزانية توصل ٨٠٪';
+
+  @override
+  String get notifBudget80Sub => 'تنبيه وانت لسه فاضلك حاجة.';
+
+  @override
+  String get notifBudget100 => 'لما الميزانية تخلص';
+
+  @override
+  String get notifBudget100Sub => 'عند ١٠٠٪ من الحد.';
+
+  @override
+  String get notifAllowance => 'يوم المصروف';
+
+  @override
+  String notifAllowanceOn(int day) {
+    return 'تذكير يوم $day من كل شهر الصبح.';
+  }
+
+  @override
+  String get notifAllowanceNoDay =>
+      'ضيف يوم المصروف في بروفايلك عشان تشغّل ده.';
+
+  @override
+  String get notifBills => 'تذكير الفواتير';
+
+  @override
+  String get notifBillsSub => 'قبل ميعاد الفاتورة المتكررة بيوم.';
+
+  @override
+  String get notifPermissionDenied =>
+      'الإشعارات مقفولة لـ FinTrack. افتحها من إعدادات تليفونك.';
+
+  @override
+  String get notifSaveError => 'ماقدرناش نحفظ ده. جرّب تاني.';
+
+  @override
+  String get notifLoadError => 'ماقدرناش نحمّل إعدادات الإشعارات.';
+
+  @override
+  String notifBudgetWarningTitle(String name, int percent) {
+    return '$name وصلت $percent٪';
+  }
+
+  @override
+  String notifBudgetWarningBody(String remaining) {
+    return 'فاضل $remaining في الميزانية دي.';
+  }
+
+  @override
+  String notifBudgetExceededTitle(String name) {
+    return 'ميزانية $name خلصت';
+  }
+
+  @override
+  String notifBudgetExceededBody(String over) {
+    return 'انت زايد $over الشهر ده.';
+  }
+
+  @override
+  String get notifAllowanceTitle => 'النهارده يوم المصروف';
+
+  @override
+  String get notifAllowanceBody => 'سجّل مصروفك عشان ميزانيتك تفضل دقيقة.';
 }

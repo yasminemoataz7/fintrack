@@ -943,6 +943,348 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to budgets'**
   String get backToBudgets;
+
+  /// No description provided for @goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get goals;
+
+  /// No description provided for @goalsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No savings goals yet'**
+  String get goalsEmptyTitle;
+
+  /// No description provided for @goalsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick something to save for and we\'ll tell you how much to put aside each month.'**
+  String get goalsEmptyBody;
+
+  /// No description provided for @addGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get addGoal;
+
+  /// No description provided for @newGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'New goal'**
+  String get newGoal;
+
+  /// No description provided for @editGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit goal'**
+  String get editGoal;
+
+  /// No description provided for @goalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name (e.g. Laptop)'**
+  String get goalName;
+
+  /// No description provided for @goalTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount (EGP)'**
+  String get goalTarget;
+
+  /// No description provided for @goalDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline (optional)'**
+  String get goalDeadline;
+
+  /// No description provided for @goalNoDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'No deadline'**
+  String get goalNoDeadline;
+
+  /// No description provided for @goalClearDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove deadline'**
+  String get goalClearDeadline;
+
+  /// No description provided for @goalNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get goalNameRequired;
+
+  /// No description provided for @goalSavedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target}'**
+  String goalSavedOf(String saved, String target);
+
+  /// No description provided for @goalDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due {date}'**
+  String goalDue(String date);
+
+  /// No description provided for @goalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached'**
+  String get goalReached;
+
+  /// No description provided for @goalOnTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'On track · save {amount} a month'**
+  String goalOnTrack(String amount);
+
+  /// No description provided for @goalBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Behind by {shortfall} · save {amount} a month'**
+  String goalBehind(String shortfall, String amount);
+
+  /// No description provided for @goalOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline passed · {amount} to go'**
+  String goalOverdue(String amount);
+
+  /// No description provided for @goalToGo.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} to go'**
+  String goalToGo(String amount);
+
+  /// No description provided for @goalsLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your goals.'**
+  String get goalsLoadError;
+
+  /// No description provided for @deleteGoalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this goal?'**
+  String get deleteGoalTitle;
+
+  /// No description provided for @deleteGoalBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The money you saved in it is deleted too.'**
+  String get deleteGoalBody;
+
+  /// No description provided for @goalDetailOf.
+  ///
+  /// In en, this message translates to:
+  /// **'of {target}'**
+  String goalDetailOf(String target);
+
+  /// No description provided for @goalRowDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Deadline'**
+  String get goalRowDeadline;
+
+  /// No description provided for @goalRowPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed per month'**
+  String get goalRowPerMonth;
+
+  /// No description provided for @goalRowExpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Should have saved by today'**
+  String get goalRowExpected;
+
+  /// No description provided for @addContribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Add contribution'**
+  String get addContribution;
+
+  /// No description provided for @contributionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributions'**
+  String get contributionsTitle;
+
+  /// No description provided for @goalNoContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved for this goal yet. Add your first contribution.'**
+  String get goalNoContributions;
+
+  /// No description provided for @goalNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This goal doesn\'t exist anymore.'**
+  String get goalNotFound;
+
+  /// No description provided for @backToGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to goals'**
+  String get backToGoals;
+
+  /// No description provided for @contributionTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding to {goal}'**
+  String contributionTo(String goal);
+
+  /// No description provided for @contributionAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (EGP)'**
+  String get contributionAmount;
+
+  /// No description provided for @contributionDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get contributionDate;
+
+  /// No description provided for @contributionAmountTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'That\'s too much for one contribution. Check the amount.'**
+  String get contributionAmountTooBig;
+
+  /// No description provided for @contributionSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your contribution. Please try again.'**
+  String get contributionSaveError;
+
+  /// No description provided for @notificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationSettings;
+
+  /// No description provided for @notifBudgetAlertsHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget alerts'**
+  String get notifBudgetAlertsHeader;
+
+  /// No description provided for @notifRemindersHeader.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifRemindersHeader;
+
+  /// No description provided for @notifBudget80.
+  ///
+  /// In en, this message translates to:
+  /// **'At 80% of a budget'**
+  String get notifBudget80;
+
+  /// No description provided for @notifBudget80Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'A heads-up while there\'s still some left.'**
+  String get notifBudget80Sub;
+
+  /// No description provided for @notifBudget100.
+  ///
+  /// In en, this message translates to:
+  /// **'When a budget is used up'**
+  String get notifBudget100;
+
+  /// No description provided for @notifBudget100Sub.
+  ///
+  /// In en, this message translates to:
+  /// **'At 100% of the limit.'**
+  String get notifBudget100Sub;
+
+  /// No description provided for @notifAllowance.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowance day'**
+  String get notifAllowance;
+
+  /// No description provided for @notifAllowanceOn.
+  ///
+  /// In en, this message translates to:
+  /// **'A reminder on day {day} of every month, in the morning.'**
+  String notifAllowanceOn(int day);
+
+  /// No description provided for @notifAllowanceNoDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your allowance day in your profile to use this.'**
+  String get notifAllowanceNoDay;
+
+  /// No description provided for @notifBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill reminders'**
+  String get notifBills;
+
+  /// No description provided for @notifBillsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A day before a recurring bill is due.'**
+  String get notifBillsSub;
+
+  /// No description provided for @notifPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are turned off for FinTrack. Turn them on in your phone\'s settings.'**
+  String get notifPermissionDenied;
+
+  /// No description provided for @notifSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save that. Please try again.'**
+  String get notifSaveError;
+
+  /// No description provided for @notifLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your notification settings.'**
+  String get notifLoadError;
+
+  /// No description provided for @notifBudgetWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is at {percent}%'**
+  String notifBudgetWarningTitle(String name, int percent);
+
+  /// No description provided for @notifBudgetWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} left in this budget.'**
+  String notifBudgetWarningBody(String remaining);
+
+  /// No description provided for @notifBudgetExceededTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} budget used up'**
+  String notifBudgetExceededTitle(String name);
+
+  /// No description provided for @notifBudgetExceededBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re {over} over this month.'**
+  String notifBudgetExceededBody(String over);
+
+  /// No description provided for @notifAllowanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s allowance day'**
+  String get notifAllowanceTitle;
+
+  /// No description provided for @notifAllowanceBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your allowance so your budget stays accurate.'**
+  String get notifAllowanceBody;
 }
 
 class _AppLocalizationsDelegate

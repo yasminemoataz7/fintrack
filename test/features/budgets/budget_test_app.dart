@@ -13,6 +13,8 @@ import 'package:fintrack/features/budgets/data/mock_income_allocation_repository
 import 'package:fintrack/features/budgets/logic/budget_providers.dart';
 import 'package:fintrack/features/budgets/ui/budget_detail_screen.dart';
 import 'package:fintrack/features/budgets/ui/budgets_screen.dart';
+import 'package:fintrack/features/goals/ui/goals_screen.dart';
+import 'package:fintrack/features/notifications/ui/notification_settings_screen.dart';
 import 'package:fintrack/features/transactions/data/mock_transaction_repository.dart';
 import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
 import 'package:fintrack/l10n/app_localizations.dart';
@@ -102,6 +104,8 @@ Future<void> pumpScreen(
         path: Routes.budgets,
         builder: (_, __) => const BudgetsScreen(),
         routes: [
+          GoRoute(path: 'goals', builder: (_, __) => const GoalsScreen()),
+          GoRoute(path: 'notifications', builder: (_, __) => const NotificationSettingsScreen()),
           GoRoute(
             path: ':budgetId',
             builder: (_, state) => BudgetDetailScreen(budgetId: state.pathParameters['budgetId']!),

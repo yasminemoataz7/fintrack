@@ -13,7 +13,11 @@ import '../../features/auth/ui/welcome_screen.dart';
 import '../../features/budgets/ui/budget_detail_screen.dart';
 import '../../features/budgets/ui/budgets_screen.dart';
 import '../../features/categories/ui/categorise_test_screen.dart';
+import '../../features/goals/ui/add_contribution_screen.dart';
+import '../../features/goals/ui/goal_detail_screen.dart';
+import '../../features/goals/ui/goals_screen.dart';
 import '../../features/groups/ui/groups_screen.dart';
+import '../../features/notifications/ui/notification_settings_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
 import '../../features/transactions/ui/home_screen.dart';
@@ -90,6 +94,29 @@ final routerProvider = Provider<GoRouter>((ref) {
               path: Routes.budgets,
               builder: (_, __) => const BudgetsScreen(),
               routes: [
+                // Before ':budgetId' so "goals" isn't read as a budget id.
+                GoRoute(
+                  path: 'notifications',
+                  builder: (_, __) => const NotificationSettingsScreen(),
+                ),
+                GoRoute(
+                  path: 'goals',
+                  builder: (_, __) => const GoalsScreen(),
+                  routes: [
+                    GoRoute(
+                      path: ':goalId',
+                      builder: (_, state) =>
+                          GoalDetailScreen(goalId: state.pathParameters['goalId']!),
+                      routes: [
+                        GoRoute(
+                          path: 'contribute',
+                          builder: (_, state) =>
+                              AddContributionScreen(goalId: state.pathParameters['goalId']!),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
                 GoRoute(
                   path: ':budgetId',
                   builder: (_, state) =>
