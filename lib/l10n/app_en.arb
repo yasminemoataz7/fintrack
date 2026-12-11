@@ -191,5 +191,28 @@
         "type": "int"
       }
     }
-  }
+  },
+  "recurring": "Recurring",
+  "addRecurring": "Add recurring",
+  "editRecurring": "Edit recurring",
+  "noRecurringRules": "No recurring transactions yet. Add your rent, transport or subscriptions.",
+  "repeats": "Repeats",
+  "freqDaily": "Daily",
+  "freqWeekly": "Weekly",
+  "freqMonthly": "Monthly",
+  "freqYearly": "Yearly",
+  "nextDate": "Next date",
+  "nextDateHint": "The transaction is added automatically on this date.",
+  "nextOn": "Next: {date}",
+  "@nextOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "paused": "Paused",
+  "ruleOverdue": "Overdue: check the wallet balance",
+  "deleteRecurringConfirm": "Delete this recurring transaction? Past transactions are kept.",
+  "ruleNotFound": "This recurring transaction no longer exists."
 }

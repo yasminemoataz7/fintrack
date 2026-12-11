@@ -426,4 +426,56 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recurring => 'المعاملات المتكررة';
+
+  @override
+  String get addRecurring => 'إضافة معاملة متكررة';
+
+  @override
+  String get editRecurring => 'تعديل المعاملة المتكررة';
+
+  @override
+  String get noRecurringRules =>
+      'لسه مفيش معاملات متكررة. ضيف الإيجار أو المواصلات أو الاشتراكات.';
+
+  @override
+  String get repeats => 'بتتكرر';
+
+  @override
+  String get freqDaily => 'كل يوم';
+
+  @override
+  String get freqWeekly => 'كل أسبوع';
+
+  @override
+  String get freqMonthly => 'كل شهر';
+
+  @override
+  String get freqYearly => 'كل سنة';
+
+  @override
+  String get nextDate => 'المعاد الجاي';
+
+  @override
+  String get nextDateHint => 'المعاملة بتتضاف لوحدها في المعاد ده.';
+
+  @override
+  String nextOn(String date) {
+    return 'الجاية: $date';
+  }
+
+  @override
+  String get paused => 'موقوفة';
+
+  @override
+  String get ruleOverdue => 'متأخرة: راجع رصيد المحفظة';
+
+  @override
+  String get deleteRecurringConfirm =>
+      'تمسح المعاملة المتكررة دي؟ المعاملات اللي فاتت هتفضل موجودة.';
+
+  @override
+  String get ruleNotFound => 'المعاملة المتكررة دي مبقتش موجودة.';
 }

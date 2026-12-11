@@ -33,6 +33,12 @@ class HomeScreen extends ConsumerWidget {
         title: Text(t.hello(profile?.fullName ?? '')),
         actions: [
           IconButton(
+            key: const Key('home-recurring'),
+            tooltip: t.recurring,
+            icon: const Icon(Icons.repeat),
+            onPressed: () => context.push(Routes.recurring),
+          ),
+          IconButton(
             key: const Key('home-search'),
             tooltip: t.searchTransactions,
             icon: const Icon(Icons.search),

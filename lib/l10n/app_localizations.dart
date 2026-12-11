@@ -877,6 +877,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 result} other{{count} results}}'**
   String resultsCount(int count);
+
+  /// No description provided for @recurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get recurring;
+
+  /// No description provided for @addRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring'**
+  String get addRecurring;
+
+  /// No description provided for @editRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit recurring'**
+  String get editRecurring;
+
+  /// No description provided for @noRecurringRules.
+  ///
+  /// In en, this message translates to:
+  /// **'No recurring transactions yet. Add your rent, transport or subscriptions.'**
+  String get noRecurringRules;
+
+  /// No description provided for @repeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeats'**
+  String get repeats;
+
+  /// No description provided for @freqDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get freqDaily;
+
+  /// No description provided for @freqWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get freqWeekly;
+
+  /// No description provided for @freqMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get freqMonthly;
+
+  /// No description provided for @freqYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get freqYearly;
+
+  /// No description provided for @nextDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Next date'**
+  String get nextDate;
+
+  /// No description provided for @nextDateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The transaction is added automatically on this date.'**
+  String get nextDateHint;
+
+  /// No description provided for @nextOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String nextOn(String date);
+
+  /// No description provided for @paused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get paused;
+
+  /// No description provided for @ruleOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue: check the wallet balance'**
+  String get ruleOverdue;
+
+  /// No description provided for @deleteRecurringConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this recurring transaction? Past transactions are kept.'**
+  String get deleteRecurringConfirm;
+
+  /// No description provided for @ruleNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This recurring transaction no longer exists.'**
+  String get ruleNotFound;
 }
 
 class _AppLocalizationsDelegate

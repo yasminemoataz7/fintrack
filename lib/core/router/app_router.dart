@@ -14,6 +14,8 @@ import '../../features/budgets/ui/budgets_screen.dart';
 import '../../features/categories/ui/categorise_test_screen.dart';
 import '../../features/groups/ui/groups_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
+import '../../features/recurring/ui/recurring_rule_form_screen.dart';
+import '../../features/recurring/ui/recurring_rules_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
 import '../../features/transactions/ui/add_transaction_screen.dart';
 import '../../features/transactions/ui/home_screen.dart';
@@ -97,6 +99,18 @@ final routerProvider = Provider<GoRouter>((ref) {
                       AddTransactionScreen(transactionId: state.pathParameters['id']),
                 ),
                 GoRoute(path: 'search', builder: (_, __) => const SearchTransactionsScreen()),
+                GoRoute(
+                  path: 'recurring',
+                  builder: (_, __) => const RecurringRulesScreen(),
+                  routes: [
+                    GoRoute(path: 'add', builder: (_, __) => const RecurringRuleFormScreen()),
+                    GoRoute(
+                      path: 'rule/:id',
+                      builder: (_, state) =>
+                          RecurringRuleFormScreen(ruleId: state.pathParameters['id']),
+                    ),
+                  ],
+                ),
                 GoRoute(
                   path: 'wallets',
                   builder: (_, __) => const WalletsScreen(),

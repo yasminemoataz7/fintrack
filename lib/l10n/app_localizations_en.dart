@@ -429,4 +429,57 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get recurring => 'Recurring';
+
+  @override
+  String get addRecurring => 'Add recurring';
+
+  @override
+  String get editRecurring => 'Edit recurring';
+
+  @override
+  String get noRecurringRules =>
+      'No recurring transactions yet. Add your rent, transport or subscriptions.';
+
+  @override
+  String get repeats => 'Repeats';
+
+  @override
+  String get freqDaily => 'Daily';
+
+  @override
+  String get freqWeekly => 'Weekly';
+
+  @override
+  String get freqMonthly => 'Monthly';
+
+  @override
+  String get freqYearly => 'Yearly';
+
+  @override
+  String get nextDate => 'Next date';
+
+  @override
+  String get nextDateHint =>
+      'The transaction is added automatically on this date.';
+
+  @override
+  String nextOn(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get paused => 'Paused';
+
+  @override
+  String get ruleOverdue => 'Overdue: check the wallet balance';
+
+  @override
+  String get deleteRecurringConfirm =>
+      'Delete this recurring transaction? Past transactions are kept.';
+
+  @override
+  String get ruleNotFound => 'This recurring transaction no longer exists.';
 }
