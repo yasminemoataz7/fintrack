@@ -589,6 +589,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'tap to use'**
   String get tapToUse;
+
+  /// No description provided for @addTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add transaction'**
+  String get addTransaction;
+
+  /// No description provided for @editTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get editTransaction;
+
+  /// No description provided for @expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get expense;
+
+  /// No description provided for @income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get income;
+
+  /// No description provided for @amountEgp.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (EGP)'**
+  String get amountEgp;
+
+  /// No description provided for @wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get wallet;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @pickCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a category'**
+  String get pickCategory;
+
+  /// No description provided for @chooseWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a wallet'**
+  String get chooseWallet;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Note, e.g. Uber to campus'**
+  String get noteHint;
+
+  /// No description provided for @merchantOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant (optional)'**
+  String get merchantOptional;
+
+  /// No description provided for @dateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @deleteTransactionConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this transaction? Its amount goes back to the wallet.'**
+  String get deleteTransactionConfirm;
+
+  /// No description provided for @transactionNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction no longer exists.'**
+  String get transactionNotFound;
+
+  /// No description provided for @notEnoughMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough money in this wallet'**
+  String get notEnoughMoney;
+
+  /// No description provided for @noTransactionsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions this month yet. Tap + to add one.'**
+  String get noTransactionsYet;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get thisMonth;
+
+  /// No description provided for @wallets.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallets'**
+  String get wallets;
+
+  /// No description provided for @totalBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Total balance'**
+  String get totalBalance;
+
+  /// No description provided for @addWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add wallet'**
+  String get addWallet;
+
+  /// No description provided for @editWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit wallet'**
+  String get editWallet;
+
+  /// No description provided for @openingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance (EGP)'**
+  String get openingBalance;
+
+  /// No description provided for @allowNegativeBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow negative balance'**
+  String get allowNegativeBalance;
+
+  /// No description provided for @deleteWalletConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this wallet?'**
+  String get deleteWalletConfirm;
+
+  /// No description provided for @walletInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This wallet has transactions, so it can\'t be deleted'**
+  String get walletInUse;
+
+  /// No description provided for @noWalletsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a wallet first'**
+  String get noWalletsYet;
+
+  /// No description provided for @transfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get transfer;
+
+  /// No description provided for @fromWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get fromWallet;
+
+  /// No description provided for @toWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get toWallet;
+
+  /// No description provided for @sameWalletError.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different wallets'**
+  String get sameWalletError;
+
+  /// No description provided for @transferSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer saved'**
+  String get transferSaved;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
 }
 
 class _AppLocalizationsDelegate
