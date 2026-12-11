@@ -15,7 +15,10 @@ import '../../features/categories/ui/categorise_test_screen.dart';
 import '../../features/groups/ui/groups_screen.dart';
 import '../../features/profile/ui/profile_screen.dart';
 import '../../features/reports/ui/reports_screen.dart';
+import '../../features/transactions/ui/add_transaction_screen.dart';
 import '../../features/transactions/ui/home_screen.dart';
+import '../../features/wallets/ui/transfer_screen.dart';
+import '../../features/wallets/ui/wallets_screen.dart';
 import '../sync/ui/offline_test_screen.dart';
 import '../widgets/main_shell.dart';
 import 'routes.dart';
@@ -82,7 +85,25 @@ final routerProvider = Provider<GoRouter>((ref) {
         branches: [
           // Each module adds its sub-routes (details, add/edit…) under its tab.
           StatefulShellBranch(routes: [
-            GoRoute(path: Routes.home, builder: (_, __) => const HomeScreen()),
+            GoRoute(
+              path: Routes.home,
+              builder: (_, __) => const HomeScreen(),
+              routes: [
+                GoRoute(path: 'add', builder: (_, __) => const AddTransactionScreen()),
+                GoRoute(
+                  path: 'transaction/:id',
+                  builder: (_, state) =>
+                      AddTransactionScreen(transactionId: state.pathParameters['id']),
+                ),
+                GoRoute(
+                  path: 'wallets',
+                  builder: (_, __) => const WalletsScreen(),
+                  routes: [
+                    GoRoute(path: 'transfer', builder: (_, __) => const TransferScreen()),
+                  ],
+                ),
+              ],
+            ),
           ]),
           StatefulShellBranch(routes: [
             GoRoute(path: Routes.budgets, builder: (_, __) => const BudgetsScreen()),

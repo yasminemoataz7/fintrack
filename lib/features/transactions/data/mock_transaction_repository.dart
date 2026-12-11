@@ -1,12 +1,13 @@
 import '../../../core/data/in_memory_table.dart';
 import '../../categories/data/category_models.dart';
+import '../../wallets/data/mock_wallet_repository.dart';
 import 'transaction_models.dart';
 import 'transaction_repository.dart';
 
 /// In-memory transactions with a few weeks of realistic sample data,
 /// so budgets (M3) and reports (M5) have something to show.
 class MockTransactionRepository implements TransactionRepository {
-  MockTransactionRepository({DateTime? now}) {
+  MockTransactionRepository({DateTime? now, this.wallets}) {
     final today = now ?? DateTime.now();
     for (final t in _sample(today)) {
       _table.insert(t);
@@ -14,6 +15,10 @@ class MockTransactionRepository implements TransactionRepository {
   }
 
   final _table = InMemoryTable<AppTransaction>();
+
+  /// When given, add / update / delete move wallet balances like the real
+  /// repository does. The sample data is already counted in the mock balances.
+  final MockWalletRepository? wallets;
 
   static List<AppTransaction> _sample(DateTime today) {
     DateTime d(int daysAgo) => today.subtract(Duration(days: daysAgo));
@@ -49,16 +54,52 @@ class MockTransactionRepository implements TransactionRepository {
 
   @override
   Future<AppTransaction> add(AppTransaction transaction) async {
-    _table.insert(transaction);
-    return transaction;
+    if (transaction.amount <= 0) throw ArgumentError('Amount must be more than 0');
+    final t = transaction.id.isEmpty ? _withId(transaction, mockId('t-new')) : transaction;
+    wallets?.adjustBalance(t.walletId, t.signedAmount);
+    _table.insert(t);
+    return t;
   }
 
   @override
-  Future<void> update(AppTransaction transaction) async =>
-      _table.replaceWhere((t) => t.id == transaction.id, transaction);
+  Future<void> update(AppTransaction transaction) async {
+    if (transaction.amount <= 0) throw ArgumentError('Amount must be more than 0');
+    final old = await getById(transaction.id);
+    if (old == null) throw StateError('Transaction not found');
+    final w = wallets;
+    if (w != null) {
+      w.adjustBalance(old.walletId, -old.signedAmount);
+      try {
+        w.adjustBalance(transaction.walletId, transaction.signedAmount);
+      } catch (_) {
+        w.adjustBalance(old.walletId, old.signedAmount); // roll back
+        rethrow;
+      }
+    }
+    _table.replaceWhere((t) => t.id == transaction.id, transaction);
+  }
 
   @override
-  Future<void> delete(String id) async => _table.removeWhere((t) => t.id == id);
+  Future<void> delete(String id) async {
+    final old = await getById(id);
+    if (old == null) return;
+    wallets?.adjustBalance(old.walletId, -old.signedAmount);
+    _table.removeWhere((t) => t.id == id);
+  }
+
+  static AppTransaction _withId(AppTransaction t, String id) => AppTransaction(
+        id: id,
+        walletId: t.walletId,
+        categoryId: t.categoryId,
+        type: t.type,
+        amount: t.amount,
+        note: t.note,
+        merchant: t.merchant,
+        occurredAt: t.occurredAt,
+        receiptUrl: t.receiptUrl,
+        aiConfidence: t.aiConfidence,
+        recurringRuleId: t.recurringRuleId,
+      );
 
   @override
   Future<AppTransaction?> getById(String id) async {
