@@ -8,6 +8,7 @@ const syncedEntities = <String>[
   'transfers',
   'recurring_rules',
   'budgets',
+  'income_allocations', // extra-income decisions (M3, migration 007)
   'goals',
   'goal_contributions',
   'category_feedback', // auto-categorisation learning (M1)

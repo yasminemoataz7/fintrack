@@ -6,6 +6,10 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Fintrack</string>
+	<key>NSCameraUsageDescription</key>
+	<string>FinTrack uses the camera to scan receipts.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>FinTrack reads a receipt photo you choose to fill in the transaction.</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>

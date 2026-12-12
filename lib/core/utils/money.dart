@@ -11,3 +11,7 @@ String formatEgp(num amount, {String? locale}) {
   );
   return f.format(amount);
 }
+
+/// Rounds to 2 decimals (piastres) so repeated +/- on balances never drifts,
+/// e.g. 0.1 + 0.2 → 0.3, not 0.30000000000000004.
+double roundMoney(num value) => (value * 100).roundToDouble() / 100;

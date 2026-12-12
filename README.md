@@ -158,6 +158,22 @@ supabase functions deploy train-category-model --no-verify-jwt --use-api
 Test the TypeScript model code (optional, needs Deno):
 `deno test supabase/functions/train-category-model/`
 
+## 7a. Groups & split expenses (M4)
+
+Groups are **online-only** (shared between users), so `GroupRepository`
+talks to Supabase directly instead of using `syncedTableProvider`.
+
+- Run `supabase/migrations/008_groups.sql` after 007. It adds
+  `group_member_list`, `add_group_member_by_email` and `add_shared_expense`
+  (expense + splits saved together; shares must add up to the amount).
+- Splits are worked out in piastres (`split_calculator.dart`), so equal /
+  exact / % splits always add up exactly. `debt_simplifier.dart` turns net
+  balances into the fewest "who pays whom" payments (at most n − 1).
+- Mock mode: add members with `omar@`, `nour@`, `youssef@`, `mariam@` or
+  `salma@fintrack.app`.
+- Theme and language are saved on the phone (`settings_providers.dart`,
+  loaded in `main.dart`). Profile → Settings / Categories / Edit profile.
+
 ## 7b. Packages added later (by owner)
 
 | Package | Owner | When |

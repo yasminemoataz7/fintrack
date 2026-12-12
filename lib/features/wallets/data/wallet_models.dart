@@ -41,3 +41,20 @@ class Wallet {
         allowNegative: allowNegative ?? this.allowNegative,
       );
 }
+
+/// Thrown when a transaction, transfer or delete would push a wallet below
+/// zero and the wallet does not allow a negative balance.
+/// Extends [ArgumentError] so existing `throwsArgumentError` checks still pass.
+class InsufficientFundsException extends ArgumentError {
+  InsufficientFundsException(this.walletName) : super('Not enough money in $walletName');
+
+  final String walletName;
+}
+
+/// Thrown when deleting a wallet that still has transactions or transfers.
+class WalletInUseException implements Exception {
+  const WalletInUseException();
+
+  @override
+  String toString() => 'This wallet has transactions, so it cannot be deleted';
+}

@@ -5,16 +5,17 @@ import '../../../core/sync/sync_providers.dart';
 import '../data/category_models.dart';
 import '../data/category_repository.dart';
 import '../data/category_suggester.dart';
+import '../data/local_category_repository.dart';
 import '../data/local_category_suggester.dart';
 import '../data/mock_category_repository.dart';
 import 'category_model_trainer.dart';
 import 'naive_bayes.dart';
 
-/// TODO(M2): return an offline repository built on
-/// `syncedTableProvider('categories')` when not using mocks.
-final categoryRepositoryProvider = Provider<CategoryRepository>(
-  (ref) => MockCategoryRepository(),
-);
+/// Mock data in mock mode, otherwise offline-first (Drift + sync).
+final categoryRepositoryProvider = Provider<CategoryRepository>((ref) {
+  if (ref.watch(useMocksProvider)) return MockCategoryRepository();
+  return LocalCategoryRepository(ref.watch(syncedTableProvider('categories')));
+});
 
 final categoriesProvider = StreamProvider.family<List<Category>, EntryType?>(
   (ref, type) => ref.watch(categoryRepositoryProvider).watchCategories(type: type),
