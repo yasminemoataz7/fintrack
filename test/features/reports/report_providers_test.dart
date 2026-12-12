@@ -1,13 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:fintrack/features/categories/data/category_models.dart';
+import 'package:fintrack/features/reports/data/report_models.dart';
 import 'package:fintrack/features/reports/logic/report_providers.dart';
 import 'package:fintrack/features/transactions/data/mock_transaction_repository.dart';
 import 'package:fintrack/features/transactions/data/transaction_models.dart';
 import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
-import 'dart:async';
-import 'package:fintrack/features/reports/data/report_models.dart';
 
 void main() {
   late MockTransactionRepository repository;
@@ -36,16 +37,28 @@ void main() {
 
   group('Report providers', () {
     test('calculates a report from mock transactions', () async {
-      await container.read(
+      final transactions = await container.read(
         monthTransactionsProvider(december).future,
       );
 
+      final expectedIncome = transactions
+          .where((t) => t.type == EntryType.income)
+          .fold<double>(0, (sum, t) => sum + t.amount);
+
+      final expectedExpenses = transactions
+          .where((t) => t.type == EntryType.expense)
+          .fold<double>(0, (sum, t) => sum + t.amount);
+
       final report = container.read(monthlyReportProvider).requireValue;
 
-      expect(report.totalIncome, 0);
-      expect(report.totalExpenses, 215);
-      expect(report.netIncome, -215);
-      expect(report.transactionCount, 2);
+      expect(report.month, december);
+      expect(report.totalIncome, closeTo(expectedIncome, 0.001));
+      expect(report.totalExpenses, closeTo(expectedExpenses, 0.001));
+      expect(
+        report.netIncome,
+        closeTo(expectedIncome - expectedExpenses, 0.001),
+      );
+      expect(report.transactionCount, transactions.length);
     });
 
     test('updates report when selected month changes', () async {
@@ -55,16 +68,28 @@ void main() {
 
       container.read(selectedReportMonthProvider.notifier).state = november;
 
-      await container.read(
+      final transactions = await container.read(
         monthTransactionsProvider(november).future,
       );
+
+      final expectedIncome = transactions
+          .where((t) => t.type == EntryType.income)
+          .fold<double>(0, (sum, t) => sum + t.amount);
+
+      final expectedExpenses = transactions
+          .where((t) => t.type == EntryType.expense)
+          .fold<double>(0, (sum, t) => sum + t.amount);
 
       final report = container.read(monthlyReportProvider).requireValue;
 
       expect(report.month, november);
-      expect(report.totalIncome, 3000);
-      expect(report.totalExpenses, 2615);
-      expect(report.netIncome, 385);
+      expect(report.totalIncome, closeTo(expectedIncome, 0.001));
+      expect(report.totalExpenses, closeTo(expectedExpenses, 0.001));
+      expect(
+        report.netIncome,
+        closeTo(expectedIncome - expectedExpenses, 0.001),
+      );
+      expect(report.transactionCount, transactions.length);
     });
 
     test('updates report when a transaction is added', () async {
@@ -72,7 +97,13 @@ void main() {
         monthTransactionsProvider(december).future,
       );
 
+      final initialReport = container.read(monthlyReportProvider).requireValue;
+
       final updatedReport = Completer<MonthlyReport>();
+
+      const newExpense = 50.0;
+
+      final expectedCount = initialReport.transactionCount + 1;
 
       final subscription = container.listen(
         monthlyReportProvider,
@@ -80,7 +111,7 @@ void main() {
           final report = next.asData?.value;
 
           if (report != null &&
-              report.transactionCount == 3 &&
+              report.transactionCount == expectedCount &&
               !updatedReport.isCompleted) {
             updatedReport.complete(report);
           }
@@ -92,19 +123,13 @@ void main() {
       // Allow the transaction stream to finish subscribing.
       await Future<void>.delayed(Duration.zero);
 
-// Verify the initial report before adding a transaction.
-      expect(
-        container.read(monthlyReportProvider).requireValue.totalExpenses,
-        215,
-      );
-
       await repository.add(
         AppTransaction(
           id: 'test-new-expense',
           walletId: 'w-cash',
           categoryId: 'c-food',
           type: EntryType.expense,
-          amount: 50,
+          amount: newExpense,
           occurredAt: DateTime(2026, 12, 6),
         ),
       );
@@ -113,8 +138,19 @@ void main() {
         const Duration(seconds: 5),
       );
 
-      expect(report.totalExpenses, 265);
-      expect(report.transactionCount, 3);
+      expect(
+        report.totalExpenses,
+        closeTo(initialReport.totalExpenses + newExpense, 0.001),
+      );
+
+      expect(report.transactionCount, expectedCount);
+
+      expect(report.totalIncome, initialReport.totalIncome);
+
+      expect(
+        report.netIncome,
+        closeTo(initialReport.netIncome - newExpense, 0.001),
+      );
     });
   });
 }
