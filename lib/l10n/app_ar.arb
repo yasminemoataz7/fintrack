@@ -363,6 +363,24 @@
   "categoryNameTaken": "لديك فئة بهذا الاسم بالفعل.",
   "categoryIcon": "الأيقونة",
   "defaultCategoryLocked": "لا يمكن تغيير الفئات الافتراضية",
+  
   "deleteCategoryTitle": "حذف هذه الفئة؟",
-  "deleteCategoryBody": "ستبقى المعاملات وتظهر كفئة محذوفة."
+  "deleteCategoryBody": "ستبقى المعاملات وتظهر كفئة محذوفة.",
+
+  "reportNetIncome": "صافي الدخل",
+  "reportTotalIncome": "إجمالي الدخل",
+  "reportTotalExpenses": "إجمالي المصروفات",
+  "reportSavingsRate": "معدل الادخار",
+  "reportSpendingBreakdown": "توزيع المصروفات",
+  "reportMonthlyStatistics": "الإحصائيات الشهرية",
+  "reportTransactionCount": "المعاملات",
+  "reportAverageExpense": "متوسط المصروفات",
+  "reportTopCategory": "الفئة الأعلى إنفاقًا",
+  "reportUncategorized": "غير مصنف",
+  "reportUnknownCategory": "فئة غير معروفة",
+  "reportNoTransactions": "لا توجد معاملات هذا الشهر",
+  "reportNoExpenses": "لا توجد مصروفات هذا الشهر",
+  "reportLoadError": "تعذر تحميل التقارير",
+  "reportNotAvailable": "غير متاح"
 }
+

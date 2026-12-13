@@ -1282,4 +1282,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteCategoryBody =>
       'Transactions in it are kept and show as a deleted category.';
+
+  @override
+  String get reportNetIncome => 'Net income';
+
+  @override
+  String get reportTotalIncome => 'Total income';
+
+  @override
+  String get reportTotalExpenses => 'Total expenses';
+
+  @override
+  String get reportSavingsRate => 'Savings rate';
+
+  @override
+  String get reportSpendingBreakdown => 'Spending breakdown';
+
+  @override
+  String get reportMonthlyStatistics => 'Monthly statistics';
+
+  @override
+  String get reportTransactionCount => 'Transactions';
+
+  @override
+  String get reportAverageExpense => 'Average expense';
+
+  @override
+  String get reportTopCategory => 'Highest spending category';
+
+  @override
+  String get reportUncategorized => 'Uncategorized';
+
+  @override
+  String get reportUnknownCategory => 'Unknown category';
+
+  @override
+  String get reportNoTransactions => 'No transactions this month';
+
+  @override
+  String get reportNoExpenses => 'No expenses this month';
+
+  @override
+  String get reportLoadError => 'Couldn\'t load reports';
+
+  @override
+  String get reportNotAvailable => 'N/A';
 }

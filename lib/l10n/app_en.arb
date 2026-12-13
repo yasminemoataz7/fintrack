@@ -795,6 +795,24 @@
   "categoryNameTaken": "You already have a category with this name.",
   "categoryIcon": "Icon",
   "defaultCategoryLocked": "Default categories can't be changed",
+  
   "deleteCategoryTitle": "Delete this category?",
-  "deleteCategoryBody": "Transactions in it are kept and show as a deleted category."
+  "deleteCategoryBody": "Transactions in it are kept and show as a deleted category.",
+
+  "reportNetIncome": "Net income",
+  "reportTotalIncome": "Total income",
+  "reportTotalExpenses": "Total expenses",
+  "reportSavingsRate": "Savings rate",
+  "reportSpendingBreakdown": "Spending breakdown",
+  "reportMonthlyStatistics": "Monthly statistics",
+  "reportTransactionCount": "Transactions",
+  "reportAverageExpense": "Average expense",
+  "reportTopCategory": "Highest spending category",
+  "reportUncategorized": "Uncategorized",
+  "reportUnknownCategory": "Unknown category",
+  "reportNoTransactions": "No transactions this month",
+  "reportNoExpenses": "No expenses this month",
+  "reportLoadError": "Couldn't load reports",
+  "reportNotAvailable": "N/A"
 }
+

@@ -2287,6 +2287,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transactions in it are kept and show as a deleted category.'**
   String get deleteCategoryBody;
+
+  /// No description provided for @reportNetIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Net income'**
+  String get reportNetIncome;
+
+  /// No description provided for @reportTotalIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Total income'**
+  String get reportTotalIncome;
+
+  /// No description provided for @reportTotalExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Total expenses'**
+  String get reportTotalExpenses;
+
+  /// No description provided for @reportSavingsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate'**
+  String get reportSavingsRate;
+
+  /// No description provided for @reportSpendingBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending breakdown'**
+  String get reportSpendingBreakdown;
+
+  /// No description provided for @reportMonthlyStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly statistics'**
+  String get reportMonthlyStatistics;
+
+  /// No description provided for @reportTransactionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get reportTransactionCount;
+
+  /// No description provided for @reportAverageExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Average expense'**
+  String get reportAverageExpense;
+
+  /// No description provided for @reportTopCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest spending category'**
+  String get reportTopCategory;
+
+  /// No description provided for @reportUncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get reportUncategorized;
+
+  /// No description provided for @reportUnknownCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown category'**
+  String get reportUnknownCategory;
+
+  /// No description provided for @reportNoTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions this month'**
+  String get reportNoTransactions;
+
+  /// No description provided for @reportNoExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses this month'**
+  String get reportNoExpenses;
+
+  /// No description provided for @reportLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load reports'**
+  String get reportLoadError;
+
+  /// No description provided for @reportNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get reportNotAvailable;
 }
 
 class _AppLocalizationsDelegate
