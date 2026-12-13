@@ -1282,4 +1282,86 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteCategoryBody =>
       'Transactions in it are kept and show as a deleted category.';
+
+  @override
+  String get reportNetIncome => 'Net income';
+
+  @override
+  String get reportTotalIncome => 'Total income';
+
+  @override
+  String get reportTotalExpenses => 'Total expenses';
+
+  @override
+  String get reportSavingsRate => 'Savings rate';
+
+  @override
+  String get reportSpendingBreakdown => 'Spending breakdown';
+
+  @override
+  String get reportMonthlyStatistics => 'Monthly statistics';
+
+  @override
+  String get reportTransactionCount => 'Transactions';
+
+  @override
+  String get reportAverageExpense => 'Average expense';
+
+  @override
+  String get reportTopCategory => 'Highest spending category';
+
+  @override
+  String get reportUncategorized => 'Uncategorized';
+
+  @override
+  String get reportUnknownCategory => 'Unknown category';
+
+  @override
+  String get reportNoTransactions => 'No transactions this month';
+
+  @override
+  String get reportNoExpenses => 'No expenses this month';
+
+  @override
+  String get reportLoadError => 'Couldn\'t load reports';
+
+  @override
+  String get reportNotAvailable => 'N/A';
+
+  @override
+  String get reportCharts => 'Financial charts';
+
+  @override
+  String get reportCategoryChart => 'Spending by category';
+
+  @override
+  String get reportDailySpending => 'Daily spending';
+
+  @override
+  String get reportMonthlyComparison => 'Monthly comparison';
+
+  @override
+  String get reportIncomeVsExpenses => 'Income vs expenses';
+
+  @override
+  String get reportNoChartData => 'No data to display';
+
+  @override
+  String get reportChartDay => 'Day';
+
+  @override
+  String get reportLastSixMonths => 'Last 6 months';
+
+  @override
+  String get receiptAttached => 'Receipt photo attached';
+
+  @override
+  String get removeReceiptPhoto => 'Remove photo';
+
+  @override
+  String get receiptSaved => 'Receipt photo saved';
+
+  @override
+  String get receiptNotSaved =>
+      'Saved, but the receipt photo could not be kept.';
 }

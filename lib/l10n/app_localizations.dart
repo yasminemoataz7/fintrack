@@ -2287,6 +2287,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transactions in it are kept and show as a deleted category.'**
   String get deleteCategoryBody;
+
+  /// No description provided for @reportNetIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Net income'**
+  String get reportNetIncome;
+
+  /// No description provided for @reportTotalIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Total income'**
+  String get reportTotalIncome;
+
+  /// No description provided for @reportTotalExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Total expenses'**
+  String get reportTotalExpenses;
+
+  /// No description provided for @reportSavingsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate'**
+  String get reportSavingsRate;
+
+  /// No description provided for @reportSpendingBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending breakdown'**
+  String get reportSpendingBreakdown;
+
+  /// No description provided for @reportMonthlyStatistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly statistics'**
+  String get reportMonthlyStatistics;
+
+  /// No description provided for @reportTransactionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get reportTransactionCount;
+
+  /// No description provided for @reportAverageExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Average expense'**
+  String get reportAverageExpense;
+
+  /// No description provided for @reportTopCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest spending category'**
+  String get reportTopCategory;
+
+  /// No description provided for @reportUncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncategorized'**
+  String get reportUncategorized;
+
+  /// No description provided for @reportUnknownCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown category'**
+  String get reportUnknownCategory;
+
+  /// No description provided for @reportNoTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions this month'**
+  String get reportNoTransactions;
+
+  /// No description provided for @reportNoExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses this month'**
+  String get reportNoExpenses;
+
+  /// No description provided for @reportLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load reports'**
+  String get reportLoadError;
+
+  /// No description provided for @reportNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'N/A'**
+  String get reportNotAvailable;
+
+  /// No description provided for @reportCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial charts'**
+  String get reportCharts;
+
+  /// No description provided for @reportCategoryChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get reportCategoryChart;
+
+  /// No description provided for @reportDailySpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily spending'**
+  String get reportDailySpending;
+
+  /// No description provided for @reportMonthlyComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly comparison'**
+  String get reportMonthlyComparison;
+
+  /// No description provided for @reportIncomeVsExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Income vs expenses'**
+  String get reportIncomeVsExpenses;
+
+  /// No description provided for @reportNoChartData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data to display'**
+  String get reportNoChartData;
+
+  /// No description provided for @reportChartDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get reportChartDay;
+
+  /// No description provided for @reportLastSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get reportLastSixMonths;
+
+  /// No description provided for @receiptAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photo attached'**
+  String get receiptAttached;
+
+  /// No description provided for @removeReceiptPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removeReceiptPhoto;
+
+  /// No description provided for @receiptSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photo saved'**
+  String get receiptSaved;
+
+  /// No description provided for @receiptNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but the receipt photo could not be kept.'**
+  String get receiptNotSaved;
 }
 
 class _AppLocalizationsDelegate

@@ -1276,4 +1276,85 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteCategoryBody => 'ستبقى المعاملات وتظهر كفئة محذوفة.';
+
+  @override
+  String get reportNetIncome => 'صافي الدخل';
+
+  @override
+  String get reportTotalIncome => 'إجمالي الدخل';
+
+  @override
+  String get reportTotalExpenses => 'إجمالي المصروفات';
+
+  @override
+  String get reportSavingsRate => 'معدل الادخار';
+
+  @override
+  String get reportSpendingBreakdown => 'توزيع المصروفات';
+
+  @override
+  String get reportMonthlyStatistics => 'الإحصائيات الشهرية';
+
+  @override
+  String get reportTransactionCount => 'المعاملات';
+
+  @override
+  String get reportAverageExpense => 'متوسط المصروفات';
+
+  @override
+  String get reportTopCategory => 'الفئة الأعلى إنفاقًا';
+
+  @override
+  String get reportUncategorized => 'غير مصنف';
+
+  @override
+  String get reportUnknownCategory => 'فئة غير معروفة';
+
+  @override
+  String get reportNoTransactions => 'لا توجد معاملات هذا الشهر';
+
+  @override
+  String get reportNoExpenses => 'لا توجد مصروفات هذا الشهر';
+
+  @override
+  String get reportLoadError => 'تعذر تحميل التقارير';
+
+  @override
+  String get reportNotAvailable => 'غير متاح';
+
+  @override
+  String get reportCharts => 'الرسوم البيانية المالية';
+
+  @override
+  String get reportCategoryChart => 'المصروفات حسب الفئة';
+
+  @override
+  String get reportDailySpending => 'الإنفاق اليومي';
+
+  @override
+  String get reportMonthlyComparison => 'المقارنة الشهرية';
+
+  @override
+  String get reportIncomeVsExpenses => 'الدخل مقابل المصروفات';
+
+  @override
+  String get reportNoChartData => 'لا توجد بيانات للعرض';
+
+  @override
+  String get reportChartDay => 'اليوم';
+
+  @override
+  String get reportLastSixMonths => 'آخر ٦ أشهر';
+
+  @override
+  String get receiptAttached => 'صورة الفاتورة مرفقة';
+
+  @override
+  String get removeReceiptPhoto => 'شيل الصورة';
+
+  @override
+  String get receiptSaved => 'صورة الفاتورة محفوظة';
+
+  @override
+  String get receiptNotSaved => 'المعاملة اتحفظت، بس صورة الفاتورة متحفظتش.';
 }
