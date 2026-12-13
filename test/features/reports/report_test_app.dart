@@ -154,9 +154,21 @@ class ReportTestRepository extends MockTransactionRepository {
 class FlakyReportRepository extends ReportTestRepository {
   int watches = 0;
 
+  final Map<DateTime, int> watchesByMonth = {};
+
+  int watchesForMonth(DateTime month) {
+    final normalized = DateTime(month.year, month.month);
+
+    return watchesByMonth[normalized] ?? 0;
+  }
+
   @override
   Stream<List<AppTransaction>> watchByMonth(DateTime month) {
     watches++;
+
+    final normalized = DateTime(month.year, month.month);
+
+    watchesByMonth[normalized] = (watchesByMonth[normalized] ?? 0) + 1;
 
     if (watches == 1) {
       return Stream.error(

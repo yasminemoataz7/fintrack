@@ -813,6 +813,15 @@
   "reportNoTransactions": "No transactions this month",
   "reportNoExpenses": "No expenses this month",
   "reportLoadError": "Couldn't load reports",
-  "reportNotAvailable": "N/A"
+    "reportNotAvailable": "N/A",
+
+  "reportCharts": "Financial charts",
+  "reportCategoryChart": "Spending by category",
+  "reportDailySpending": "Daily spending",
+  "reportMonthlyComparison": "Monthly comparison",
+  "reportIncomeVsExpenses": "Income vs expenses",
+  "reportNoChartData": "No data to display",
+  "reportChartDay": "Day",
+  "reportLastSixMonths": "Last 6 months"
 }
 

@@ -1321,4 +1321,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportNotAvailable => 'غير متاح';
+
+  @override
+  String get reportCharts => 'الرسوم البيانية المالية';
+
+  @override
+  String get reportCategoryChart => 'المصروفات حسب الفئة';
+
+  @override
+  String get reportDailySpending => 'الإنفاق اليومي';
+
+  @override
+  String get reportMonthlyComparison => 'المقارنة الشهرية';
+
+  @override
+  String get reportIncomeVsExpenses => 'الدخل مقابل المصروفات';
+
+  @override
+  String get reportNoChartData => 'لا توجد بيانات للعرض';
+
+  @override
+  String get reportChartDay => 'اليوم';
+
+  @override
+  String get reportLastSixMonths => 'آخر ٦ أشهر';
 }

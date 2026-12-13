@@ -381,6 +381,15 @@
   "reportNoTransactions": "لا توجد معاملات هذا الشهر",
   "reportNoExpenses": "لا توجد مصروفات هذا الشهر",
   "reportLoadError": "تعذر تحميل التقارير",
-  "reportNotAvailable": "غير متاح"
+   "reportNotAvailable": "غير متاح",
+
+  "reportCharts": "الرسوم البيانية المالية",
+  "reportCategoryChart": "المصروفات حسب الفئة",
+  "reportDailySpending": "الإنفاق اليومي",
+  "reportMonthlyComparison": "المقارنة الشهرية",
+  "reportIncomeVsExpenses": "الدخل مقابل المصروفات",
+  "reportNoChartData": "لا توجد بيانات للعرض",
+  "reportChartDay": "اليوم",
+  "reportLastSixMonths": "آخر ٦ أشهر"
 }
 

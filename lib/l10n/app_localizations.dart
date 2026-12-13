@@ -2377,6 +2377,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'N/A'**
   String get reportNotAvailable;
+
+  /// No description provided for @reportCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial charts'**
+  String get reportCharts;
+
+  /// No description provided for @reportCategoryChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending by category'**
+  String get reportCategoryChart;
+
+  /// No description provided for @reportDailySpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily spending'**
+  String get reportDailySpending;
+
+  /// No description provided for @reportMonthlyComparison.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly comparison'**
+  String get reportMonthlyComparison;
+
+  /// No description provided for @reportIncomeVsExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Income vs expenses'**
+  String get reportIncomeVsExpenses;
+
+  /// No description provided for @reportNoChartData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data to display'**
+  String get reportNoChartData;
+
+  /// No description provided for @reportChartDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get reportChartDay;
+
+  /// No description provided for @reportLastSixMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 6 months'**
+  String get reportLastSixMonths;
 }
 
 class _AppLocalizationsDelegate

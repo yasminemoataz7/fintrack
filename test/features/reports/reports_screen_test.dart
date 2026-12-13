@@ -1,5 +1,10 @@
 import 'package:fintrack/features/categories/data/category_models.dart';
+import 'package:fintrack/features/reports/ui/charts/category_donut_chart.dart';
+import 'package:fintrack/features/reports/ui/charts/daily_spending_chart.dart';
+import 'package:fintrack/features/reports/ui/charts/monthly_comparison_chart.dart';
+import 'package:fintrack/features/reports/ui/widgets/category_spending_list.dart';
 import 'package:fintrack/features/reports/ui/widgets/financial_summary.dart';
+import 'package:fintrack/features/reports/ui/widgets/report_statistics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -14,16 +19,45 @@ final nextButton = find.byKey(
   const Key('reports-next-month'),
 );
 
+/// Finds text inside a specific widget instead of searching
+/// the entire dashboard.
+Finder textInside<T extends Widget>(String text) {
+  return find.descendant(
+    of: find.byType(T),
+    matching: find.text(text),
+  );
+}
+
+/// Finds a particular financial summary value.
+Finder summaryText(String text) {
+  return textInside<FinancialSummary>(text);
+}
+
+/// Scrolls until the required dashboard section is available.
+Future<void> scrollToSection(
+  WidgetTester tester,
+  Finder section,
+) async {
+  await tester.scrollUntilVisible(
+    section,
+    300,
+    scrollable: find.byType(Scrollable).first,
+  );
+
+  await tester.pumpAndSettle();
+}
+
 void main() {
   group('Financial summary', () {
     testWidgets('shows correct financial totals', (tester) async {
       await pumpReportsScreen(tester);
 
       expect(find.text('Reports'), findsOneWidget);
-      expect(find.text('EGP 500.00'), findsOneWidget);
-      expect(find.text('EGP 745.00'), findsOneWidget);
-      expect(find.text('-EGP 245.00'), findsOneWidget);
-      expect(find.text('-49%'), findsOneWidget);
+
+      expect(summaryText('EGP 500.00'), findsOneWidget);
+      expect(summaryText('EGP 745.00'), findsOneWidget);
+      expect(summaryText('-EGP 245.00'), findsOneWidget);
+      expect(summaryText('-49%'), findsOneWidget);
 
       expect(tester.takeException(), isNull);
     });
@@ -31,16 +65,34 @@ void main() {
     testWidgets('shows category spending breakdown', (tester) async {
       await pumpReportsScreen(tester);
 
-      expect(find.text('Spending breakdown'), findsOneWidget);
-
-      expect(find.text('Groceries'), findsWidgets);
-      expect(find.text('Mobile & Internet'), findsOneWidget);
-      expect(find.text('Education'), findsOneWidget);
-      expect(find.text('Food & Drinks'), findsOneWidget);
-      expect(find.text('Transport'), findsOneWidget);
+      await scrollToSection(
+        tester,
+        find.byType(CategorySpendingList),
+      );
 
       expect(
-        find.byType(LinearProgressIndicator),
+        textInside<CategorySpendingList>('Spending breakdown'),
+        findsOneWidget,
+      );
+
+      for (final name in [
+        'Groceries',
+        'Mobile & Internet',
+        'Education',
+        'Food & Drinks',
+        'Transport',
+      ]) {
+        expect(
+          textInside<CategorySpendingList>(name),
+          findsOneWidget,
+        );
+      }
+
+      expect(
+        find.descendant(
+          of: find.byType(CategorySpendingList),
+          matching: find.byType(LinearProgressIndicator),
+        ),
         findsNWidgets(5),
       );
     });
@@ -48,14 +100,43 @@ void main() {
     testWidgets('shows monthly statistics', (tester) async {
       await pumpReportsScreen(tester);
 
-      expect(find.text('Monthly statistics'), findsOneWidget);
-      expect(find.text('Transactions'), findsOneWidget);
-      expect(find.text('6'), findsOneWidget);
-      expect(find.text('Average expense'), findsOneWidget);
-      expect(find.text('EGP 149.00'), findsOneWidget);
+      await scrollToSection(
+        tester,
+        find.byType(ReportStatistics),
+      );
 
       expect(
-        find.text('Highest spending category'),
+        textInside<ReportStatistics>('Monthly statistics'),
+        findsOneWidget,
+      );
+
+      expect(
+        textInside<ReportStatistics>('Transactions'),
+        findsOneWidget,
+      );
+
+      expect(
+        textInside<ReportStatistics>('6'),
+        findsOneWidget,
+      );
+
+      expect(
+        textInside<ReportStatistics>('Average expense'),
+        findsOneWidget,
+      );
+
+      expect(
+        textInside<ReportStatistics>('EGP 149.00'),
+        findsOneWidget,
+      );
+
+      expect(
+        textInside<ReportStatistics>('Highest spending category'),
+        findsOneWidget,
+      );
+
+      expect(
+        textInside<ReportStatistics>('Groceries'),
         findsOneWidget,
       );
     });
@@ -73,9 +154,9 @@ void main() {
         findsOneWidget,
       );
 
-      expect(find.text('EGP 3,000.00'), findsOneWidget);
-      expect(find.text('EGP 2,085.00'), findsWidgets);
-      expect(find.text('EGP 915.00'), findsOneWidget);
+      expect(summaryText('EGP 3,000.00'), findsOneWidget);
+      expect(summaryText('EGP 2,085.00'), findsOneWidget);
+      expect(summaryText('EGP 915.00'), findsOneWidget);
     });
 
     testWidgets('returns to current month', (tester) async {
@@ -92,17 +173,20 @@ void main() {
         findsOneWidget,
       );
 
-      expect(find.text('EGP 745.00'), findsOneWidget);
-      expect(find.text('-EGP 245.00'), findsOneWidget);
+      expect(summaryText('EGP 745.00'), findsOneWidget);
+      expect(summaryText('-EGP 245.00'), findsOneWidget);
     });
 
-    testWidgets('prevents navigation into future months', (tester) async {
-      await pumpReportsScreen(tester);
+    testWidgets(
+      'prevents navigation into future months',
+      (tester) async {
+        await pumpReportsScreen(tester);
 
-      final button = tester.widget<IconButton>(nextButton);
+        final button = tester.widget<IconButton>(nextButton);
 
-      expect(button.onPressed, isNull);
-    });
+        expect(button.onPressed, isNull);
+      },
+    );
   });
 
   group('Application states', () {
@@ -118,6 +202,15 @@ void main() {
       );
 
       expect(find.byType(FinancialSummary), findsNothing);
+
+      expect(find.byType(CategoryDonutChart), findsNothing);
+      expect(find.byType(DailySpendingChart), findsNothing);
+
+      expect(
+        find.byType(MonthlyComparisonChart),
+        findsOneWidget,
+      );
+
       expect(previousButton, findsOneWidget);
       expect(nextButton, findsOneWidget);
     });
@@ -144,231 +237,385 @@ void main() {
       await repository.close();
     });
 
-    testWidgets('shows error message when loading fails', (tester) async {
-      final repository = FlakyReportRepository();
+    testWidgets(
+      'shows error message when loading fails',
+      (tester) async {
+        final repository = FlakyReportRepository();
 
-      await pumpReportsScreen(
-        tester,
-        repository: repository,
-      );
+        await pumpReportsScreen(
+          tester,
+          repository: repository,
+        );
 
-      expect(
-        find.text("Couldn't load reports"),
-        findsOneWidget,
-      );
+        expect(
+          find.text("Couldn't load reports"),
+          findsOneWidget,
+        );
 
-      expect(find.text('Try again'), findsOneWidget);
-      expect(find.byType(FinancialSummary), findsNothing);
-    });
+        expect(find.text('Try again'), findsOneWidget);
+        expect(find.byType(FinancialSummary), findsNothing);
+      },
+    );
 
-    testWidgets('retry recovers from loading failure', (tester) async {
-      final repository = FlakyReportRepository();
+    testWidgets(
+      'retry recovers from loading failure',
+      (tester) async {
+        final repository = FlakyReportRepository();
 
-      await pumpReportsScreen(
-        tester,
-        repository: repository,
-      );
+        await pumpReportsScreen(
+          tester,
+          repository: repository,
+        );
 
-      await tester.tap(find.text('Try again'));
-      await tester.pumpAndSettle();
+        expect(
+          repository.watchesForMonth(currentMonth),
+          1,
+        );
 
-      expect(repository.watches, 2);
+        await tester.tap(find.text('Try again'));
+        await tester.pumpAndSettle();
 
-      expect(
-        find.text("Couldn't load reports"),
-        findsNothing,
-      );
+        expect(
+          repository.watchesForMonth(currentMonth),
+          2,
+        );
 
-      expect(find.byType(FinancialSummary), findsOneWidget);
-      expect(find.text('EGP 745.00'), findsOneWidget);
-    });
+        expect(
+          find.text("Couldn't load reports"),
+          findsNothing,
+        );
+
+        expect(
+          find.byType(FinancialSummary),
+          findsOneWidget,
+        );
+
+        expect(summaryText('EGP 745.00'), findsOneWidget);
+      },
+    );
   });
 
   group('Custom categories and edge cases', () {
-    testWidgets('displays a custom spending category', (tester) async {
-      final repository = ReportTestRepository(
-        transactions: [
-          ...reportTestTransactions,
-          testTransaction(
-            id: 'gaming-expense',
-            type: EntryType.expense,
-            amount: 100,
-            date: currentMonth,
-            categoryId: 'c-gaming',
+    testWidgets(
+      'displays a custom spending category',
+      (tester) async {
+        final repository = ReportTestRepository(
+          transactions: [
+            ...reportTestTransactions,
+            testTransaction(
+              id: 'gaming-expense',
+              type: EntryType.expense,
+              amount: 100,
+              date: currentMonth,
+              categoryId: 'c-gaming',
+            ),
+          ],
+        );
+
+        await pumpReportsScreen(
+          tester,
+          repository: repository,
+          categories: {
+            ...reportTestCategories,
+            'c-gaming': const Category(
+              id: 'c-gaming',
+              name: 'Gaming',
+              type: EntryType.expense,
+              icon: 'sports_esports',
+            ),
+          },
+        );
+
+        expect(summaryText('EGP 845.00'), findsOneWidget);
+        expect(summaryText('-EGP 345.00'), findsOneWidget);
+        expect(summaryText('-69%'), findsOneWidget);
+
+        expect(
+          textInside<CategoryDonutChart>('Gaming'),
+          findsOneWidget,
+        );
+
+        await scrollToSection(
+          tester,
+          find.byType(CategorySpendingList),
+        );
+
+        expect(
+          textInside<CategorySpendingList>('Gaming'),
+          findsOneWidget,
+        );
+
+        expect(
+          textInside<CategorySpendingList>('EGP 100.00'),
+          findsOneWidget,
+        );
+
+        expect(
+          find.descendant(
+            of: find.byType(CategorySpendingList),
+            matching: find.byType(LinearProgressIndicator),
           ),
-        ],
-      );
+          findsNWidgets(6),
+        );
 
-      await pumpReportsScreen(
-        tester,
-        repository: repository,
-        categories: {
-          ...reportTestCategories,
-          'c-gaming': const Category(
-            id: 'c-gaming',
-            name: 'Gaming',
-            type: EntryType.expense,
-            icon: 'sports_esports',
+        await scrollToSection(
+          tester,
+          find.byType(ReportStatistics),
+        );
+
+        expect(
+          textInside<ReportStatistics>('7'),
+          findsOneWidget,
+        );
+
+        expect(
+          textInside<ReportStatistics>('EGP 140.83'),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets(
+      'handles month without income',
+      (tester) async {
+        final repository = ReportTestRepository(
+          transactions: [
+            testTransaction(
+              id: 'expense-only',
+              type: EntryType.expense,
+              amount: 200,
+              date: currentMonth,
+              categoryId: 'c-food',
+            ),
+          ],
+        );
+
+        await pumpReportsScreen(
+          tester,
+          repository: repository,
+        );
+
+        expect(summaryText('EGP 0.00'), findsOneWidget);
+        expect(summaryText('-EGP 200.00'), findsOneWidget);
+        expect(summaryText('N/A'), findsOneWidget);
+
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'handles month without expenses',
+      (tester) async {
+        final repository = ReportTestRepository(
+          transactions: [
+            testTransaction(
+              id: 'income-only',
+              type: EntryType.income,
+              amount: 500,
+              date: currentMonth,
+            ),
+          ],
+        );
+
+        await pumpReportsScreen(
+          tester,
+          repository: repository,
+        );
+
+        expect(summaryText('EGP 0.00'), findsOneWidget);
+        expect(summaryText('100%'), findsOneWidget);
+
+        expect(
+          textInside<CategoryDonutChart>(
+            'No expenses this month',
           ),
-        },
-      );
+          findsOneWidget,
+        );
 
-      expect(find.text('Gaming'), findsOneWidget);
-      expect(find.text('EGP 100.00'), findsOneWidget);
-      expect(find.text('EGP 845.00'), findsOneWidget);
-      expect(find.text('-EGP 345.00'), findsOneWidget);
-      expect(find.text('-69%'), findsOneWidget);
-      expect(find.text('7'), findsOneWidget);
-      expect(find.text('EGP 140.83'), findsOneWidget);
-
-      expect(
-        find.byType(LinearProgressIndicator),
-        findsNWidgets(6),
-      );
-    });
-
-    testWidgets('handles month without income', (tester) async {
-      final repository = ReportTestRepository(
-        transactions: [
-          testTransaction(
-            id: 'expense-only',
-            type: EntryType.expense,
-            amount: 200,
-            date: currentMonth,
-            categoryId: 'c-food',
+        expect(
+          textInside<DailySpendingChart>(
+            'No expenses this month',
           ),
-        ],
-      );
+          findsOneWidget,
+        );
 
-      await pumpReportsScreen(
-        tester,
-        repository: repository,
-      );
+        await scrollToSection(
+          tester,
+          find.byType(CategorySpendingList),
+        );
 
-      expect(find.text('EGP 0.00'), findsOneWidget);
-      expect(find.text('-EGP 200.00'), findsOneWidget);
-      expect(find.text('N/A'), findsOneWidget);
-
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('handles month without expenses', (tester) async {
-      final repository = ReportTestRepository(
-        transactions: [
-          testTransaction(
-            id: 'income-only',
-            type: EntryType.income,
-            amount: 500,
-            date: currentMonth,
+        expect(
+          textInside<CategorySpendingList>(
+            'No expenses this month',
           ),
-        ],
-      );
+          findsOneWidget,
+        );
 
-      await pumpReportsScreen(
-        tester,
-        repository: repository,
-      );
-
-      expect(find.text('EGP 0.00'), findsOneWidget);
-      expect(find.text('100%'), findsOneWidget);
-      expect(find.text('No expenses this month'), findsOneWidget);
-      expect(find.text('N/A'), findsNWidgets(2));
-
-      expect(
-        find.byType(LinearProgressIndicator),
-        findsNothing,
-      );
-    });
-
-    testWidgets('handles unknown and uncategorized expenses', (tester) async {
-      final repository = ReportTestRepository(
-        transactions: [
-          testTransaction(
-            id: 'unknown-expense',
-            type: EntryType.expense,
-            amount: 100,
-            date: currentMonth,
-            categoryId: 'missing-category',
+        expect(
+          find.descendant(
+            of: find.byType(CategorySpendingList),
+            matching: find.byType(LinearProgressIndicator),
           ),
-          testTransaction(
-            id: 'uncategorized-expense',
-            type: EntryType.expense,
-            amount: 50,
-            date: currentMonth,
+          findsNothing,
+        );
+
+        await scrollToSection(
+          tester,
+          find.byType(ReportStatistics),
+        );
+
+        expect(
+          textInside<ReportStatistics>('N/A'),
+          findsNWidgets(2),
+        );
+      },
+    );
+
+    testWidgets(
+      'handles unknown and uncategorized expenses',
+      (tester) async {
+        final repository = ReportTestRepository(
+          transactions: [
+            testTransaction(
+              id: 'unknown-expense',
+              type: EntryType.expense,
+              amount: 100,
+              date: currentMonth,
+              categoryId: 'missing-category',
+            ),
+            testTransaction(
+              id: 'uncategorized-expense',
+              type: EntryType.expense,
+              amount: 50,
+              date: currentMonth,
+            ),
+          ],
+        );
+
+        await pumpReportsScreen(
+          tester,
+          repository: repository,
+        );
+
+        expect(summaryText('-EGP 150.00'), findsOneWidget);
+
+        await scrollToSection(
+          tester,
+          find.byType(CategorySpendingList),
+        );
+
+        expect(
+          textInside<CategorySpendingList>(
+            'Unknown category',
           ),
-        ],
-      );
+          findsOneWidget,
+        );
 
-      await pumpReportsScreen(
-        tester,
-        repository: repository,
-      );
+        expect(
+          textInside<CategorySpendingList>(
+            'Uncategorized',
+          ),
+          findsOneWidget,
+        );
 
-      expect(find.text('Unknown category'), findsWidgets);
-      expect(find.text('Uncategorized'), findsOneWidget);
-      expect(find.text('-EGP 150.00'), findsOneWidget);
-
-      expect(tester.takeException(), isNull);
-    });
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 
   group('Localization and appearance', () {
-    testWidgets('renders Arabic and right-to-left layout', (tester) async {
-      await pumpReportsScreen(
-        tester,
-        locale: const Locale('ar'),
-      );
+    testWidgets(
+      'renders Arabic and right-to-left layout',
+      (tester) async {
+        await pumpReportsScreen(
+          tester,
+          locale: const Locale('ar'),
+        );
 
-      expect(find.text('التقارير'), findsOneWidget);
-      expect(find.text('صافي الدخل'), findsOneWidget);
-      expect(find.text('إجمالي الدخل'), findsOneWidget);
-      expect(find.text('إجمالي المصروفات'), findsOneWidget);
-      expect(find.text('توزيع المصروفات'), findsOneWidget);
+        expect(find.text('التقارير'), findsOneWidget);
 
-      final context = tester.element(
-        find.byType(FinancialSummary),
-      );
+        expect(
+          summaryText('صافي الدخل'),
+          findsOneWidget,
+        );
 
-      expect(
-        Directionality.of(context),
-        TextDirection.rtl,
-      );
+        expect(
+          summaryText('إجمالي الدخل'),
+          findsOneWidget,
+        );
 
-      expect(
-        tester.getCenter(previousButton).dx,
-        greaterThan(tester.getCenter(nextButton).dx),
-      );
+        expect(
+          summaryText('إجمالي المصروفات'),
+          findsOneWidget,
+        );
 
-      await tester.tap(previousButton);
-      await tester.pumpAndSettle();
+        expect(
+          find.text('الرسوم البيانية المالية'),
+          findsOneWidget,
+        );
 
-      expect(
-        find.text(DateFormat.yMMMM('ar').format(previousMonth)),
-        findsOneWidget,
-      );
+        final context = tester.element(
+          find.byType(FinancialSummary),
+        );
 
-      expect(tester.takeException(), isNull);
-    });
+        expect(
+          Directionality.of(context),
+          TextDirection.rtl,
+        );
 
-    testWidgets('renders correctly in dark mode', (tester) async {
-      await pumpReportsScreen(
-        tester,
-        themeMode: ThemeMode.dark,
-      );
+        expect(
+          tester.getCenter(previousButton).dx,
+          greaterThan(tester.getCenter(nextButton).dx),
+        );
 
-      final context = tester.element(
-        find.byType(FinancialSummary),
-      );
+        await tester.tap(previousButton);
+        await tester.pumpAndSettle();
 
-      expect(
-        Theme.of(context).brightness,
-        Brightness.dark,
-      );
+        expect(
+          find.text(
+            DateFormat.yMMMM('ar').format(previousMonth),
+          ),
+          findsOneWidget,
+        );
 
-      expect(find.text('EGP 745.00'), findsOneWidget);
-      expect(find.text('-EGP 245.00'), findsOneWidget);
+        await scrollToSection(
+          tester,
+          find.byType(CategorySpendingList),
+        );
 
-      expect(tester.takeException(), isNull);
-    });
+        expect(
+          textInside<CategorySpendingList>(
+            'توزيع المصروفات',
+          ),
+          findsOneWidget,
+        );
+
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'renders correctly in dark mode',
+      (tester) async {
+        await pumpReportsScreen(
+          tester,
+          themeMode: ThemeMode.dark,
+        );
+
+        final context = tester.element(
+          find.byType(FinancialSummary),
+        );
+
+        expect(
+          Theme.of(context).brightness,
+          Brightness.dark,
+        );
+
+        expect(summaryText('EGP 745.00'), findsOneWidget);
+        expect(summaryText('-EGP 245.00'), findsOneWidget);
+
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 }

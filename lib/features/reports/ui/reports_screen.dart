@@ -5,6 +5,7 @@ import '../../../core/widgets/load_error_view.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../transactions/logic/transaction_providers.dart';
 import '../logic/report_providers.dart';
+import 'charts/report_charts.dart';
 import 'widgets/category_spending_list.dart';
 import 'widgets/financial_summary.dart';
 import 'widgets/report_month_selector.dart';
@@ -17,8 +18,13 @@ class ReportsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
 
-    final selectedMonth = ref.watch(selectedReportMonthProvider);
-    final reportAsync = ref.watch(monthlyReportProvider);
+    final selectedMonth = ref.watch(
+      selectedReportMonthProvider,
+    );
+
+    final reportAsync = ref.watch(
+      monthlyReportProvider,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -41,20 +47,30 @@ class ReportsScreen extends ConsumerWidget {
                 },
               ),
               data: (report) {
-                if (report.isEmpty) {
-                  return Center(
-                    child: Text(t.reportNoTransactions),
-                  );
-                }
-
                 return ListView(
                   padding: const EdgeInsets.all(16),
                   children: [
-                    FinancialSummary(report: report),
+                    if (report.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          vertical: 32,
+                        ),
+                        child: Center(
+                          child: Text(
+                            t.reportNoTransactions,
+                          ),
+                        ),
+                      )
+                    else
+                      FinancialSummary(report: report),
                     const SizedBox(height: 24),
-                    CategorySpendingList(report: report),
-                    const SizedBox(height: 24),
-                    ReportStatistics(report: report),
+                    ReportCharts(report: report),
+                    if (!report.isEmpty) ...[
+                      const SizedBox(height: 24),
+                      CategorySpendingList(report: report),
+                      const SizedBox(height: 24),
+                      ReportStatistics(report: report),
+                    ],
                   ],
                 );
               },

@@ -1327,4 +1327,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportNotAvailable => 'N/A';
+
+  @override
+  String get reportCharts => 'Financial charts';
+
+  @override
+  String get reportCategoryChart => 'Spending by category';
+
+  @override
+  String get reportDailySpending => 'Daily spending';
+
+  @override
+  String get reportMonthlyComparison => 'Monthly comparison';
+
+  @override
+  String get reportIncomeVsExpenses => 'Income vs expenses';
+
+  @override
+  String get reportNoChartData => 'No data to display';
+
+  @override
+  String get reportChartDay => 'Day';
+
+  @override
+  String get reportLastSixMonths => 'Last 6 months';
 }
