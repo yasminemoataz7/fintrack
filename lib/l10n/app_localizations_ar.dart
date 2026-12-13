@@ -1345,4 +1345,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportLastSixMonths => 'آخر ٦ أشهر';
+
+  @override
+  String get receiptAttached => 'صورة الفاتورة مرفقة';
+
+  @override
+  String get removeReceiptPhoto => 'شيل الصورة';
+
+  @override
+  String get receiptSaved => 'صورة الفاتورة محفوظة';
+
+  @override
+  String get receiptNotSaved => 'المعاملة اتحفظت، بس صورة الفاتورة متحفظتش.';
 }

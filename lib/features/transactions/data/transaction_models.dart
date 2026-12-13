@@ -30,6 +30,10 @@ class AppTransaction {
   final double? aiConfidence;
   final String? recurringRuleId;
 
+  /// The same transaction with a receipt photo attached.
+  AppTransaction withReceipt(String url) =>
+      AppTransaction.fromJson({...toJson(), 'receipt_url': url});
+
   /// Positive for income, negative for expense — handy for sums.
   double get signedAmount => type == EntryType.income ? amount : -amount;
 

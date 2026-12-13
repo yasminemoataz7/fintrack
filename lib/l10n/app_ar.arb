@@ -390,6 +390,9 @@
   "reportIncomeVsExpenses": "الدخل مقابل المصروفات",
   "reportNoChartData": "لا توجد بيانات للعرض",
   "reportChartDay": "اليوم",
-  "reportLastSixMonths": "آخر ٦ أشهر"
+  "reportLastSixMonths": "آخر ٦ أشهر",
+  "receiptAttached": "صورة الفاتورة مرفقة",
+  "removeReceiptPhoto": "شيل الصورة",
+  "receiptSaved": "صورة الفاتورة محفوظة",
+  "receiptNotSaved": "المعاملة اتحفظت، بس صورة الفاتورة متحفظتش."
 }
-
