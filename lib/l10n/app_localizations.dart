@@ -2425,6 +2425,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last 6 months'**
   String get reportLastSixMonths;
+
+  /// No description provided for @receiptAttached.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photo attached'**
+  String get receiptAttached;
+
+  /// No description provided for @removeReceiptPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove photo'**
+  String get removeReceiptPhoto;
+
+  /// No description provided for @receiptSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photo saved'**
+  String get receiptSaved;
+
+  /// No description provided for @receiptNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved, but the receipt photo could not be kept.'**
+  String get receiptNotSaved;
 }
 
 class _AppLocalizationsDelegate

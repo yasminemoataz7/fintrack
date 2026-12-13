@@ -822,6 +822,9 @@
   "reportIncomeVsExpenses": "Income vs expenses",
   "reportNoChartData": "No data to display",
   "reportChartDay": "Day",
-  "reportLastSixMonths": "Last 6 months"
+  "reportLastSixMonths": "Last 6 months",
+  "receiptAttached": "Receipt photo attached",
+  "removeReceiptPhoto": "Remove photo",
+  "receiptSaved": "Receipt photo saved",
+  "receiptNotSaved": "Saved, but the receipt photo could not be kept."
 }
-

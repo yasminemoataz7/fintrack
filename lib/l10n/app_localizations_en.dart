@@ -1351,4 +1351,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportLastSixMonths => 'Last 6 months';
+
+  @override
+  String get receiptAttached => 'Receipt photo attached';
+
+  @override
+  String get removeReceiptPhoto => 'Remove photo';
+
+  @override
+  String get receiptSaved => 'Receipt photo saved';
+
+  @override
+  String get receiptNotSaved =>
+      'Saved, but the receipt photo could not be kept.';
 }

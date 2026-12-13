@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +9,7 @@ import '../../../core/validation/validators.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/error_snackbar.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/logic/auth_providers.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
 import '../../categories/ui/category_icons.dart';
@@ -50,6 +53,9 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   bool _loading = false;
   bool _saving = false;
   bool _scanning = false;
+
+  /// The scanned photo, kept for upload when the transaction is saved.
+  String? _receiptPhoto;
 
   bool get _isEdit => widget.transactionId != null;
 
@@ -122,6 +128,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     final picked = await showReceiptConfirmSheet(context, parseReceipt(scan.text));
     if (picked == null || !mounted) return;
     setState(() {
+      _receiptPhoto = scan!.imagePath;
       if (_type != EntryType.expense) {
         _type = EntryType.expense; // a receipt is something that was paid
         _categoryId = null;
@@ -183,11 +190,13 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     setState(() => _saving = true);
     try {
       final repo = ref.read(transactionRepositoryProvider);
+      var id = tx.id;
       if (_isEdit) {
         await repo.update(tx);
       } else {
-        await repo.add(tx);
+        id = (await repo.add(tx)).id;
       }
+      await _keepReceipt(id);
       await _learnFromChoice(note.isNotEmpty ? note : merchant);
       if (mounted) context.pop();
     } on InsufficientFundsException {
@@ -196,6 +205,25 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       if (mounted) showErrorSnackBar(context, e);
     } finally {
       if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  /// Queues the photo and tries to upload it. Offline it stays on the phone.
+  /// Never blocks saving: the transaction is already stored.
+  Future<void> _keepReceipt(String transactionId) async {
+    final photo = _receiptPhoto;
+    if (photo == null) return;
+    try {
+      final userId = ref.read(authServiceProvider).currentUser?.id;
+      if (userId == null) return;
+      await ref.read(pendingReceiptsProvider).keep(
+            userId: userId,
+            transactionId: transactionId,
+            photoPath: photo,
+          );
+      unawaited(ref.read(receiptUploaderProvider).run());
+    } catch (_) {
+      if (mounted) showErrorSnackBar(context, AppLocalizations.of(context).receiptNotSaved);
     }
   }
 
@@ -286,6 +314,23 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                             : const Icon(Icons.document_scanner_outlined),
                         label: Text(t.scanReceipt),
                       ),
+                      if (_receiptPhoto != null)
+                        Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: InputChip(
+                            key: const Key('receipt-attached'),
+                            avatar: const Icon(Icons.receipt_long, size: 18),
+                            label: Text(t.receiptAttached),
+                            deleteButtonTooltipMessage: t.removeReceiptPhoto,
+                            onDeleted: () => setState(() => _receiptPhoto = null),
+                          ),
+                        )
+                      else if (_original?.receiptUrl != null)
+                        ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.receipt_long),
+                          title: Text(t.receiptSaved),
+                        ),
                       const SizedBox(height: 20),
                       SegmentedButton<EntryType>(
                         segments: [
