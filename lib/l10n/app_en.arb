@@ -823,6 +823,87 @@
   "reportNoChartData": "No data to display",
   "reportChartDay": "Day",
   "reportLastSixMonths": "Last 6 months",
+  "reportForecastTitle": "Spending forecast",
+  "reportForecastThisMonth": "This month",
+  "reportForecastEstimated": "Estimated month-end spending",
+  "reportForecastSpentSoFar": "Spent so far: {amount}",
+  "@reportForecastSpentSoFar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastDaysLeft": "{count, plural, =0{Last day of the month} =1{1 day left} other{{count} days left}}",
+  "@reportForecastDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportForecastBasis": "Based on an average of {amount} a day over the last {days} days",
+  "@reportForecastBasis": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reportForecastOverBudget": "{amount} over budget",
+  "@reportForecastOverBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastUnderBudget": "{amount} under budget",
+  "@reportForecastUnderBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastOnBudget": "Exactly on budget",
+  "reportForecastNotEnoughDays": "Not enough data yet. The forecast needs at least {count} days of history.",
+  "@reportForecastNotEnoughDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportForecastNextMonth": "Next month: {month}",
+  "@reportForecastNextMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastNextMonthBasis": "Average of {months}",
+  "@reportForecastNextMonthBasis": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastNotEnoughMonths": "Not enough data yet. Next month's forecast needs at least {count} full months of history.",
+  "@reportForecastNotEnoughMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportForecastDisclaimer": "Estimates from your past spending, not a guarantee.",
+  "reportForecastExpectedDaily": "Expected",
   "receiptAttached": "Receipt photo attached",
   "removeReceiptPhoto": "Remove photo",
   "receiptSaved": "Receipt photo saved",
