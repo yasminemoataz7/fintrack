@@ -3,12 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/load_error_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../logic/forecast_providers.dart';
 import '../logic/report_providers.dart';
 import 'charts/report_charts.dart';
 import 'widgets/category_spending_list.dart';
 import 'widgets/financial_summary.dart';
 import 'widgets/report_month_selector.dart';
 import 'widgets/report_statistics.dart';
+import 'widgets/spending_forecast_card.dart';
 
 class ReportsScreen extends ConsumerWidget {
   const ReportsScreen({super.key});
@@ -20,6 +22,16 @@ class ReportsScreen extends ConsumerWidget {
     final reportAsync = ref.watch(
       monthlyReportProvider,
     );
+
+    // The forecast is about the current month, so it is shown only there.
+    final now = ref.watch(forecastClockProvider)();
+    final selectedMonth = ref.watch(selectedReportMonthProvider);
+    final isCurrentMonth =
+        selectedMonth.year == now.year && selectedMonth.month == now.month;
+
+    final expectedDailyRate = isCurrentMonth
+        ? ref.watch(currentMonthForecastProvider).valueOrNull?.dailyRate
+        : null;
 
     return Scaffold(
       appBar: AppBar(
@@ -56,8 +68,15 @@ class ReportsScreen extends ConsumerWidget {
                       )
                     else
                       FinancialSummary(report: report),
+                    if (isCurrentMonth) ...[
+                      const SizedBox(height: 24),
+                      const SpendingForecastCard(),
+                    ],
                     const SizedBox(height: 24),
-                    ReportCharts(report: report),
+                    ReportCharts(
+                      report: report,
+                      expectedDailyRate: expectedDailyRate,
+                    ),
                     if (!report.isEmpty) ...[
                       const SizedBox(height: 24),
                       CategorySpendingList(report: report),

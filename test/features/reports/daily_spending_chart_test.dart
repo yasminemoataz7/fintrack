@@ -197,7 +197,9 @@ void main() {
 
         final data = getLineChartData(tester);
 
-        final spots = data.lineBarsData.single.spots;
+        // The first line is actual spending; a second, dashed line (the
+        // forecast's expected daily spending) may follow it.
+        final spots = data.lineBarsData.first.spots;
 
         expect(spots, hasLength(today.day));
 
@@ -211,6 +213,41 @@ void main() {
         expect(
           spots.every((spot) => spot.x <= today.day),
           isTrue,
+        );
+      },
+    );
+
+    testWidgets(
+      'current month draws the expected daily spending as a dashed line',
+      (tester) async {
+        final today = DateTime.now();
+        final daysInMonth = DateTime(today.year, today.month + 1, 0).day;
+
+        await pumpDailyChart(tester);
+
+        final data = getLineChartData(tester);
+
+        if (today.day == daysInMonth) {
+          // Nothing left to forecast on the last day of the month.
+          expect(data.lineBarsData, hasLength(1));
+          return;
+        }
+
+        expect(data.lineBarsData, hasLength(2));
+
+        final expected = data.lineBarsData[1];
+
+        expect(expected.dashArray, isNotNull);
+        expect(expected.spots.first.x, today.day.toDouble());
+        expect(expected.spots.last.x, daysInMonth.toDouble());
+        expect(
+          expected.spots.map((spot) => spot.y).toSet(),
+          hasLength(1),
+        );
+        expect(data.maxX, daysInMonth.toDouble());
+        expect(
+          find.byKey(const Key('daily-chart-expected-legend')),
+          findsOneWidget,
         );
       },
     );

@@ -2426,6 +2426,96 @@ abstract class AppLocalizations {
   /// **'Last 6 months'**
   String get reportLastSixMonths;
 
+  /// No description provided for @reportForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending forecast'**
+  String get reportForecastTitle;
+
+  /// No description provided for @reportForecastThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get reportForecastThisMonth;
+
+  /// No description provided for @reportForecastEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated month-end spending'**
+  String get reportForecastEstimated;
+
+  /// No description provided for @reportForecastSpentSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent so far: {amount}'**
+  String reportForecastSpentSoFar(String amount);
+
+  /// No description provided for @reportForecastDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Last day of the month} =1{1 day left} other{{count} days left}}'**
+  String reportForecastDaysLeft(int count);
+
+  /// No description provided for @reportForecastBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on an average of {amount} a day over the last {days} days'**
+  String reportForecastBasis(String amount, int days);
+
+  /// No description provided for @reportForecastOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over budget'**
+  String reportForecastOverBudget(String amount);
+
+  /// No description provided for @reportForecastUnderBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} under budget'**
+  String reportForecastUnderBudget(String amount);
+
+  /// No description provided for @reportForecastOnBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly on budget'**
+  String get reportForecastOnBudget;
+
+  /// No description provided for @reportForecastNotEnoughDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet. The forecast needs at least {count} days of history.'**
+  String reportForecastNotEnoughDays(int count);
+
+  /// No description provided for @reportForecastNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month: {month}'**
+  String reportForecastNextMonth(String month);
+
+  /// No description provided for @reportForecastNextMonthBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Average of {months}'**
+  String reportForecastNextMonthBasis(String months);
+
+  /// No description provided for @reportForecastNotEnoughMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet. Next month\'s forecast needs at least {count} full months of history.'**
+  String reportForecastNotEnoughMonths(int count);
+
+  /// No description provided for @reportForecastDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates from your past spending, not a guarantee.'**
+  String get reportForecastDisclaimer;
+
+  /// No description provided for @reportForecastExpectedDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get reportForecastExpectedDaily;
+
   /// No description provided for @receiptAttached.
   ///
   /// In en, this message translates to:

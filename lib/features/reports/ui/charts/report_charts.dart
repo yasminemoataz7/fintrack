@@ -10,9 +10,13 @@ class ReportCharts extends StatelessWidget {
   const ReportCharts({
     super.key,
     required this.report,
+    this.expectedDailyRate,
   });
 
   final MonthlyReport report;
+
+  /// Passed to the daily chart to draw the forecast's expected daily line.
+  final double? expectedDailyRate;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +36,10 @@ class ReportCharts extends StatelessWidget {
         if (!report.isEmpty) ...[
           CategoryDonutChart(report: report),
           const SizedBox(height: 16),
-          DailySpendingChart(report: report),
+          DailySpendingChart(
+            report: report,
+            expectedDailyRate: expectedDailyRate,
+          ),
           const SizedBox(height: 16),
         ],
         const MonthlyComparisonChart(),

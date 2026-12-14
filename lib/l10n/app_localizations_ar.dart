@@ -1347,6 +1347,80 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportLastSixMonths => 'آخر ٦ أشهر';
 
   @override
+  String get reportForecastTitle => 'توقع الإنفاق';
+
+  @override
+  String get reportForecastThisMonth => 'هذا الشهر';
+
+  @override
+  String get reportForecastEstimated => 'الإنفاق المتوقع بنهاية الشهر';
+
+  @override
+  String reportForecastSpentSoFar(String amount) {
+    return 'المُنفق حتى الآن: $amount';
+  }
+
+  @override
+  String reportForecastDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم متبقٍ',
+      many: '$count يومًا متبقيًا',
+      few: '$count أيام متبقية',
+      two: 'يومان متبقيان',
+      one: 'يوم واحد متبقٍ',
+      zero: 'آخر يوم في الشهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportForecastBasis(String amount, int days) {
+    return 'بناءً على متوسط $amount يوميًا خلال آخر $days يوم';
+  }
+
+  @override
+  String reportForecastOverBudget(String amount) {
+    return '$amount فوق الميزانية';
+  }
+
+  @override
+  String reportForecastUnderBudget(String amount) {
+    return '$amount أقل من الميزانية';
+  }
+
+  @override
+  String get reportForecastOnBudget => 'مطابق للميزانية تمامًا';
+
+  @override
+  String reportForecastNotEnoughDays(int count) {
+    return 'لا توجد بيانات كافية بعد. يحتاج التوقع إلى سجل $count أيام على الأقل.';
+  }
+
+  @override
+  String reportForecastNextMonth(String month) {
+    return 'الشهر القادم: $month';
+  }
+
+  @override
+  String reportForecastNextMonthBasis(String months) {
+    return 'متوسط $months';
+  }
+
+  @override
+  String reportForecastNotEnoughMonths(int count) {
+    return 'لا توجد بيانات كافية بعد. يحتاج توقع الشهر القادم إلى سجل $count أشهر كاملة على الأقل.';
+  }
+
+  @override
+  String get reportForecastDisclaimer =>
+      'تقديرات مبنية على إنفاقك السابق، وليست مضمونة.';
+
+  @override
+  String get reportForecastExpectedDaily => 'المتوقع';
+
+  @override
   String get receiptAttached => 'صورة الفاتورة مرفقة';
 
   @override

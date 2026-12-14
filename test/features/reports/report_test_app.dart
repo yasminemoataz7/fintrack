@@ -195,6 +195,7 @@ Future<void> pumpReportsScreen(
   ThemeMode themeMode = ThemeMode.light,
   bool settle = true,
   Size logicalSize = const Size(390, 1600),
+  List<Override> overrides = const [],
 }) async {
   tester.view.devicePixelRatio = 3;
   tester.view.physicalSize = logicalSize * 3;
@@ -214,6 +215,7 @@ Future<void> pumpReportsScreen(
         categoriesByIdProvider.overrideWithValue(
           categories ?? reportTestCategories,
         ),
+        ...overrides,
       ],
       child: MaterialApp(
         theme: AppTheme.light,

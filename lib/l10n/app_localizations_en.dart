@@ -1353,6 +1353,77 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLastSixMonths => 'Last 6 months';
 
   @override
+  String get reportForecastTitle => 'Spending forecast';
+
+  @override
+  String get reportForecastThisMonth => 'This month';
+
+  @override
+  String get reportForecastEstimated => 'Estimated month-end spending';
+
+  @override
+  String reportForecastSpentSoFar(String amount) {
+    return 'Spent so far: $amount';
+  }
+
+  @override
+  String reportForecastDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Last day of the month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportForecastBasis(String amount, int days) {
+    return 'Based on an average of $amount a day over the last $days days';
+  }
+
+  @override
+  String reportForecastOverBudget(String amount) {
+    return '$amount over budget';
+  }
+
+  @override
+  String reportForecastUnderBudget(String amount) {
+    return '$amount under budget';
+  }
+
+  @override
+  String get reportForecastOnBudget => 'Exactly on budget';
+
+  @override
+  String reportForecastNotEnoughDays(int count) {
+    return 'Not enough data yet. The forecast needs at least $count days of history.';
+  }
+
+  @override
+  String reportForecastNextMonth(String month) {
+    return 'Next month: $month';
+  }
+
+  @override
+  String reportForecastNextMonthBasis(String months) {
+    return 'Average of $months';
+  }
+
+  @override
+  String reportForecastNotEnoughMonths(int count) {
+    return 'Not enough data yet. Next month\'s forecast needs at least $count full months of history.';
+  }
+
+  @override
+  String get reportForecastDisclaimer =>
+      'Estimates from your past spending, not a guarantee.';
+
+  @override
+  String get reportForecastExpectedDaily => 'Expected';
+
+  @override
   String get receiptAttached => 'Receipt photo attached';
 
   @override
