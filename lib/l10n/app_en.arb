@@ -943,6 +943,36 @@
   },
   "reportAnomalyExplanation": "A day is unusual when its spending is more than 2 standard deviations above your average of the 30 days before it. Unusual doesn't mean wrong.",
   "reportAnomalyLegend": "Unusual day",
+  "reportExportPdf": "Export PDF",
+  "reportExportEmpty": "There are no transactions to export this month.",
+  "reportExportFailed": "Couldn't create the PDF. Please try again.",
+  "reportPdfTitle": "Monthly report",
+  "reportPdfGenerated": "Created on {date}",
+  "@reportPdfGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPdfSummary": "Summary",
+  "reportPdfAmount": "Amount",
+  "reportPdfShare": "Share",
+  "reportPdfCount": "Count",
+  "reportPdfTransactions": "Transactions",
+  "reportPdfType": "Type",
+  "reportPdfUnknownWallet": "Unknown wallet",
+  "reportPdfPage": "Page {current} of {total}",
+  "@reportPdfPage": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receiptAttached": "Receipt photo attached",
   "removeReceiptPhoto": "Remove photo",
   "receiptSaved": "Receipt photo saved",

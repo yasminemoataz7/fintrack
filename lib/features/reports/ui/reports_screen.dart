@@ -9,6 +9,7 @@ import '../logic/forecast_providers.dart';
 import '../logic/report_providers.dart';
 import 'charts/report_charts.dart';
 import 'widgets/category_spending_list.dart';
+import 'widgets/export_report_button.dart';
 import 'widgets/financial_summary.dart';
 import 'widgets/report_month_selector.dart';
 import 'widgets/report_statistics.dart';
@@ -46,6 +47,7 @@ class ReportsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(
         title: Text(t.reports),
+        actions: const [ExportReportButton()],
       ),
       body: Column(
         children: [
