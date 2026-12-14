@@ -1454,6 +1454,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportAnomalyLegend => 'يوم غير معتاد';
 
   @override
+  String get reportExportPdf => 'تصدير PDF';
+
+  @override
+  String get reportExportEmpty => 'لا توجد معاملات لتصديرها هذا الشهر.';
+
+  @override
+  String get reportExportFailed => 'تعذّر إنشاء ملف PDF. حاول مرة أخرى.';
+
+  @override
+  String get reportPdfTitle => 'التقرير الشهري';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'تاريخ الإنشاء $date';
+  }
+
+  @override
+  String get reportPdfSummary => 'الملخص';
+
+  @override
+  String get reportPdfAmount => 'المبلغ';
+
+  @override
+  String get reportPdfShare => 'النسبة';
+
+  @override
+  String get reportPdfCount => 'العدد';
+
+  @override
+  String get reportPdfTransactions => 'المعاملات';
+
+  @override
+  String get reportPdfType => 'النوع';
+
+  @override
+  String get reportPdfUnknownWallet => 'محفظة غير معروفة';
+
+  @override
+  String reportPdfPage(int current, int total) {
+    return 'صفحة $current من $total';
+  }
+
+  @override
   String get receiptAttached => 'صورة الفاتورة مرفقة';
 
   @override

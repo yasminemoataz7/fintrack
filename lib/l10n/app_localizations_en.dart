@@ -1457,6 +1457,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportAnomalyLegend => 'Unusual day';
 
   @override
+  String get reportExportPdf => 'Export PDF';
+
+  @override
+  String get reportExportEmpty =>
+      'There are no transactions to export this month.';
+
+  @override
+  String get reportExportFailed =>
+      'Couldn\'t create the PDF. Please try again.';
+
+  @override
+  String get reportPdfTitle => 'Monthly report';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'Created on $date';
+  }
+
+  @override
+  String get reportPdfSummary => 'Summary';
+
+  @override
+  String get reportPdfAmount => 'Amount';
+
+  @override
+  String get reportPdfShare => 'Share';
+
+  @override
+  String get reportPdfCount => 'Count';
+
+  @override
+  String get reportPdfTransactions => 'Transactions';
+
+  @override
+  String get reportPdfType => 'Type';
+
+  @override
+  String get reportPdfUnknownWallet => 'Unknown wallet';
+
+  @override
+  String reportPdfPage(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
   String get receiptAttached => 'Receipt photo attached';
 
   @override

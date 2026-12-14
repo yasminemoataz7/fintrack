@@ -2564,6 +2564,84 @@ abstract class AppLocalizations {
   /// **'Unusual day'**
   String get reportAnomalyLegend;
 
+  /// No description provided for @reportExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get reportExportPdf;
+
+  /// No description provided for @reportExportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no transactions to export this month.'**
+  String get reportExportEmpty;
+
+  /// No description provided for @reportExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the PDF. Please try again.'**
+  String get reportExportFailed;
+
+  /// No description provided for @reportPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report'**
+  String get reportPdfTitle;
+
+  /// No description provided for @reportPdfGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created on {date}'**
+  String reportPdfGenerated(String date);
+
+  /// No description provided for @reportPdfSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get reportPdfSummary;
+
+  /// No description provided for @reportPdfAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get reportPdfAmount;
+
+  /// No description provided for @reportPdfShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get reportPdfShare;
+
+  /// No description provided for @reportPdfCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get reportPdfCount;
+
+  /// No description provided for @reportPdfTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get reportPdfTransactions;
+
+  /// No description provided for @reportPdfType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get reportPdfType;
+
+  /// No description provided for @reportPdfUnknownWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown wallet'**
+  String get reportPdfUnknownWallet;
+
+  /// No description provided for @reportPdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String reportPdfPage(int current, int total);
+
   /// No description provided for @receiptAttached.
   ///
   /// In en, this message translates to:
