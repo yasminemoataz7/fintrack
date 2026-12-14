@@ -130,6 +130,7 @@ const reportTestCategories = <String, Category>{
   ),
 };
 
+
 class ReportTestRepository extends MockTransactionRepository {
   ReportTestRepository({
     List<AppTransaction>? transactions,
@@ -140,9 +141,14 @@ class ReportTestRepository extends MockTransactionRepository {
   final List<AppTransaction> transactions;
 
   @override
+  Stream<List<AppTransaction>> watchAll() {
+    return Stream.value(List<AppTransaction>.of(transactions));
+  }
+
+  @override
   Stream<List<AppTransaction>> watchByMonth(DateTime month) {
     final items = transactions.where((transaction) {
-      final date = transaction.occurredAt;
+      final date = transaction.occurredAt.toLocal();
 
       return date.year == month.year && date.month == month.month;
     }).toList();
@@ -154,21 +160,9 @@ class ReportTestRepository extends MockTransactionRepository {
 class FlakyReportRepository extends ReportTestRepository {
   int watches = 0;
 
-  final Map<DateTime, int> watchesByMonth = {};
-
-  int watchesForMonth(DateTime month) {
-    final normalized = DateTime(month.year, month.month);
-
-    return watchesByMonth[normalized] ?? 0;
-  }
-
   @override
-  Stream<List<AppTransaction>> watchByMonth(DateTime month) {
+  Stream<List<AppTransaction>> watchAll() {
     watches++;
-
-    final normalized = DateTime(month.year, month.month);
-
-    watchesByMonth[normalized] = (watchesByMonth[normalized] ?? 0) + 1;
 
     if (watches == 1) {
       return Stream.error(
@@ -176,7 +170,7 @@ class FlakyReportRepository extends ReportTestRepository {
       );
     }
 
-    return super.watchByMonth(month);
+    return super.watchAll();
   }
 }
 
@@ -184,12 +178,13 @@ class SlowReportRepository extends ReportTestRepository {
   final controller = StreamController<List<AppTransaction>>.broadcast();
 
   @override
-  Stream<List<AppTransaction>> watchByMonth(DateTime month) {
+  Stream<List<AppTransaction>> watchAll() {
     return controller.stream;
   }
 
   Future<void> close() => controller.close();
 }
+
 
 Future<void> pumpReportsScreen(
   WidgetTester tester, {

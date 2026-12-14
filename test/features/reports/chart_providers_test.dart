@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fintrack/features/categories/data/category_models.dart';
 import 'package:fintrack/features/reports/data/report_models.dart';
 import 'package:fintrack/features/reports/logic/chart_providers.dart';
 import 'package:fintrack/features/reports/logic/report_providers.dart';
@@ -7,60 +8,56 @@ import 'package:fintrack/features/transactions/data/transaction_models.dart';
 import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:fintrack/features/categories/data/category_models.dart';
 
 import 'report_test_app.dart';
 
 /// A controllable repository for testing live transaction updates.
 class ReactiveComparisonRepository extends ReportTestRepository {
-  final Map<DateTime, StreamController<List<AppTransaction>>> _controllers = {};
-
-  DateTime _normalize(DateTime month) {
-    return DateTime(month.year, month.month);
-  }
+  final _controller = StreamController<List<AppTransaction>>.broadcast();
 
   @override
-  Stream<List<AppTransaction>> watchByMonth(DateTime month) {
-    final normalized = _normalize(month);
-
-    final controller = _controllers.putIfAbsent(
-      normalized,
-      () => StreamController<List<AppTransaction>>.broadcast(),
-    );
-
-    return controller.stream;
+  Stream<List<AppTransaction>> watchAll() {
+    return _controller.stream;
   }
 
-  void emit(
-    DateTime month,
-    List<AppTransaction> transactions,
-  ) {
-    final normalized = _normalize(month);
-
-    _controllers[normalized]!.add(transactions);
+  void emit(List<AppTransaction> transactions) {
+    _controller.add(transactions);
   }
 
-  Future<void> close() async {
-    for (final controller in _controllers.values) {
-      await controller.close();
-    }
-  }
+  Future<void> close() => _controller.close();
 }
 
-/// Waits for all six monthly transaction streams to load.
+/// Waits until the comparison provider calculates its reports.
 Future<List<MonthlyReport>> loadComparison(
   ProviderContainer container,
 ) async {
-  final months = container.read(comparisonMonthsProvider);
+  final completer = Completer<List<MonthlyReport>>();
 
-  await Future.wait([
-    for (final month in months)
-      container.read(
-        monthTransactionsProvider(month).future,
-      ),
-  ]);
+  final subscription = container.listen(
+    monthlyComparisonProvider,
+    (previous, next) {
+      if (completer.isCompleted) return;
 
-  return container.read(monthlyComparisonProvider).requireValue;
+      next.when(
+        data: (reports) {
+          completer.complete(reports);
+        },
+        loading: () {},
+        error: (error, stackTrace) {
+          completer.completeError(error, stackTrace);
+        },
+      );
+    },
+    fireImmediately: true,
+  );
+
+  try {
+    return await completer.future.timeout(
+      const Duration(seconds: 5),
+    );
+  } finally {
+    subscription.close();
+  }
 }
 
 void main() {
@@ -235,6 +232,11 @@ void main() {
         await repository.close();
       });
 
+      container.listen(
+        monthlyComparisonProvider,
+        (previous, next) {},
+      );
+
       final state = container.read(
         monthlyComparisonProvider,
       );
@@ -242,7 +244,7 @@ void main() {
       expect(state.isLoading, isTrue);
     });
 
-    test('returns an error when a monthly stream fails', () async {
+    test('returns an error when the shared stream fails', () async {
       final repository = FlakyReportRepository();
 
       final container = ProviderContainer(
@@ -258,29 +260,39 @@ void main() {
 
       addTearDown(container.dispose);
 
-      final months = container.read(
-        comparisonMonthsProvider,
-      );
+      final errorResult = Completer<Object>();
 
-      container.read(monthlyComparisonProvider);
-
-      await expectLater(
-        container.read(
-          monthTransactionsProvider(months.first).future,
-        ),
-        throwsA(isA<Exception>()),
-      );
-
-      final state = container.read(
+      final subscription = container.listen(
         monthlyComparisonProvider,
+        (previous, next) {
+          if (next.hasError && !errorResult.isCompleted) {
+            errorResult.complete(next.error!);
+          }
+        },
+        fireImmediately: true,
       );
 
-      expect(state.hasError, isTrue);
+      try {
+        final error = await errorResult.future.timeout(
+          const Duration(seconds: 5),
+        );
 
-      expect(
-        state.error.toString(),
-        contains('Test loading failure'),
-      );
+        expect(error, isA<Exception>());
+
+        expect(
+          error.toString(),
+          contains('Test loading failure'),
+        );
+
+        expect(
+          container.read(monthlyComparisonProvider).hasError,
+          isTrue,
+        );
+
+        expect(repository.watches, 1);
+      } finally {
+        subscription.close();
+      }
     });
 
     test('updates automatically after transactions change', () async {
@@ -322,45 +334,27 @@ void main() {
         fireImmediately: true,
       );
 
-      addTearDown(subscription.close);
+      try {
+        // Allow the shared stream to finish subscribing.
+        await Future<void>.delayed(Duration.zero);
 
-      final months = container.read(
-        comparisonMonthsProvider,
-      );
-
-      await Future<void>.delayed(Duration.zero);
-
-      // Publish the initial transactions for all six months.
-      for (final month in months) {
+        // Publish the complete initial transaction list.
         repository.emit(
-          month,
-          reportTestTransactions.where((transaction) {
-            final date = transaction.occurredAt;
-
-            return date.year == month.year && date.month == month.month;
-          }).toList(),
+          List<AppTransaction>.of(reportTestTransactions),
         );
-      }
 
-      final initialReports = await initialResult.future.timeout(
-        const Duration(seconds: 5),
-      );
+        final initialReports = await initialResult.future.timeout(
+          const Duration(seconds: 5),
+        );
 
-      expect(
-        initialReports.last.totalExpensesInPiasters,
-        74500,
-      );
+        expect(
+          initialReports.last.totalExpensesInPiasters,
+          74500,
+        );
 
-      // Simulate adding an expense of EGP 100.
-      repository.emit(
-        currentMonth,
-        [
-          ...reportTestTransactions.where((transaction) {
-            final date = transaction.occurredAt;
-
-            return date.year == currentMonth.year &&
-                date.month == currentMonth.month;
-          }),
+        // Simulate adding an expense of EGP 100.
+        repository.emit([
+          ...reportTestTransactions,
           testTransaction(
             id: 'comparison-new-expense',
             type: EntryType.expense,
@@ -368,34 +362,36 @@ void main() {
             date: currentMonth,
             categoryId: 'c-gaming',
           ),
-        ],
-      );
+        ]);
 
-      final updatedReports = await updatedResult.future.timeout(
-        const Duration(seconds: 5),
-      );
+        final updatedReports = await updatedResult.future.timeout(
+          const Duration(seconds: 5),
+        );
 
-      expect(updatedReports, hasLength(6));
+        expect(updatedReports, hasLength(6));
 
-      expect(
-        updatedReports.last.totalExpensesInPiasters,
-        84500,
-      );
+        expect(
+          updatedReports.last.totalExpensesInPiasters,
+          84500,
+        );
 
-      expect(
-        updatedReports.last.totalIncomeInPiasters,
-        50000,
-      );
+        expect(
+          updatedReports.last.totalIncomeInPiasters,
+          50000,
+        );
 
-      expect(
-        updatedReports.last.netIncomeInPiasters,
-        -34500,
-      );
+        expect(
+          updatedReports.last.netIncomeInPiasters,
+          -34500,
+        );
 
-      expect(
-        updatedReports[4].totalExpensesInPiasters,
-        208500,
-      );
+        expect(
+          updatedReports[4].totalExpensesInPiasters,
+          208500,
+        );
+      } finally {
+        subscription.close();
+      }
     });
   });
 }
