@@ -2516,6 +2516,54 @@ abstract class AppLocalizations {
   /// **'Expected'**
   String get reportForecastExpectedDaily;
 
+  /// No description provided for @reportAnomalyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual spending days'**
+  String get reportAnomalyTitle;
+
+  /// No description provided for @reportAnomalyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No unusual spending days this month.'**
+  String get reportAnomalyNone;
+
+  /// No description provided for @reportAnomalyNotEnoughData.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet. Days are checked once there are {count} days of history.'**
+  String reportAnomalyNotEnoughData(int count);
+
+  /// No description provided for @reportAnomalyTimesUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'About {times}× your usual {usual} a day'**
+  String reportAnomalyTimesUsual(String times, String usual);
+
+  /// No description provided for @reportAnomalyAboveUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'More than your usual {usual} a day'**
+  String reportAnomalyAboveUsual(String usual);
+
+  /// No description provided for @reportAnomalyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual range goes up to {limit} a day'**
+  String reportAnomalyLimit(String limit);
+
+  /// No description provided for @reportAnomalyExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'A day is unusual when its spending is more than 2 standard deviations above your average of the 30 days before it. Unusual doesn\'t mean wrong.'**
+  String get reportAnomalyExplanation;
+
+  /// No description provided for @reportAnomalyLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual day'**
+  String get reportAnomalyLegend;
+
   /// No description provided for @receiptAttached.
   ///
   /// In en, this message translates to:

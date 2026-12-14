@@ -15,9 +15,14 @@ class DailySpendingChart extends StatelessWidget {
     super.key,
     required this.report,
     this.expectedDailyRate,
+    this.unusualDays = const {},
   });
 
   final MonthlyReport report;
+
+  /// Days of the month (1–31) flagged as unusual spending; drawn as larger
+  /// red dots.
+  final Set<int> unusualDays;
 
   /// Expected spending per day for the rest of the month (EGP), from the
   /// spending forecast. When set, a dashed line shows it after today.
@@ -222,9 +227,14 @@ class DailySpendingChart extends StatelessWidget {
                             return spot.y > 0;
                           },
                           getDotPainter: (spot, percent, barData, index) {
+                            final unusual =
+                                unusualDays.contains(spot.x.toInt());
+
                             return FlDotCirclePainter(
-                              radius: 3,
-                              color: chartColor,
+                              radius: unusual ? 5 : 3,
+                              color: unusual
+                                  ? ReportChartColors.expense
+                                  : chartColor,
                               strokeWidth: 1.5,
                               strokeColor: theme.colorScheme.surface,
                             );
@@ -303,6 +313,23 @@ class DailySpendingChart extends StatelessWidget {
                     Container(width: 16, height: 2, color: expectedColor),
                     const SizedBox(width: 6),
                     Text(t.reportForecastExpectedDaily, style: axisStyle),
+                  ],
+                ),
+              if (unusualDays.isNotEmpty)
+                Row(
+                  key: const Key('daily-chart-anomaly-legend'),
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: const BoxDecoration(
+                        color: ReportChartColors.expense,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(t.reportAnomalyLegend, style: axisStyle),
                   ],
                 ),
               Text(

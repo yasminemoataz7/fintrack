@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/load_error_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../data/anomaly_models.dart';
+import '../logic/anomaly_providers.dart';
 import '../logic/forecast_providers.dart';
 import '../logic/report_providers.dart';
 import 'charts/report_charts.dart';
@@ -11,6 +13,7 @@ import 'widgets/financial_summary.dart';
 import 'widgets/report_month_selector.dart';
 import 'widgets/report_statistics.dart';
 import 'widgets/spending_forecast_card.dart';
+import 'widgets/unusual_spending_card.dart';
 
 class ReportsScreen extends ConsumerWidget {
   const ReportsScreen({super.key});
@@ -32,6 +35,13 @@ class ReportsScreen extends ConsumerWidget {
     final expectedDailyRate = isCurrentMonth
         ? ref.watch(currentMonthForecastProvider).valueOrNull?.dailyRate
         : null;
+
+    final unusualDays = {
+      for (final anomaly
+          in ref.watch(monthlyAnomaliesProvider).valueOrNull?.anomalies ??
+              const <SpendingAnomaly>[])
+        anomaly.date.day,
+    };
 
     return Scaffold(
       appBar: AppBar(
@@ -72,10 +82,15 @@ class ReportsScreen extends ConsumerWidget {
                       const SizedBox(height: 24),
                       const SpendingForecastCard(),
                     ],
+                    if (report.expenseCount > 0) ...[
+                      const SizedBox(height: 24),
+                      const UnusualSpendingCard(),
+                    ],
                     const SizedBox(height: 24),
                     ReportCharts(
                       report: report,
                       expectedDailyRate: expectedDailyRate,
+                      unusualDays: unusualDays,
                     ),
                     if (!report.isEmpty) ...[
                       const SizedBox(height: 24),

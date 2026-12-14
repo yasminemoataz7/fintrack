@@ -1424,6 +1424,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportForecastExpectedDaily => 'Expected';
 
   @override
+  String get reportAnomalyTitle => 'Unusual spending days';
+
+  @override
+  String get reportAnomalyNone => 'No unusual spending days this month.';
+
+  @override
+  String reportAnomalyNotEnoughData(int count) {
+    return 'Not enough data yet. Days are checked once there are $count days of history.';
+  }
+
+  @override
+  String reportAnomalyTimesUsual(String times, String usual) {
+    return 'About $times× your usual $usual a day';
+  }
+
+  @override
+  String reportAnomalyAboveUsual(String usual) {
+    return 'More than your usual $usual a day';
+  }
+
+  @override
+  String reportAnomalyLimit(String limit) {
+    return 'Your usual range goes up to $limit a day';
+  }
+
+  @override
+  String get reportAnomalyExplanation =>
+      'A day is unusual when its spending is more than 2 standard deviations above your average of the 30 days before it. Unusual doesn\'t mean wrong.';
+
+  @override
+  String get reportAnomalyLegend => 'Unusual day';
+
+  @override
   String get receiptAttached => 'Receipt photo attached';
 
   @override
