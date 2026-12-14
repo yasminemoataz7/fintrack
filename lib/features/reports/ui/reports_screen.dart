@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/widgets/load_error_view.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../transactions/logic/transaction_providers.dart';
 import '../logic/report_providers.dart';
 import 'charts/report_charts.dart';
 import 'widgets/category_spending_list.dart';
@@ -17,10 +16,6 @@ class ReportsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
-
-    final selectedMonth = ref.watch(
-      selectedReportMonthProvider,
-    );
 
     final reportAsync = ref.watch(
       monthlyReportProvider,
@@ -41,9 +36,7 @@ class ReportsScreen extends ConsumerWidget {
               error: (error, stackTrace) => LoadErrorView(
                 message: t.reportLoadError,
                 onRetry: () {
-                  ref.invalidate(
-                    monthTransactionsProvider(selectedMonth),
-                  );
+                  ref.invalidate(reportTransactionsProvider);
                 },
               ),
               data: (report) {
