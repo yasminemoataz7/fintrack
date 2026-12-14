@@ -6,7 +6,8 @@ import '../data/forecast_models.dart';
 import 'report_providers.dart';
 import 'spending_forecast.dart';
 
-/// "Now" for the forecasts. Tests override it to pin today's date.
+/// "Now" for the forecasts and unusual-day checks. Tests override it to pin
+/// today's date.
 final forecastClockProvider = Provider<DateTime Function()>(
   (ref) => DateTime.now,
 );

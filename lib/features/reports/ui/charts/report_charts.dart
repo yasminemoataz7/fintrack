@@ -11,7 +11,11 @@ class ReportCharts extends StatelessWidget {
     super.key,
     required this.report,
     this.expectedDailyRate,
+    this.unusualDays = const {},
   });
+
+  /// Passed to the daily chart to mark unusual spending days.
+  final Set<int> unusualDays;
 
   final MonthlyReport report;
 
@@ -39,6 +43,7 @@ class ReportCharts extends StatelessWidget {
           DailySpendingChart(
             report: report,
             expectedDailyRate: expectedDailyRate,
+            unusualDays: unusualDays,
           ),
           const SizedBox(height: 16),
         ],

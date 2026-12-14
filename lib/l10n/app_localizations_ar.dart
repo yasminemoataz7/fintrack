@@ -1421,6 +1421,39 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportForecastExpectedDaily => 'المتوقع';
 
   @override
+  String get reportAnomalyTitle => 'أيام إنفاق غير معتاد';
+
+  @override
+  String get reportAnomalyNone => 'لا توجد أيام إنفاق غير معتاد هذا الشهر.';
+
+  @override
+  String reportAnomalyNotEnoughData(int count) {
+    return 'لا توجد بيانات كافية بعد. يتم فحص الأيام بعد توفر سجل $count يومًا.';
+  }
+
+  @override
+  String reportAnomalyTimesUsual(String times, String usual) {
+    return 'حوالي $times× من معدلك اليومي المعتاد $usual';
+  }
+
+  @override
+  String reportAnomalyAboveUsual(String usual) {
+    return 'أكثر من معدلك اليومي المعتاد $usual';
+  }
+
+  @override
+  String reportAnomalyLimit(String limit) {
+    return 'نطاقك المعتاد يصل إلى $limit يوميًا';
+  }
+
+  @override
+  String get reportAnomalyExplanation =>
+      'يُعتبر اليوم غير معتاد عندما يزيد إنفاقه بأكثر من انحرافين معياريين عن متوسط الثلاثين يومًا السابقة. غير المعتاد لا يعني أنه خطأ.';
+
+  @override
+  String get reportAnomalyLegend => 'يوم غير معتاد';
+
+  @override
   String get receiptAttached => 'صورة الفاتورة مرفقة';
 
   @override

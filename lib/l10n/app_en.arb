@@ -904,6 +904,45 @@
   },
   "reportForecastDisclaimer": "Estimates from your past spending, not a guarantee.",
   "reportForecastExpectedDaily": "Expected",
+  "reportAnomalyTitle": "Unusual spending days",
+  "reportAnomalyNone": "No unusual spending days this month.",
+  "reportAnomalyNotEnoughData": "Not enough data yet. Days are checked once there are {count} days of history.",
+  "@reportAnomalyNotEnoughData": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportAnomalyTimesUsual": "About {times}× your usual {usual} a day",
+  "@reportAnomalyTimesUsual": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAnomalyAboveUsual": "More than your usual {usual} a day",
+  "@reportAnomalyAboveUsual": {
+    "placeholders": {
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAnomalyLimit": "Your usual range goes up to {limit} a day",
+  "@reportAnomalyLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAnomalyExplanation": "A day is unusual when its spending is more than 2 standard deviations above your average of the 30 days before it. Unusual doesn't mean wrong.",
+  "reportAnomalyLegend": "Unusual day",
   "receiptAttached": "Receipt photo attached",
   "removeReceiptPhoto": "Remove photo",
   "receiptSaved": "Receipt photo saved",
