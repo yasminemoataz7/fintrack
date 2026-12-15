@@ -6,17 +6,28 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:share_plus/share_plus.dart';
 
+import 'report_csv_builder.dart';
 import 'report_export_data.dart';
 import 'report_pdf_builder.dart';
 
-/// Saves a report PDF to the phone's temporary folder and opens the share
+/// The file formats a report can be exported as.
+enum ReportExportFormat {
+  pdf('application/pdf'),
+  csv('text/csv');
+
+  const ReportExportFormat(this.mimeType);
+
+  final String mimeType;
+}
+
+/// Saves a report file to the phone's temporary folder and opens the share
 /// sheet. Works offline; nothing leaves the phone unless the user picks an
 /// app in the share sheet.
-class ReportPdfExporter {
-  ReportPdfExporter({
+class ReportExporter {
+  ReportExporter({
     AssetBundle? bundle,
     Future<Directory> Function()? directory,
-    Future<void> Function(File file, String subject)? share,
+    Future<void> Function(File file, String mimeType, String subject)? share,
   })  : _bundle = bundle ?? rootBundle,
         _directory = directory ?? getTemporaryDirectory,
         _share = share ?? _shareWithSystemSheet;
@@ -26,7 +37,8 @@ class ReportPdfExporter {
 
   final AssetBundle _bundle;
   final Future<Directory> Function() _directory;
-  final Future<void> Function(File file, String subject) _share;
+  final Future<void> Function(File file, String mimeType, String subject)
+      _share;
 
   ReportPdfFonts? _fonts;
 
@@ -38,36 +50,50 @@ class ReportPdfExporter {
     );
   }
 
-  /// Builds the PDF bytes for [data].
-  Future<Uint8List> build(ReportExportData data, ReportPdfLabels labels) async {
-    return buildReportPdf(data: data, labels: labels, fonts: await fonts());
+  /// Builds the file bytes for [data] in [format].
+  Future<List<int>> build(
+    ReportExportData data,
+    ReportPdfLabels labels,
+    ReportExportFormat format,
+  ) async {
+    return switch (format) {
+      ReportExportFormat.pdf =>
+        buildReportPdf(data: data, labels: labels, fonts: await fonts()),
+      ReportExportFormat.csv => buildReportCsvBytes(data: data, labels: labels),
+    };
   }
 
-  /// Builds, saves and shares the PDF. Returns the saved file.
+  /// Builds, saves and shares the report. Returns the saved file.
   Future<File> export(
     ReportExportData data,
     ReportPdfLabels labels, {
     required String subject,
+    ReportExportFormat format = ReportExportFormat.pdf,
   }) async {
-    final bytes = await build(data, labels);
+    final bytes = await build(data, labels, format);
     final folder = await _directory();
-    final file =
-        File('${folder.path}${Platform.pathSeparator}${data.fileName}');
+    final file = File(
+      '${folder.path}${Platform.pathSeparator}${data.fileNameWith(format.name)}',
+    );
     await file.writeAsBytes(bytes, flush: true);
-    await _share(file, subject);
+    await _share(file, format.mimeType, subject);
     return file;
   }
 
-  static Future<void> _shareWithSystemSheet(File file, String subject) async {
+  static Future<void> _shareWithSystemSheet(
+    File file,
+    String mimeType,
+    String subject,
+  ) async {
     await SharePlus.instance.share(
       ShareParams(
-        files: [XFile(file.path, mimeType: 'application/pdf')],
+        files: [XFile(file.path, mimeType: mimeType)],
         subject: subject,
       ),
     );
   }
 }
 
-final reportPdfExporterProvider = Provider<ReportPdfExporter>(
-  (ref) => ReportPdfExporter(),
+final reportExporterProvider = Provider<ReportExporter>(
+  (ref) => ReportExporter(),
 );

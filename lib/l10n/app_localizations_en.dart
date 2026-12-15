@@ -1457,7 +1457,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportAnomalyLegend => 'Unusual day';
 
   @override
+  String get reportExportMenu => 'Export report';
+
+  @override
   String get reportExportPdf => 'Export PDF';
+
+  @override
+  String get reportExportCsv => 'Export CSV';
 
   @override
   String get reportExportEmpty =>
@@ -1465,7 +1471,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportExportFailed =>
-      'Couldn\'t create the PDF. Please try again.';
+      'Couldn\'t create the file. Please try again.';
 
   @override
   String get reportPdfTitle => 'Monthly report';

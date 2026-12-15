@@ -11,12 +11,12 @@ import '../../../transactions/logic/transaction_providers.dart';
 import '../../../wallets/logic/wallet_providers.dart';
 import '../../export/report_export_data.dart';
 import '../../export/report_pdf_builder.dart';
-import '../../export/report_pdf_exporter.dart';
+import '../../export/report_exporter.dart';
 import '../../logic/forecast_providers.dart';
 import '../../logic/report_providers.dart';
 
-/// App bar button that exports the selected month as a PDF in the app's
-/// current language and opens the share sheet.
+/// App bar menu that exports the selected month as a PDF or a CSV in the
+/// app's current language and opens the share sheet.
 class ExportReportButton extends ConsumerStatefulWidget {
   const ExportReportButton({super.key});
 
@@ -31,21 +31,45 @@ class _ExportReportButtonState extends ConsumerState<ExportReportButton> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
 
-    return IconButton(
-      key: const Key('reports-export-pdf'),
-      tooltip: t.reportExportPdf,
-      onPressed: _busy ? null : _export,
-      icon: _busy
-          ? const SizedBox(
-              width: 20,
-              height: 20,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.picture_as_pdf_outlined),
+    if (_busy) {
+      return const Padding(
+        key: Key('reports-export-busy'),
+        padding: EdgeInsets.all(14),
+        child: SizedBox(
+          width: 20,
+          height: 20,
+          child: CircularProgressIndicator(strokeWidth: 2),
+        ),
+      );
+    }
+
+    return PopupMenuButton<ReportExportFormat>(
+      key: const Key('reports-export'),
+      tooltip: t.reportExportMenu,
+      icon: const Icon(Icons.ios_share_outlined),
+      onSelected: _export,
+      itemBuilder: (context) => [
+        PopupMenuItem(
+          key: const Key('reports-export-pdf'),
+          value: ReportExportFormat.pdf,
+          child: ListTile(
+            leading: const Icon(Icons.picture_as_pdf_outlined),
+            title: Text(t.reportExportPdf),
+          ),
+        ),
+        PopupMenuItem(
+          key: const Key('reports-export-csv'),
+          value: ReportExportFormat.csv,
+          child: ListTile(
+            leading: const Icon(Icons.table_chart_outlined),
+            title: Text(t.reportExportCsv),
+          ),
+        ),
+      ],
     );
   }
 
-  Future<void> _export() async {
+  Future<void> _export(ReportExportFormat format) async {
     final t = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).toLanguageTag();
     final isRtl = Directionality.of(context) == TextDirection.rtl;
@@ -78,9 +102,10 @@ class _ExportReportButtonState extends ConsumerState<ExportReportButton> {
         walletNames: wallets,
       );
 
-      await ref.read(reportPdfExporterProvider).export(
+      await ref.read(reportExporterProvider).export(
             data,
             labels,
+            format: format,
             subject: '${t.appTitle} · ${labels.title} · ${labels.monthName}',
           );
     } catch (error) {

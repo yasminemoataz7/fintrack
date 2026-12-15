@@ -943,9 +943,11 @@
   },
   "reportAnomalyExplanation": "A day is unusual when its spending is more than 2 standard deviations above your average of the 30 days before it. Unusual doesn't mean wrong.",
   "reportAnomalyLegend": "Unusual day",
+  "reportExportMenu": "Export report",
   "reportExportPdf": "Export PDF",
+  "reportExportCsv": "Export CSV",
   "reportExportEmpty": "There are no transactions to export this month.",
-  "reportExportFailed": "Couldn't create the PDF. Please try again.",
+  "reportExportFailed": "Couldn't create the file. Please try again.",
   "reportPdfTitle": "Monthly report",
   "reportPdfGenerated": "Created on {date}",
   "@reportPdfGenerated": {
