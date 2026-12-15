@@ -2564,11 +2564,23 @@ abstract class AppLocalizations {
   /// **'Unusual day'**
   String get reportAnomalyLegend;
 
+  /// No description provided for @reportExportMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Export report'**
+  String get reportExportMenu;
+
   /// No description provided for @reportExportPdf.
   ///
   /// In en, this message translates to:
   /// **'Export PDF'**
   String get reportExportPdf;
+
+  /// No description provided for @reportExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get reportExportCsv;
 
   /// No description provided for @reportExportEmpty.
   ///
@@ -2579,7 +2591,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportExportFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t create the PDF. Please try again.'**
+  /// **'Couldn\'t create the file. Please try again.'**
   String get reportExportFailed;
 
   /// No description provided for @reportPdfTitle.

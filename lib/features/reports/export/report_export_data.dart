@@ -68,6 +68,12 @@ class ReportExportData {
   DateTime get month => report.month;
 
   /// Safe file name, e.g. fintrack-report-2026-12.pdf
-  String get fileName =>
-      'fintrack-report-${month.year}-${month.month.toString().padLeft(2, '0')}.pdf';
+  String get fileName => fileNameWith('pdf');
+
+  /// Safe file name, e.g. fintrack-report-2026-12.csv
+  String get csvFileName => fileNameWith('csv');
+
+  /// fintrack-report-YYYY-MM.[extension]
+  String fileNameWith(String extension) =>
+      'fintrack-report-${month.year}-${month.month.toString().padLeft(2, '0')}.$extension';
 }

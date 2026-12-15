@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:fintrack/features/categories/data/category_models.dart';
 import 'package:fintrack/features/reports/export/report_export_data.dart';
 import 'package:fintrack/features/reports/export/report_pdf_builder.dart';
-import 'package:fintrack/features/reports/export/report_pdf_exporter.dart';
+import 'package:fintrack/features/reports/export/report_exporter.dart';
 import 'package:fintrack/features/reports/logic/analytics_service.dart';
 import 'package:fintrack/features/reports/ui/widgets/export_report_button.dart';
 import 'package:fintrack/features/transactions/data/transaction_models.dart';
@@ -105,6 +105,7 @@ void main() {
 
       expect(data.month, november);
       expect(data.fileName, 'fintrack-report-2026-11.pdf');
+      expect(data.csvFileName, 'fintrack-report-2026-11.csv');
       expect(data.transactions.map((t) => t.date.day), [1, 2, 3, 20]);
       expect(
         data.transactions.map((t) => t.amountInPiasters),
@@ -256,17 +257,19 @@ void main() {
     });
   });
 
-  group('ReportPdfExporter', () {
+  group('ReportExporter', () {
     test('saves the PDF with a safe name and opens the share sheet', () async {
       final folder = await Directory.systemTemp.createTemp('fintrack-pdf');
       addTearDown(() => folder.delete(recursive: true));
 
       File? shared;
+      String? mimeType;
       String? subject;
-      final exporter = ReportPdfExporter(
+      final exporter = ReportExporter(
         directory: () async => folder,
-        share: (file, s) async {
+        share: (file, mime, s) async {
           shared = file;
+          mimeType = mime;
           subject = s;
         },
       );
@@ -282,14 +285,41 @@ void main() {
       expect(await file.exists(), isTrue);
       expect(isPdf(await file.readAsBytes()), isTrue);
       expect(shared?.path, file.path);
+      expect(mimeType, 'application/pdf');
       expect(subject, 'FinTrack report');
+    });
+
+    test('saves a CSV with a byte order mark and shares it as text/csv',
+        () async {
+      final folder = await Directory.systemTemp.createTemp('fintrack-csv');
+      addTearDown(() => folder.delete(recursive: true));
+
+      String? mimeType;
+      final exporter = ReportExporter(
+        directory: () async => folder,
+        share: (file, mime, s) async => mimeType = mime,
+      );
+
+      final data = exportData(sample);
+      final file = await exporter.export(
+        data,
+        await labelsFor('ar', data),
+        subject: 'x',
+        format: ReportExportFormat.csv,
+      );
+
+      expect(file.path.endsWith('fintrack-report-2026-11.csv'), isTrue);
+      final bytes = await file.readAsBytes();
+      expect(bytes.take(3), [0xEF, 0xBB, 0xBF]);
+      expect(utf8.decode(bytes.skip(3).toList()), contains(arabicFood));
+      expect(mimeType, 'text/csv');
     });
 
     test('does not share when saving fails', () async {
       var shared = false;
-      final exporter = ReportPdfExporter(
+      final exporter = ReportExporter(
         directory: () async => throw const FileSystemException('no space'),
-        share: (file, s) async => shared = true,
+        share: (file, mime, s) async => shared = true,
       );
       final data = exportData(sample);
 

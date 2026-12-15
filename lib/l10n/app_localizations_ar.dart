@@ -1454,13 +1454,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportAnomalyLegend => 'يوم غير معتاد';
 
   @override
+  String get reportExportMenu => 'تصدير التقرير';
+
+  @override
   String get reportExportPdf => 'تصدير PDF';
+
+  @override
+  String get reportExportCsv => 'تصدير CSV';
 
   @override
   String get reportExportEmpty => 'لا توجد معاملات لتصديرها هذا الشهر.';
 
   @override
-  String get reportExportFailed => 'تعذّر إنشاء ملف PDF. حاول مرة أخرى.';
+  String get reportExportFailed => 'تعذّر إنشاء الملف. حاول مرة أخرى.';
 
   @override
   String get reportPdfTitle => 'التقرير الشهري';
