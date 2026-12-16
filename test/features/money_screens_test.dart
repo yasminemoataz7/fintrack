@@ -15,9 +15,9 @@ void main() {
   final t = lookupAppLocalizations(const Locale('en'));
   String money(num v) => formatEgp(v, locale: 'en');
 
-  Future<void> open(WidgetTester tester, [String? route]) async {
-    // Tall screen, so every form fits without scrolling.
-    tester.view.physicalSize = const Size(800, 1800);
+  Future<void> open(WidgetTester tester, [String? route, Size size = const Size(800, 1800)]) async {
+    // Tall screen by default, so every form fits without scrolling.
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -154,5 +154,24 @@ void main() {
       await transfer(tester, 'Cash', 'CIB Card', '5000');
       expect(find.text(t.notEnoughMoney), findsOneWidget);
     });
+  });
+
+  group('small phones', () {
+    // 320 px wide with 160% text: the case that used to overflow the home card.
+    for (final route in <String?>[
+      null,
+      Routes.addTransaction,
+      Routes.wallets,
+      Routes.transfer,
+      Routes.searchTransactions,
+      Routes.recurring,
+    ]) {
+      testWidgets('${route ?? Routes.home} fits without overflow', (tester) async {
+        tester.platformDispatcher.textScaleFactorTestValue = 1.6;
+        addTearDown(tester.platformDispatcher.clearAllTestValues);
+        await open(tester, route, const Size(320, 568));
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

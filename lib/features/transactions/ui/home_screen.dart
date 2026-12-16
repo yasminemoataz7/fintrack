@@ -65,31 +65,41 @@ class HomeScreen extends ConsumerWidget {
               spent += tx.amount;
             }
           }
-          return ListView(
+          // ListView.builder only builds the rows that are on screen, so a
+          // month with hundreds of transactions stays smooth. Row 0 is the
+          // summary card, row 1 the "This month" header, the rest are the
+          // transactions (or one "nothing yet" message).
+          const headerRows = 2;
+          return ListView.builder(
             padding: const EdgeInsets.only(bottom: 96),
-            children: [
-              _SummaryCard(
-                total: formatEgp(total, locale: locale),
-                income: formatEgp(roundMoney(income), locale: locale),
-                spent: formatEgp(roundMoney(spent), locale: locale),
-                onWallets: () => context.push(Routes.wallets),
-              ),
-              Padding(
-                padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(t.thisMonth, style: const TextStyle(fontWeight: FontWeight.w700)),
-                    ),
-                    TextButton(
-                      onPressed: () => context.push(Routes.searchTransactions),
-                      child: Text(t.seeAll),
-                    ),
-                  ],
-                ),
-              ),
-              if (items.isEmpty)
-                Padding(
+            itemCount: headerRows + (items.isEmpty ? 1 : items.length),
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return _SummaryCard(
+                  total: formatEgp(total, locale: locale),
+                  income: formatEgp(roundMoney(income), locale: locale),
+                  spent: formatEgp(roundMoney(spent), locale: locale),
+                  onWallets: () => context.push(Routes.wallets),
+                );
+              }
+              if (index == 1) {
+                return Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 0),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Text(t.thisMonth, style: const TextStyle(fontWeight: FontWeight.w700)),
+                      ),
+                      TextButton(
+                        onPressed: () => context.push(Routes.searchTransactions),
+                        child: Text(t.seeAll),
+                      ),
+                    ],
+                  ),
+                );
+              }
+              if (items.isEmpty) {
+                return Padding(
                   padding: const EdgeInsets.all(32),
                   child: Center(
                     child: Text(
@@ -98,15 +108,16 @@ class HomeScreen extends ConsumerWidget {
                       style: const TextStyle(color: AppColors.grey),
                     ),
                   ),
-                ),
-              for (final tx in items)
-                TransactionTile(
-                  tx: tx,
-                  category: categories[tx.categoryId],
-                  amount: formatEgp(tx.signedAmount, locale: locale),
-                  onTap: () => context.push(Routes.editTransaction(tx.id)),
-                ),
-            ],
+                );
+              }
+              final tx = items[index - headerRows];
+              return TransactionTile(
+                tx: tx,
+                category: categories[tx.categoryId],
+                amount: formatEgp(tx.signedAmount, locale: locale),
+                onTap: () => context.push(Routes.editTransaction(tx.id)),
+              );
+            },
           );
         },
       ),
@@ -142,9 +153,24 @@ class _SummaryCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text(t.totalBalance, style: const TextStyle(color: AppColors.grey)),
-                  const Spacer(),
-                  Text(t.wallets, style: const TextStyle(color: AppColors.mint)),
+                  // Both labels shrink with ellipsis, so a narrow phone or a large
+                  // text size never pushes the row past the card.
+                  Expanded(
+                    child: Text(
+                      t.totalBalance,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: AppColors.grey),
+                    ),
+                  ),
+                  Flexible(
+                    child: Text(
+                      t.wallets,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(color: AppColors.mint),
+                    ),
+                  ),
                   const Icon(Icons.chevron_right, color: AppColors.mint, size: 18),
                 ],
               ),
