@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-
+import '../../../core/config/currency.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/validation/validators.dart';
 import '../../../core/widgets/app_buttons.dart';
@@ -259,7 +259,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             decoration: InputDecoration(
               hintText: '0',
               hintStyle: bigText.copyWith(color: AppColors.border),
-              suffixText: 'EGP',
+              suffixText: kCurrencyCode,
               suffixStyle: const TextStyle(fontSize: 16, color: AppColors.grey),
               filled: false,
               contentPadding: const EdgeInsets.symmetric(vertical: 4),
@@ -665,7 +665,7 @@ class _EgpPrefix extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('EGP', style: TextStyle(fontSize: 13, color: AppColors.grey)),
+            Text('kCurrencyCode', style: TextStyle(fontSize: 13, color: AppColors.grey)),
           ],
         ),
       );
