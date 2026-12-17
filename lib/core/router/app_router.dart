@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -35,7 +35,7 @@ import '../../features/wallets/ui/wallets_screen.dart';
 import '../sync/ui/offline_test_screen.dart';
 import '../widgets/main_shell.dart';
 import 'routes.dart';
-
+import 'package:flutter/foundation.dart';
 /// Decides where a user may go, based on sign-in and onboarding state.
 /// Kept as a pure function so it is easy to unit-test.
 String? authRedirect({
