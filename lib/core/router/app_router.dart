@@ -199,8 +199,10 @@ final routerProvider = Provider<GoRouter>((ref) {
                 GoRoute(path: 'settings', builder: (_, __) => const SettingsScreen()),
                 GoRoute(path: 'edit', builder: (_, __) => const EditProfileScreen()),
                 GoRoute(path: 'categories', builder: (_, __) => const CategoriesManagerScreen()),
-                GoRoute(path: 'offline-test', builder: (_, __) => const OfflineTestScreen()),
-                GoRoute(path: 'categorise-test', builder: (_, __) => const CategoriseTestScreen()),
+                if (kDebugMode) ...[
+                  GoRoute(path: 'offline-test', builder: (_, __) => const OfflineTestScreen()),
+                  GoRoute(path: 'categorise-test', builder: (_, __) => const CategoriseTestScreen()),
+                ],
               ],
             ),
           ]),
