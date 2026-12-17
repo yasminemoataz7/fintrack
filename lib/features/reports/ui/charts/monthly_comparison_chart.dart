@@ -315,9 +315,13 @@ class MonthlyComparisonChart extends ConsumerWidget {
           ),
         ),
         const SizedBox(width: 6),
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodySmall,
+        // Flexible lets a long label wrap instead of overflowing on narrow
+        // screens with large text.
+        Flexible(
+          child: Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ),
       ],
     );

@@ -39,10 +39,10 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 **D1. The `csv` package.**
 - A. Keep the hand-written CSV builder and delete `csv` from the README and the pubspec comment.
 - B. Add the `csv` package and use it in `report_csv_builder.dart`.
-- Recommendation: A (already written and tested; say why). Decision: ____  Reason: ____  Decide by: ____
+- Recommendation: A (already written and tested; say why). Decision: **A**  Reason: the hand-written builder is already tested for the byte order mark, CRLF, RFC 4180 quoting, formula protection and a fixed number format; a package would add a dependency and still need our own escaping and number rules.  Decided: 2026-12-17
 
-**D2. Name of the forecast feature.** Call it "statistical forecasting" in the report and slides, or keep it under "AI features" with an explanation. Recommendation: statistical forecasting. Decision: ____  Reason: ____  Decide by: ____
+**D2. Name of the forecast feature.** Call it "statistical forecasting" in the report and slides, or keep it under "AI features" with an explanation. Recommendation: statistical forecasting. Decision: **statistical forecasting (moving average and standard deviation)**  Reason: that is exactly what it is; with a student's few weeks of data it needs no training, runs offline and every number can be checked by hand (see "Why not machine learning" in `docs/member5-reports.md`).  Decided: 2026-12-17
 
-**D3. `selectedReportMonthProvider`.** Keep `StateProvider` (correct on Riverpod 2.6.1) or move it to a `Notifier`. Recommendation: keep unless M1 chooses Riverpod 3.0. Decision: ____  Reason: ____  Decide by: ____
+**D3. `selectedReportMonthProvider`.** Keep `StateProvider` (correct on Riverpod 2.6.1) or move it to a `Notifier`. Recommendation: keep unless M1 chooses Riverpod 3.0. Decision: **keep `StateProvider`**  Reason: correct on Riverpod 2.6.1; theme and language use it too, so all three should move together if M1 picks 3.0 (M1-D5).  Decided: 2026-12-17
 
-**D4. Landscape for the Reports tab.** Build a landscape layout (charts side by side) or record that portrait use is intended (no overflow was found). Recommendation: record it. Decision: ____  Reason: ____  Decide by: ____
+**D4. Landscape for the Reports tab.** Build a landscape layout (charts side by side) or record that portrait use is intended (no overflow was found). Recommendation: record it. Decision: **record**  Reason: a phone budgeting app used in portrait; no overflow at 800x360. The new small-screen test found that two chart legends overflowed at 320x568 with 160% text; they now wrap, and the test guards it.  Decided: 2026-12-17
