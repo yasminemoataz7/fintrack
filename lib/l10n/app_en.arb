@@ -156,6 +156,14 @@
       }
     }
   },
+  "safeToSpendUpcomingBills": "Upcoming bills: {amount}",
+  "@safeToSpendUpcomingBills": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "safeToSpendNoAllowance": "Add your allowance in Profile to see how much you can spend each day.",
   "budgetsAttention": "{count, plural, =1{1 budget needs attention} other{{count} budgets need attention}}",
   "@budgetsAttention": {
@@ -978,5 +986,30 @@
   "receiptAttached": "Receipt photo attached",
   "removeReceiptPhoto": "Remove photo",
   "receiptSaved": "Receipt photo saved",
-  "receiptNotSaved": "Saved, but the receipt photo could not be kept."
+  "receiptNotSaved": "Saved, but the receipt photo could not be kept.",
+  "notifBillTomorrowTitle": "{name} is due tomorrow",
+  "@notifBillTomorrowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBillTodayTitle": "{name} is due today",
+  "@notifBillTodayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBillBody": "Have {amount} ready in your wallet.",
+  "@notifBillBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBillFallbackName": "A bill"
 }

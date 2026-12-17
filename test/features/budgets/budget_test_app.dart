@@ -15,6 +15,8 @@ import 'package:fintrack/features/budgets/ui/budget_detail_screen.dart';
 import 'package:fintrack/features/budgets/ui/budgets_screen.dart';
 import 'package:fintrack/features/goals/ui/goals_screen.dart';
 import 'package:fintrack/features/notifications/ui/notification_settings_screen.dart';
+import 'package:fintrack/features/recurring/data/recurring_rule_repository.dart';
+import 'package:fintrack/features/recurring/logic/recurring_providers.dart';
 import 'package:fintrack/features/transactions/data/mock_transaction_repository.dart';
 import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
 import 'package:fintrack/l10n/app_localizations.dart';
@@ -89,6 +91,7 @@ Future<void> pumpScreen(
   MockBudgetRepository? budgets,
   ProfileRepository? profiles,
   MockIncomeAllocationRepository? allocations,
+  MockRecurringRuleRepository? recurring,
   Locale locale = const Locale('en'),
   bool settle = true,
   Size logicalSize = phone,
@@ -122,6 +125,9 @@ Future<void> pumpScreen(
       budgetClockProvider.overrideWithValue(() => now),
       transactionRepositoryProvider.overrideWithValue(MockTransactionRepository(now: now)),
       budgetRepositoryProvider.overrideWithValue(budgets ?? MockBudgetRepository(now: now)),
+      // No bills by default: the mock ones are dated from the real clock, not [now].
+      recurringRuleRepositoryProvider
+          .overrideWithValue(recurring ?? MockRecurringRuleRepository(seed: false)),
       if (profiles != null) profileRepositoryProvider.overrideWithValue(profiles),
       if (allocations != null) incomeAllocationRepositoryProvider.overrideWithValue(allocations),
     ],

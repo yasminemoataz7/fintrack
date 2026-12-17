@@ -96,7 +96,7 @@ class _IncomeDecisionSheetState extends ConsumerState<IncomeDecisionSheet> {
         ? (o.categoryBudgets.isEmpty ? t.incomeNoBudgetsHint : t.incomeOnlySafeEarlier)
         : null;
 
-    return Padding(
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
         key: _form,

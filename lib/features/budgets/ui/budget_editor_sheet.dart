@@ -118,7 +118,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
     final existing = widget.existing;
     final noChoices = _isNew && !overview.canAddMore;
 
-    return Padding(
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
         key: _form,

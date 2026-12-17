@@ -299,6 +299,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String safeToSpendUpcomingBills(String amount) {
+    return 'فواتير جاية: $amount';
+  }
+
+  @override
   String get safeToSpendNoAllowance =>
       'ضيف مصروفك الشهري من البروفايل علشان تعرف تقدر تصرف قد إيه كل يوم.';
 
@@ -1513,4 +1518,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get receiptNotSaved => 'المعاملة اتحفظت، بس صورة الفاتورة متحفظتش.';
+
+  @override
+  String notifBillTomorrowTitle(String name) {
+    return '$name ميعادها بكرة';
+  }
+
+  @override
+  String notifBillTodayTitle(String name) {
+    return '$name ميعادها النهارده';
+  }
+
+  @override
+  String notifBillBody(String amount) {
+    return 'جهّز $amount في محفظتك.';
+  }
+
+  @override
+  String get notifBillFallbackName => 'فاتورة';
 }

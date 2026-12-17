@@ -4,6 +4,8 @@ import 'dart:math';
 
 import '../../auth/logic/allowance_dates.dart';
 import '../../categories/data/category_models.dart';
+import '../../recurring/data/recurring_models.dart';
+import '../../recurring/logic/recurring_schedule.dart';
 import '../../transactions/data/transaction_models.dart';
 import '../data/budget_models.dart';
 import '../data/income_allocation_models.dart';
@@ -151,12 +153,14 @@ class SafeToSpend {
     this.extraIncome = 0,
     this.coveredByBudgetIncome = 0,
     this.pendingIncome = 0,
+    this.upcomingBills = 0,
   });
 
   final double perDay;
 
   /// Allowance + counted extra income − spending not covered by income put
-  /// toward a budget. Negative = over.
+  /// toward a budget. Negative = over. [upcomingBills] are not taken off here;
+  /// they only lower [perDay].
   final double available;
 
   /// Every expense this period.
@@ -172,6 +176,9 @@ class SafeToSpend {
   /// Extra income this period with no decision yet (not counted).
   final double pendingIncome;
 
+  /// Recurring expenses still to be paid before the next allowance.
+  final double upcomingBills;
+
   /// Days from today until the next allowance (today included, at least 1).
   final int daysLeft;
   final DateTime nextAllowance;
@@ -185,9 +192,25 @@ DateTime allowancePeriodStart(DateTime now, int allowanceDay) {
   return DateTime(prev.year, prev.month, prev.day);
 }
 
+/// What active recurring expenses will still cost before [nextAllowance]:
+/// every date not paid yet, missed ones included, up to but not including the
+/// allowance day (the new allowance pays for that one).
+double upcomingBillsTotal(Iterable<RecurringRule> rules, {required DateTime nextAllowance}) {
+  final end = DateTime(nextAllowance.year, nextAllowance.month, nextAllowance.day);
+  var total = 0.0;
+  for (final r in rules) {
+    if (!r.isActive || r.type != EntryType.expense) continue;
+    final anchor = anchorDay(r, const []);
+    for (var date = r.nextRunAt; date.isBefore(end); date = nextOccurrence(date, r.frequency, anchor)) {
+      total += r.amount;
+    }
+  }
+  return _cents(total);
+}
+
 /// available = allowance + extra income counted toward safe-to-spend
 ///             − (spent − spending covered by income put toward a budget)
-/// perDay    = max(available, 0) / days left
+/// perDay    = max(available − upcoming bills, 0) / days left
 ///
 /// "Covered": income put toward category C pays for spending in C this
 /// period, up to its amount: min(spent in C, income put toward C).
@@ -199,6 +222,7 @@ SafeToSpend? safeToSpend({
   required Iterable<AppTransaction> txns,
   required DateTime now,
   Iterable<ExtraIncome> extraIncome = const [],
+  Iterable<RecurringRule> recurringRules = const [],
 }) {
   if (monthlyAllowance == null || allowanceDay == null) return null;
   final periodStart = allowancePeriodStart(now, allowanceDay);
@@ -222,8 +246,9 @@ SafeToSpend? safeToSpend({
 
   final available = _cents(monthlyAllowance + counted - spent + covered);
   final daysLeft = max(1, daysUntil(now, next));
+  final bills = upcomingBillsTotal(recurringRules, nextAllowance: next);
   return SafeToSpend(
-    perDay: _cents(max(available, 0) / daysLeft),
+    perDay: _cents(max(available - bills, 0) / daysLeft),
     available: available,
     spent: spent,
     daysLeft: daysLeft,
@@ -231,6 +256,7 @@ SafeToSpend? safeToSpend({
     extraIncome: counted,
     coveredByBudgetIncome: covered,
     pendingIncome: pending,
+    upcomingBills: bills,
   );
 }
 
@@ -293,6 +319,7 @@ BudgetOverview buildOverview({
   required List<Category> expenseCategories,
   List<Category> incomeCategories = const [],
   List<IncomeAllocation> allocations = const [],
+  List<RecurringRule> recurringRules = const [],
   double? monthlyAllowance,
   int? allowanceDay,
 }) {
@@ -350,6 +377,7 @@ BudgetOverview buildOverview({
             txns: periodTxns,
             now: now,
             extraIncome: extraNow,
+            recurringRules: recurringRules,
           )
         : null,
     categoriesById: {for (final c in [...incomeCategories, ...expenseCategories]) c.id: c},
