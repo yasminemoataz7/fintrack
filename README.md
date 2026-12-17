@@ -16,7 +16,7 @@ git branch develop
 
 ## 1. First-time setup (everyone)
 
-1. Install Flutter (stable) and run `flutter doctor`.
+1. Install Flutter 3.38.7 (see `.fvmrc`) and run `flutter doctor`.
 2. Clone the repo and switch to `develop`:
    ```bash
    git clone <repo-url> && cd fintrack
