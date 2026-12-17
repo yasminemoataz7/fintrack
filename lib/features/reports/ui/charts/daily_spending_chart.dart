@@ -301,35 +301,48 @@ class DailySpendingChart extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
+              // Legends wrap onto a second line on narrow screens or with
+              // large text instead of overflowing.
               if (showExpected)
-                Row(
+                Wrap(
                   key: const Key('daily-chart-expected-legend'),
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  alignment: WrapAlignment.center,
+                  spacing: 16,
+                  runSpacing: 4,
                   children: [
-                    Container(width: 16, height: 3, color: chartColor),
-                    const SizedBox(width: 6),
-                    Text(t.reportDailySpending, style: axisStyle),
-                    const SizedBox(width: 16),
-                    Container(width: 16, height: 2, color: expectedColor),
-                    const SizedBox(width: 6),
-                    Text(t.reportForecastExpectedDaily, style: axisStyle),
+                    _LegendItem(
+                      marker: Container(width: 16, height: 3, color: chartColor),
+                      label: t.reportDailySpending,
+                      style: axisStyle,
+                    ),
+                    _LegendItem(
+                      marker: Container(
+                        width: 16,
+                        height: 2,
+                        color: expectedColor,
+                      ),
+                      label: t.reportForecastExpectedDaily,
+                      style: axisStyle,
+                    ),
                   ],
                 ),
               if (unusualDays.isNotEmpty)
-                Row(
+                Wrap(
                   key: const Key('daily-chart-anomaly-legend'),
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  alignment: WrapAlignment.center,
                   children: [
-                    Container(
-                      width: 10,
-                      height: 10,
-                      decoration: const BoxDecoration(
-                        color: ReportChartColors.expense,
-                        shape: BoxShape.circle,
+                    _LegendItem(
+                      marker: Container(
+                        width: 10,
+                        height: 10,
+                        decoration: const BoxDecoration(
+                          color: ReportChartColors.expense,
+                          shape: BoxShape.circle,
+                        ),
                       ),
+                      label: t.reportAnomalyLegend,
+                      style: axisStyle,
                     ),
-                    const SizedBox(width: 6),
-                    Text(t.reportAnomalyLegend, style: axisStyle),
                   ],
                 ),
               Text(
@@ -341,6 +354,34 @@ class DailySpendingChart extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// One legend entry: a colour marker and its label.
+///
+/// The label wraps inside the available width, so a long translation or a
+/// large text size never overflows the chart card.
+class _LegendItem extends StatelessWidget {
+  const _LegendItem({
+    required this.marker,
+    required this.label,
+    required this.style,
+  });
+
+  final Widget marker;
+  final String label;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        marker,
+        const SizedBox(width: 6),
+        Flexible(child: Text(label, style: style)),
+      ],
     );
   }
 }

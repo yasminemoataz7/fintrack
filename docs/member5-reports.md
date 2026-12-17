@@ -12,7 +12,7 @@ test it, and its known limits.
 | Spending breakdown by category | `ui/widgets/category_spending_list.dart` |
 | Charts: category donut, daily spending line, 6-month income vs expenses bars | `ui/charts/` |
 | Month navigation (future months disabled) | `ui/widgets/report_month_selector.dart` |
-| Spending forecast for this month and next month, with budget comparison | `logic/spending_forecast.dart`, `ui/widgets/spending_forecast_card.dart` |
+| Statistical forecasting (moving average and standard deviation) of this month's and next month's spending, with budget comparison | `logic/spending_forecast.dart`, `ui/widgets/spending_forecast_card.dart` |
 | Unusual spending days, also shown as red dots on the daily chart | `logic/anomaly_detector.dart`, `ui/widgets/unusual_spending_card.dart` |
 | Export the selected month as PDF or CSV, then share | `export/`, `ui/widgets/export_report_button.dart` |
 
@@ -45,7 +45,11 @@ Local SQLite through Drift (M1 SyncedTable)  ⇄  SyncService  ⇄  Supabase (RL
   converted to pounds only for display.
 - **Auto-dispose providers**, so streams close when nothing listens.
 
-## Spending forecast
+## Spending forecast (statistical forecasting)
+
+The forecast and the unusual-day check are **statistical forecasting
+(moving average and standard deviation)**. No machine-learning model is
+trained or called.
 
 `SpendingForecast.forMonth(month, transactions, asOf, budgetLimit?, categoryId?)`
 is the public contract, also offered to M3 for the budget screen.
@@ -70,10 +74,23 @@ projected = spent so far this month
 **Next month:** the average of the last 3 complete months, needing at least
 2. The current, unfinished month is never used.
 
-Why a moving average and not regression or a neural network: it needs only
-a few weeks of data, is explainable on one line, and cannot run away the
-way a trend line can with little data. It is statistical forecasting, not a
-trained AI model.
+### Why not machine learning
+
+The project plan lists forecasting under AI features. We chose statistics
+on purpose, and say so plainly:
+
+- **Little data.** A student has a few weeks or months of transactions. A
+  trained model needs far more history than that to beat an average, and a
+  trend line (regression) can run away to negative or huge totals.
+- **No training.** A moving average and a standard deviation work from the
+  first week. There is no model to train, store, version or retrain.
+- **Offline and private.** Everything runs on the phone from the local
+  database. No transaction leaves the device, no API key is needed, and it
+  costs nothing per call. (Lecture 5 covers calling AI APIs over HTTP; this
+  feature deliberately does not.)
+- **Every number can be explained.** The card's total can be checked by
+  hand with the one-line formula above, and each unusual day shows how
+  many times the usual amount it is.
 
 ## Unusual spending days
 
@@ -116,7 +133,11 @@ language.
   leading `'`.
 
 Packages: `pdf`, `share_plus` (and `image` kept below 4.11.0, which does
-not compile with the `archive` version `pdf` allows).
+not compile with the `archive` version `pdf` allows). There is no `csv`
+package: the CSV is built by hand in `export/report_csv_builder.dart`
+because it is about 150 lines, adds no dependency, and gives exact control
+over the byte order mark, quoting, formula protection and the number
+format, all of which are covered by `report_csv_export_test.dart`.
 
 ## Demo data
 
@@ -147,6 +168,19 @@ shows. With the data generated on 15 Dec 2026:
 The numbers shift with the date you run the script, but the same features
 always show.
 
+### Before recording the demo or the slides
+
+1. Create a test account in the app (never a real user's account) and sign
+   in once, so the account exists in Supabase.
+2. Run `fvm dart run tool/seed_data.dart <test-account-email>` (or
+   `dart run …` without fvm) and run the generated `build/seed_demo.sql`
+   in the real project's Supabase SQL Editor.
+3. On a phone, sign in with the test account, wait for sync, and open
+   Reports. Check this month's forecast card, last month's unusual days
+   (red dots), the 6-month bars and both exports.
+4. Open the Supabase project the day before the demo: free projects pause
+   after a week without activity and take a few minutes to wake up.
+
 ## Running and testing
 
 ```
@@ -157,13 +191,20 @@ flutter test test/features/reports
 flutter test                    # whole project
 ```
 
-Reports tests: 181 in `test/features/reports/` (unit, widget, real SQLite
+Reports tests: 187 in `test/features/reports/` (unit, widget, real SQLite
 integration and performance). They cover totals and precision, month and
 year edges, empty, loading and error states, Arabic and dark mode, the
 forecast and unusual-day formulas with known answers, the PDF in both
 languages, CSV quoting and formula protection, and the export menu.
 
 ## Known limits
+
+- **Portrait is the intended layout.** There is no separate landscape
+  layout. The tab was checked for overflow at 800x360 landscape and at
+  320x568 with 160% text. The small-screen test found two chart legends
+  (daily line, 6-month bars) running off the card; they now wrap onto a
+  second line. `reports_small_screen_test.dart` keeps this checked in
+  English and Arabic.
 
 - **Fixed bills look unusual.** Rent on the 2nd of each month is far above
   normal daily spending, so it is flagged. The check does not know which

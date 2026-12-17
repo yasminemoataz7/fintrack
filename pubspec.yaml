@@ -43,7 +43,7 @@ dependencies:
   #   fl_chart                      – M5 (charts)
   #   google_mlkit_text_recognition, image_picker – M2 (OCR)
   #   flutter_local_notifications   – M3 (notifications)
-  #   pdf, csv, share_plus          – M5 (export)
+  #   pdf, share_plus               – M5 (export; the CSV is written by hand)
 
 dev_dependencies:
   flutter_test:

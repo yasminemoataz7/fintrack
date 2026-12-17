@@ -99,3 +99,28 @@ A. `flutter analyze` clean and 626 tests: repositories, parsers, sync, widget te
 
 **Q. What is not tested?**
 A. A real device with a live Supabase project end to end, iOS builds, and Arabic receipts with real photos.
+
+## 6. Reports, forecast and export (M5)
+
+**Q. Is the forecast AI?**
+A. No machine learning. It is statistical forecasting: a 14-day moving average for this month and a mean + 2 standard deviations rule for unusual days. A student has too little history for a trained model to do better, this needs no training, runs offline, and every number can be checked by hand. Lecture 5 calls AI APIs; this feature deliberately does not. Point to: `lib/features/reports/logic/spending_forecast.dart`, `docs/member5-reports.md` ("Why not machine learning").
+
+**Q. Why not linear regression?**
+A. With a few weeks of data a trend line can run away and predict a negative or huge month. An average is steadier and easy to check. Point to: `spending_forecast_test.dart`.
+
+**Q. Why does the plan say `csv` but `pubspec.yaml` does not have it?**
+A. We wrote the CSV by hand: about 150 lines, no dependency, and exact control of the byte order mark (Arabic in Excel), quoting, formula protection and the number format. The docs were corrected. Point to: `report_csv_builder.dart`, `report_csv_export_test.dart`.
+
+**Q. `StateProvider` is legacy in Riverpod 3.0 (L6 s23). Why do you use it?**
+A. The project is on Riverpod 2.6.1, where it is correct. If the team moves to 3.0 it becomes a `Notifier` with the same name, together with the theme and language providers. Point to: `report_providers.dart`.
+
+*Three of M5's own:*
+
+**Q. What happens on the 1st of the month, or for a new account?**
+A. The 14-day window reaches into last month, so the 1st still has a steady estimate. With fewer than 7 complete days of history the card says "not enough data"; unusual days need 30 days before the day. Point to: `spending_forecast.dart`, `anomaly_detector.dart`.
+
+**Q. How does Reports stay fast with many screens reading the same data?**
+A. One shared `watchAll()` stream feeds the report, charts, forecast and unusual days. Browsing three months went from 8 stream subscriptions to 1. That counts subscriptions, not speed. Point to: `report_performance_test.dart`.
+
+**Q. Does the Reports tab work on a small phone or in landscape?**
+A. Portrait is the intended layout. No overflow at 800x360 landscape. A widget test scrolls the whole tab at 320x568 with 160% text, in English and Arabic; it caught two chart legends running off the card, which now wrap. Point to: `reports_small_screen_test.dart`.
