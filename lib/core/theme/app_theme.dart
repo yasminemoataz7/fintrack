@@ -22,9 +22,9 @@ class AppColors {
 class AppTheme {
   AppTheme._();
 
-  /// Add the Poppins font files (see pubspec.yaml). Until then Flutter
-  /// quietly falls back to the default font.
-  static const fontFamily = 'Poppins';
+  /// Latin text uses the platform font; Arabic falls back to this one
+  /// (declared under `fonts:` in pubspec.yaml).
+  static const fontFamilyFallback = ['NotoNaskhArabic'];
   static const radius = 12.0;
 
   static ThemeData get light => _build(Brightness.light);
@@ -54,7 +54,7 @@ class AppTheme {
         );
 
     const buttonText = TextStyle(
-      fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       fontSize: 14,
       fontWeight: FontWeight.w500,
     );
@@ -63,7 +63,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      fontFamily: fontFamily,
+      fontFamilyFallback: fontFamilyFallback,
       scaffoldBackgroundColor: background,
       appBarTheme: AppBarTheme(
         backgroundColor: background,

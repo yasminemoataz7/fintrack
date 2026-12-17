@@ -63,20 +63,10 @@ flutter:
     - assets/fonts/NotoNaskhArabic-Regular.ttf
     - assets/fonts/NotoNaskhArabic-Bold.ttf
 
-  # Poppins font (matches the design). To enable:
-  # 1. Download Poppins from fonts.google.com
-  # 2. Copy Poppins-Regular.ttf, Poppins-Medium.ttf, Poppins-SemiBold.ttf,
-  #    Poppins-Bold.ttf and Poppins-ExtraBold.ttf into assets/fonts/
-  # 3. Remove the # from the lines below, then run: flutter pub get
-  # fonts:
-  #   - family: Poppins
-  #     fonts:
-  #       - asset: assets/fonts/Poppins-Regular.ttf
-  #       - asset: assets/fonts/Poppins-Medium.ttf
-  #         weight: 500
-  #       - asset: assets/fonts/Poppins-SemiBold.ttf
-  #         weight: 600
-  #       - asset: assets/fonts/Poppins-Bold.ttf
-  #         weight: 700
-  #       - asset: assets/fonts/Poppins-ExtraBold.ttf
-  #         weight: 800
+  # Arabic fallback font of the app theme.
+  fonts:
+    - family: NotoNaskhArabic
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic-Regular.ttf
+        - asset: assets/fonts/NotoNaskhArabic-Bold.ttf
+          weight: 700
