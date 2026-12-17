@@ -1,10 +1,12 @@
 import 'dart:ui';
 
-import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart' show debugPrint;
 
 import '../../../core/utils/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../budgets/logic/budget_calculator.dart';
+import '../../categories/data/category_models.dart';
+import '../../recurring/data/recurring_models.dart';
 import '../data/notification_service.dart';
 import '../data/notification_settings.dart';
 import '../data/notification_settings_repository.dart';
@@ -28,6 +30,10 @@ class NotificationDispatcher {
   final Locale Function() locale;
 
   Future<Set<String>>? _sentLoad;
+
+  /// The bill reminder sync in progress; the next one waits for it, so two
+  /// syncs never mix their cancels and schedules.
+  Future<void> _billSync = Future.value();
 
   AppLocalizations get _t {
     final l = locale();
@@ -102,5 +108,55 @@ class NotificationDispatcher {
     } catch (e) {
       debugPrint('Allowance reminder failed: $e');
     }
+  }
+
+  /// Makes the scheduled bill reminders match [settings] and M2's recurring
+  /// [rules]: none when the switch is off, otherwise one before each upcoming
+  /// bill (see [billReminderTimes]). [categoriesById] names a bill that has no
+  /// note or merchant.
+  Future<void> syncBillReminders(
+    NotificationSettings settings,
+    List<RecurringRule> rules,
+    Map<String, Category> categoriesById,
+    DateTime now,
+  ) =>
+      _billSync = _billSync.then((_) => _syncBills(settings, rules, categoriesById, now));
+
+  Future<void> _syncBills(
+    NotificationSettings settings,
+    List<RecurringRule> rules,
+    Map<String, Category> categoriesById,
+    DateTime now,
+  ) async {
+    try {
+      for (var i = 0; i < billRemindersMax; i++) {
+        await service.cancel(billReminderIdBase + i);
+      }
+      if (!settings.billReminders) return;
+
+      final t = _t;
+      final tag = locale().toLanguageTag();
+      final reminders = billReminderTimes(now: now, rules: rules);
+      for (var i = 0; i < reminders.length; i++) {
+        final r = reminders[i];
+        final name = _billName(r.rule, categoriesById) ?? t.notifBillFallbackName;
+        await service.schedule(
+          id: billReminderIdBase + i,
+          channel: NotificationChannel.reminders,
+          title: r.onDueDay ? t.notifBillTodayTitle(name) : t.notifBillTomorrowTitle(name),
+          body: t.notifBillBody(formatEgp(r.rule.amount, locale: tag)),
+          at: r.at,
+        );
+      }
+    } catch (e) {
+      debugPrint('Bill reminder failed: $e');
+    }
+  }
+
+  static String? _billName(RecurringRule r, Map<String, Category> categoriesById) {
+    for (final s in [r.note, r.merchant, categoriesById[r.categoryId]?.name]) {
+      if (s != null && s.trim().isNotEmpty) return s.trim();
+    }
+    return null;
   }
 }

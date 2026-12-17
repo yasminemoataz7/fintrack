@@ -3,6 +3,7 @@ import 'package:fintrack/features/budgets/data/income_allocation_models.dart';
 import 'package:fintrack/features/budgets/logic/budget_calculator.dart';
 import 'package:fintrack/features/categories/data/category_models.dart';
 import 'package:fintrack/features/categories/data/mock_category_repository.dart';
+import 'package:fintrack/features/recurring/data/recurring_models.dart';
 import 'package:fintrack/features/transactions/data/transaction_models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -138,6 +139,112 @@ void main() {
     test('no allowance or day → null', () {
       expect(safeToSpend(monthlyAllowance: null, allowanceDay: 25, txns: txns, now: now), isNull);
       expect(safeToSpend(monthlyAllowance: 3000, allowanceDay: null, txns: txns, now: now), isNull);
+    });
+  });
+
+  group('safeToSpend with upcoming recurring bills', () {
+    // Allowance 3000 on the 25th, today Dec 8, spent 500 → 2500 left, 17 days.
+    final now = DateTime(2026, 12, 8, 14);
+    final txns = [tx('1', DateTime(2026, 12, 1), 500, category: 'c-food')];
+
+    RecurringRule bill(String id, DateTime due, double amount,
+            {bool isActive = true,
+            EntryType type = EntryType.expense,
+            RecurringFrequency frequency = RecurringFrequency.monthly}) =>
+        RecurringRule(
+          id: id,
+          walletId: 'w',
+          type: type,
+          amount: amount,
+          frequency: frequency,
+          nextRunAt: due,
+          isActive: isActive,
+        );
+
+    SafeToSpend calc(List<RecurringRule> rules) => safeToSpend(
+        monthlyAllowance: 3000,
+        allowanceDay: 25,
+        txns: txns,
+        now: now,
+        recurringRules: rules)!;
+
+    test('no bills = same as before', () {
+      final s = calc(const []);
+      expect(s.upcomingBills, 0);
+      expect(s.available, 2500);
+      expect(s.perDay, 147.06); // 2500 / 17
+    });
+
+    test('paused rule is excluded', () {
+      final s = calc([bill('p', DateTime(2026, 12, 15, 12), 400, isActive: false)]);
+      expect(s.upcomingBills, 0);
+      expect(s.perDay, 147.06);
+    });
+
+    test('overdue monthly rule counts every missed date', () {
+      // Nov 2 and Dec 2 were both missed.
+      final s = calc([bill('o', DateTime(2026, 11, 2, 12), 400)]);
+      expect(s.upcomingBills, 800);
+      expect(s.perDay, 100); // 1700 / 17
+    });
+
+    test('multiple bills are summed', () {
+      final s = calc([
+        bill('today', DateTime(2026, 12, 8, 12), 100),
+        bill('mid', DateTime(2026, 12, 15, 12), 250.5),
+        bill('last-day', DateTime(2026, 12, 24, 12), 49.5),
+      ]);
+      expect(s.upcomingBills, 400);
+      expect(s.available, 2500); // bills only lower the daily amount
+      expect(s.perDay, 123.53); // 2100 / 17
+    });
+
+    test('a weekly rule counts every date before the allowance', () {
+      // Dec 8, 15 and 22; Dec 29 is after it.
+      final s = calc([
+        bill('w', DateTime(2026, 12, 8, 12), 100, frequency: RecurringFrequency.weekly),
+      ]);
+      expect(s.upcomingBills, 300);
+      expect(s.perDay, 129.41); // 2200 / 17
+    });
+
+    test('a daily rule counts every day, but not the allowance day', () {
+      // Dec 20..24.
+      final s = calc([
+        bill('d', DateTime(2026, 12, 20, 12), 10, frequency: RecurringFrequency.daily),
+      ]);
+      expect(s.upcomingBills, 50);
+      expect(s.perDay, 144.12); // 2450 / 17
+    });
+
+    test('a bill due on the allowance day is excluded', () {
+      final s = calc([bill('a', DateTime(2026, 12, 25, 12), 400)]);
+      expect(s.upcomingBills, 0);
+      expect(s.perDay, 147.06);
+    });
+
+    test('overdue weekly rule counts every missed date and every date ahead', () {
+      // Missed: Nov 2, 9, 16, 23, 30 and Dec 7. Ahead: Dec 14 and 21.
+      final s = calc([
+        bill('o', DateTime(2026, 11, 2, 12), 100, frequency: RecurringFrequency.weekly),
+      ]);
+      expect(s.upcomingBills, 800);
+      expect(s.perDay, 100); // 1700 / 17
+    });
+
+    test('bills after the next allowance and recurring income are ignored', () {
+      final s = calc([
+        bill('later', DateTime(2026, 12, 26, 12), 400),
+        bill('salary', DateTime(2026, 12, 15, 12), 900, type: EntryType.income),
+      ]);
+      expect(s.upcomingBills, 0);
+      expect(s.perDay, 147.06);
+    });
+
+    test('bills bigger than what is left give 0 a day, not a negative amount', () {
+      final s = calc([bill('rent', DateTime(2026, 12, 15, 12), 2600)]);
+      expect(s.perDay, 0);
+      expect(s.isOverAllowance, isFalse); // nothing overspent yet
     });
   });
 

@@ -87,6 +87,7 @@
   "safeToSpendTitle": "تقدر تصرف النهارده",
   "safeToSpendDaysLeft": "{days, plural, =1{يوم واحد على المصروف} =2{يومين على المصروف} few{{days} أيام على المصروف} other{{days} يوم على المصروف}}",
   "safeToSpendOver": "صرفت أكتر من مصروفك بـ {amount}",
+  "safeToSpendUpcomingBills": "فواتير جاية: {amount}",
   "safeToSpendNoAllowance": "ضيف مصروفك الشهري من البروفايل علشان تعرف تقدر تصرف قد إيه كل يوم.",
   "budgetsAttention": "{count, plural, =1{ميزانية واحدة محتاجة انتباه} =2{ميزانيتين محتاجين انتباه} few{{count} ميزانيات محتاجة انتباه} other{{count} ميزانية محتاجة انتباه}}",
   "overallBudget": "الميزانية الكلية",
@@ -432,5 +433,9 @@
   "receiptAttached": "صورة الفاتورة مرفقة",
   "removeReceiptPhoto": "شيل الصورة",
   "receiptSaved": "صورة الفاتورة محفوظة",
-  "receiptNotSaved": "المعاملة اتحفظت، بس صورة الفاتورة متحفظتش."
+  "receiptNotSaved": "المعاملة اتحفظت، بس صورة الفاتورة متحفظتش.",
+  "notifBillTomorrowTitle": "{name} ميعادها بكرة",
+  "notifBillTodayTitle": "{name} ميعادها النهارده",
+  "notifBillBody": "جهّز {amount} في محفظتك.",
+  "notifBillFallbackName": "فاتورة"
 }

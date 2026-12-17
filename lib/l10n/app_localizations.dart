@@ -620,6 +620,12 @@ abstract class AppLocalizations {
   /// **'You\'re over your allowance by {amount}'**
   String safeToSpendOver(String amount);
 
+  /// No description provided for @safeToSpendUpcomingBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming bills: {amount}'**
+  String safeToSpendUpcomingBills(String amount);
+
   /// No description provided for @safeToSpendNoAllowance.
   ///
   /// In en, this message translates to:
@@ -2677,6 +2683,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved, but the receipt photo could not be kept.'**
   String get receiptNotSaved;
+
+  /// No description provided for @notifBillTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due tomorrow'**
+  String notifBillTomorrowTitle(String name);
+
+  /// No description provided for @notifBillTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due today'**
+  String notifBillTodayTitle(String name);
+
+  /// No description provided for @notifBillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Have {amount} ready in your wallet.'**
+  String notifBillBody(String amount);
+
+  /// No description provided for @notifBillFallbackName.
+  ///
+  /// In en, this message translates to:
+  /// **'A bill'**
+  String get notifBillFallbackName;
 }
 
 class _AppLocalizationsDelegate

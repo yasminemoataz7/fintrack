@@ -6,6 +6,7 @@ import 'package:fintrack/features/notifications/data/notification_settings.dart'
 import 'package:fintrack/features/notifications/data/notification_settings_repository.dart';
 import 'package:fintrack/features/notifications/logic/notification_dispatcher.dart';
 import 'package:fintrack/features/notifications/logic/notification_planner.dart';
+import 'package:fintrack/features/recurring/data/recurring_models.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -153,6 +154,91 @@ void main() {
       expect(service.scheduled[allowanceReminderIdBase]!.title, 'النهارده يوم المصروف');
     });
   });
+
+  group('bill reminders', () {
+    final today = DateTime(2026, 12, 25, 12);
+    const on = NotificationSettings(billReminders: true);
+    const rent = Category(id: 'c-rent', name: 'Rent & Housing', type: EntryType.expense, icon: 'home');
+
+    RecurringRule rule(String id, DateTime next, {String? note, String? merchant, String? category}) =>
+        RecurringRule(
+          id: id,
+          walletId: 'w',
+          categoryId: category,
+          type: EntryType.expense,
+          amount: 2000,
+          note: note,
+          merchant: merchant,
+          frequency: RecurringFrequency.monthly,
+          nextRunAt: next,
+        );
+
+    final rules = [
+      rule('a', DateTime(2027, 1, 5, 12), note: 'Rent share', category: 'c-rent'),
+      rule('b', DateTime(2027, 1, 10, 12), merchant: 'Vodafone'),
+      rule('c', DateTime(2027, 1, 12, 12), category: 'c-rent'),
+      rule('d', DateTime(2027, 1, 15, 12), note: '  '),
+      rule('e', DateTime(2026, 12, 26, 12), note: 'Gym'),
+    ];
+
+    test('names each bill by its note, merchant, category, or "A bill"', () async {
+      await dispatcher().syncBillReminders(on, rules, {'c-rent': rent}, today);
+      final titles = [for (var i = 0; i < 5; i++) service.scheduled[billReminderIdBase + i]!.title];
+      expect(titles, [
+        'Gym is due today',
+        'Rent share is due tomorrow',
+        'Vodafone is due tomorrow',
+        'Rent & Housing is due tomorrow',
+        'A bill is due tomorrow',
+      ]);
+      expect(service.scheduled[billReminderIdBase + 1]!.body, 'Have EGP 2,000.00 ready in your wallet.');
+    });
+
+    test('off removes them all; a re-sync replaces instead of piling up', () async {
+      final d = dispatcher();
+      await d.syncBillReminders(on, rules, const {}, today);
+      final count = service.scheduled.length;
+      await d.syncBillReminders(on, rules, const {}, today);
+      expect(service.scheduled, hasLength(count));
+      await d.syncBillReminders(on, rules.take(1).toList(), const {}, today);
+      expect(service.scheduled.length, lessThan(count));
+      await d.syncBillReminders(const NotificationSettings(), rules, const {}, today);
+      expect(service.scheduled, isEmpty);
+    });
+
+    test('syncs started together finish in order (the last one wins)', () async {
+      final d = dispatcher();
+      await Future.wait([
+        d.syncBillReminders(on, rules, const {}, today),
+        d.syncBillReminders(on, rules.take(1).toList(), const {}, today),
+      ]);
+      expect(service.scheduled.values.map((n) => n.title).toSet(), {'Rent share is due tomorrow'});
+    });
+
+    test('Arabic text', () async {
+      locale = const Locale('ar');
+      await dispatcher().syncBillReminders(on, rules.take(1).toList(), const {}, today);
+      expect(service.scheduled[billReminderIdBase]!.title, 'Rent share ميعادها بكرة');
+    });
+
+    test('a failing notification service never throws', () async {
+      final d = NotificationDispatcher(
+          service: _ThrowingScheduleService(), repository: repo, locale: () => locale);
+      await d.syncBillReminders(on, rules, const {}, today);
+    });
+  });
+}
+
+class _ThrowingScheduleService extends InMemoryNotificationService {
+  @override
+  Future<void> schedule({
+    required int id,
+    required NotificationChannel channel,
+    required String title,
+    required String body,
+    required DateTime at,
+  }) async =>
+      throw Exception('no permission');
 }
 
 class _ThrowingService extends InMemoryNotificationService {

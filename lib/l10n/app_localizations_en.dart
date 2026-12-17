@@ -301,6 +301,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String safeToSpendUpcomingBills(String amount) {
+    return 'Upcoming bills: $amount';
+  }
+
+  @override
   String get safeToSpendNoAllowance =>
       'Add your allowance in Profile to see how much you can spend each day.';
 
@@ -1519,4 +1524,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get receiptNotSaved =>
       'Saved, but the receipt photo could not be kept.';
+
+  @override
+  String notifBillTomorrowTitle(String name) {
+    return '$name is due tomorrow';
+  }
+
+  @override
+  String notifBillTodayTitle(String name) {
+    return '$name is due today';
+  }
+
+  @override
+  String notifBillBody(String amount) {
+    return 'Have $amount ready in your wallet.';
+  }
+
+  @override
+  String get notifBillFallbackName => 'A bill';
 }

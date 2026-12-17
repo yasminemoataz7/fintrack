@@ -5,6 +5,8 @@ import '../../../core/sync/sync_providers.dart';
 import '../../auth/logic/auth_providers.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
+import '../../recurring/data/recurring_models.dart';
+import '../../recurring/logic/recurring_providers.dart';
 import '../../transactions/data/transaction_models.dart';
 import '../../transactions/logic/transaction_providers.dart';
 import '../data/budget_models.dart';
@@ -47,8 +49,8 @@ final budgetProvider = StreamProvider.family<Budget?, String>(
 );
 
 /// Everything the Budgets screen needs for [month], combined from budgets
-/// (M3), extra-income decisions (M3), transactions (M2), categories and the
-/// profile (M1).
+/// (M3), extra-income decisions (M3), transactions and recurring rules (M2),
+/// categories and the profile (M1).
 /// Loading if any source is still loading; error if any source failed.
 final budgetOverviewProvider =
     Provider.family<AsyncValue<BudgetOverview>, DateTime>((ref, month) {
@@ -59,6 +61,9 @@ final budgetOverviewProvider =
   final incomeCategories = ref.watch(pickableCategoriesProvider(EntryType.income));
   final allocations = ref.watch(incomeAllocationsProvider);
   final profile = ref.watch(myProfileProvider);
+  // Upcoming bills only matter for safe-to-spend, so only this month needs them.
+  final AsyncValue<List<RecurringRule>> rules =
+      monthOf(now) == month ? ref.watch(recurringRulesProvider) : const AsyncData([]);
 
   // Safe-to-spend counts spending since the last allowance, which may have
   // started in the previous calendar month.
@@ -77,6 +82,7 @@ final budgetOverviewProvider =
     allocations,
     profile,
     earlierTxns,
+    rules,
   ];
   for (final s in sources) {
     if (s.hasError) return AsyncError(s.error!, s.stackTrace ?? StackTrace.current);
@@ -92,6 +98,7 @@ final budgetOverviewProvider =
     expenseCategories: categories.requireValue,
     incomeCategories: incomeCategories.requireValue,
     allocations: allocations.requireValue,
+    recurringRules: rules.requireValue,
     monthlyAllowance: profile.requireValue?.monthlyAllowance,
     allowanceDay: profile.requireValue?.allowanceDay,
   ));
@@ -127,5 +134,6 @@ void retryBudgetOverview(WidgetRef ref) {
   ref.invalidate(monthTransactionsProvider);
   ref.invalidate(pickableCategoriesProvider);
   ref.invalidate(incomeAllocationsProvider);
+  ref.invalidate(recurringRulesProvider);
   ref.invalidate(budgetProvider);
 }

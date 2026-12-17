@@ -116,7 +116,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     child: TextButton(
                       style: TextButton.styleFrom(
                         foregroundColor: AppColors.grey,
-                        textStyle: const TextStyle(fontFamily: AppTheme.fontFamily, fontSize: 13),
+                        textStyle: const TextStyle(fontFamilyFallback: AppTheme.fontFamilyFallback, fontSize: 13),
                       ),
                       onPressed: () => context.push(Routes.forgotPassword),
                       child: Text(t.forgotPassword),
