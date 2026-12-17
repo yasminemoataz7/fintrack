@@ -47,13 +47,7 @@ class InMemoryLocalStore implements LocalStore {
 
   @override
   Future<void> writeLocal(String entity, Map<String, dynamic> row) async {
-    final id = row['id'] as String;
-    final stamped = Map<String, dynamic>.of(row)
-      ..['updated_at'] = _clock().toUtc().toIso8601String();
-    _table(entity)[id] = stamped;
-    _queue.removeWhere((c) => c.entity == entity && c.rowId == id);
-    _queue.add(QueuedChange(seq: ++_seq, entity: entity, rowId: id, payload: stamped));
-    _changes.add(null);
+    await writeLocalMany([(entity: entity, row: row)]);
   }
 
   @override
@@ -122,4 +116,25 @@ class InMemoryLocalStore implements LocalStore {
 
   @override
   Future<void> close() => _changes.close();
+
+  Map<String, dynamic> _stamp(Map<String, dynamic> row) =>
+      Map<String, dynamic>.of(row)..['updated_at'] = _clock().toUtc().toIso8601String();
+
+  @override
+  Future<void> writeLocalMany(List<({String entity, Map<String, dynamic> row})> writes) async {
+    // Prepare every row first. A bad row (such as a missing id) throws here,
+    // before anything is changed, so nothing is saved or queued.
+    final prepared = [
+      for (final w in writes)
+        (entity: w.entity, id: w.row['id'] as String, stamped: _stamp(w.row)),
+    ];
+
+    // Apply the prepared rows. This part cannot fail, so the batch is all-or-nothing.
+    for (final p in prepared) {
+      _table(p.entity)[p.id] = p.stamped;
+      _queue.removeWhere((c) => c.entity == p.entity && c.rowId == p.id);
+      _queue.add(QueuedChange(seq: ++_seq, entity: p.entity, rowId: p.id, payload: p.stamped));
+    }
+    _changes.add(null);
+  }
 }
