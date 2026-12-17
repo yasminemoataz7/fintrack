@@ -250,6 +250,9 @@ class _SafeToSpendCard extends StatelessWidget {
                 Text(s.isOverAllowance
                     ? t.safeToSpendOver(formatEgp(-s.available, locale: locale))
                     : t.safeToSpendDaysLeft(s.daysLeft)),
+                if (s.upcomingBills > 0)
+                  Text(t.safeToSpendUpcomingBills(formatEgp(s.upcomingBills, locale: locale)),
+                      key: const Key('safe-to-spend-bills')),
                 if (s.extraIncome > 0)
                   Text(t.safeToSpendIncludesExtra(formatEgp(s.extraIncome, locale: locale)),
                       key: const Key('safe-to-spend-extra')),

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../transactions/data/transaction_models.dart';
 import '../../transactions/logic/transaction_providers.dart';
 import '../data/report_models.dart';
 import 'analytics_service.dart';
@@ -16,23 +17,67 @@ final selectedReportMonthProvider = StateProvider<DateTime>((ref) {
   return DateTime(now.year, now.month);
 });
 
-/// Calculates the report for the selected month.
+/// A single shared transaction stream for the Reports module.
 ///
-/// Automatically recalculates when transactions or
-/// the selected month change.
-final monthlyReportProvider = Provider<AsyncValue<MonthlyReport>>((ref) {
-  final month = ref.watch(selectedReportMonthProvider);
+/// Automatically releases its subscription when no longer used.
+final reportTransactionsProvider =
+    StreamProvider.autoDispose<List<AppTransaction>>((ref) {
+  final repository = ref.watch(transactionRepositoryProvider);
+
+  return repository.watchAll();
+});
+
+/// Groups transactions by their local calendar month.
+///
+/// Recalculates only when the transaction data changes.
+final reportTransactionsByMonthProvider =
+    Provider.autoDispose<AsyncValue<Map<DateTime, List<AppTransaction>>>>(
+        (ref) {
+  final transactions = ref.watch(reportTransactionsProvider);
+
+  return transactions.whenData((items) {
+    final grouped = <DateTime, List<AppTransaction>>{};
+
+    for (final transaction in items) {
+      final date = transaction.occurredAt.toLocal();
+
+      final month = DateTime(date.year, date.month);
+
+      grouped
+          .putIfAbsent(
+            month,
+            () => <AppTransaction>[],
+          )
+          .add(transaction);
+    }
+
+    return Map<DateTime, List<AppTransaction>>.unmodifiable({
+      for (final entry in grouped.entries)
+        entry.key: List<AppTransaction>.unmodifiable(entry.value),
+    });
+  });
+});
+
+/// Calculates the report for the selected month.
+final monthlyReportProvider =
+    Provider.autoDispose<AsyncValue<MonthlyReport>>((ref) {
+  final selectedMonth = ref.watch(selectedReportMonthProvider);
+
+  final month = DateTime(
+    selectedMonth.year,
+    selectedMonth.month,
+  );
 
   final transactions = ref.watch(
-    monthTransactionsProvider(month),
+    reportTransactionsByMonthProvider,
   );
 
   final analytics = ref.watch(analyticsServiceProvider);
 
   return transactions.whenData(
-    (items) => analytics.buildMonthlyReport(
+    (grouped) => analytics.buildMonthlyReport(
       month: month,
-      transactions: items,
+      transactions: grouped[month] ?? const <AppTransaction>[],
     ),
   );
 });

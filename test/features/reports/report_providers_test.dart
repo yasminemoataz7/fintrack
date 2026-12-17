@@ -10,6 +10,44 @@ import 'package:fintrack/features/transactions/data/mock_transaction_repository.
 import 'package:fintrack/features/transactions/data/transaction_models.dart';
 import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
 
+/// Waits until the final calculated report is available.
+Future<MonthlyReport> waitForReport(
+  ProviderContainer container, {
+  required DateTime month,
+  bool Function(MonthlyReport)? condition,
+}) async {
+  final completer = Completer<MonthlyReport>();
+
+  final subscription = container.listen(
+    monthlyReportProvider,
+    (previous, next) {
+      if (completer.isCompleted) return;
+
+      next.when(
+        data: (report) {
+          if (report.month == month &&
+              (condition == null || condition(report))) {
+            completer.complete(report);
+          }
+        },
+        loading: () {},
+        error: (error, stackTrace) {
+          completer.completeError(error, stackTrace);
+        },
+      );
+    },
+    fireImmediately: true,
+  );
+
+  try {
+    return await completer.future.timeout(
+      const Duration(seconds: 5),
+    );
+  } finally {
+    subscription.close();
+  }
+}
+
 void main() {
   late MockTransactionRepository repository;
   late ProviderContainer container;
@@ -24,11 +62,19 @@ void main() {
 
     container = ProviderContainer(
       overrides: [
-        transactionRepositoryProvider.overrideWithValue(repository),
+        transactionRepositoryProvider.overrideWithValue(
+          repository,
+        ),
       ],
     );
 
     container.read(selectedReportMonthProvider.notifier).state = december;
+
+    // Keep the report provider alive throughout each test.
+    container.listen(
+      monthlyReportProvider,
+      (previous, next) {},
+    );
   });
 
   tearDown(() {
@@ -37,9 +83,18 @@ void main() {
 
   group('Report providers', () {
     test('calculates a report from mock transactions', () async {
-      final transactions = await container.read(
-        monthTransactionsProvider(december).future,
+      final report = await waitForReport(
+        container,
+        month: december,
       );
+
+      final allTransactions = await repository.list();
+
+      final transactions = allTransactions.where((transaction) {
+        final date = transaction.occurredAt.toLocal();
+
+        return date.year == december.year && date.month == december.month;
+      }).toList();
 
       final expectedIncome = transactions
           .where((t) => t.type == EntryType.income)
@@ -49,28 +104,46 @@ void main() {
           .where((t) => t.type == EntryType.expense)
           .fold<double>(0, (sum, t) => sum + t.amount);
 
-      final report = container.read(monthlyReportProvider).requireValue;
-
       expect(report.month, december);
-      expect(report.totalIncome, closeTo(expectedIncome, 0.001));
-      expect(report.totalExpenses, closeTo(expectedExpenses, 0.001));
+
+      expect(
+        report.totalIncome,
+        closeTo(expectedIncome, 0.001),
+      );
+
+      expect(
+        report.totalExpenses,
+        closeTo(expectedExpenses, 0.001),
+      );
+
       expect(
         report.netIncome,
         closeTo(expectedIncome - expectedExpenses, 0.001),
       );
+
       expect(report.transactionCount, transactions.length);
     });
 
     test('updates report when selected month changes', () async {
-      await container.read(
-        monthTransactionsProvider(december).future,
+      await waitForReport(
+        container,
+        month: december,
       );
 
       container.read(selectedReportMonthProvider.notifier).state = november;
 
-      final transactions = await container.read(
-        monthTransactionsProvider(november).future,
+      final report = await waitForReport(
+        container,
+        month: november,
       );
+
+      final allTransactions = await repository.list();
+
+      final transactions = allTransactions.where((transaction) {
+        final date = transaction.occurredAt.toLocal();
+
+        return date.year == november.year && date.month == november.month;
+      }).toList();
 
       final expectedIncome = transactions
           .where((t) => t.type == EntryType.income)
@@ -80,47 +153,44 @@ void main() {
           .where((t) => t.type == EntryType.expense)
           .fold<double>(0, (sum, t) => sum + t.amount);
 
-      final report = container.read(monthlyReportProvider).requireValue;
-
       expect(report.month, november);
-      expect(report.totalIncome, closeTo(expectedIncome, 0.001));
-      expect(report.totalExpenses, closeTo(expectedExpenses, 0.001));
+
+      expect(
+        report.totalIncome,
+        closeTo(expectedIncome, 0.001),
+      );
+
+      expect(
+        report.totalExpenses,
+        closeTo(expectedExpenses, 0.001),
+      );
+
       expect(
         report.netIncome,
         closeTo(expectedIncome - expectedExpenses, 0.001),
       );
+
       expect(report.transactionCount, transactions.length);
     });
 
     test('updates report when a transaction is added', () async {
-      await container.read(
-        monthTransactionsProvider(december).future,
+      final initialReport = await waitForReport(
+        container,
+        month: december,
       );
-
-      final initialReport = container.read(monthlyReportProvider).requireValue;
-
-      final updatedReport = Completer<MonthlyReport>();
 
       const newExpense = 50.0;
 
       final expectedCount = initialReport.transactionCount + 1;
 
-      final subscription = container.listen(
-        monthlyReportProvider,
-        (previous, next) {
-          final report = next.asData?.value;
-
-          if (report != null &&
-              report.transactionCount == expectedCount &&
-              !updatedReport.isCompleted) {
-            updatedReport.complete(report);
-          }
-        },
+      // Start listening before adding the transaction.
+      final updatedReportFuture = waitForReport(
+        container,
+        month: december,
+        condition: (report) => report.transactionCount == expectedCount,
       );
 
-      addTearDown(subscription.close);
-
-      // Allow the transaction stream to finish subscribing.
+      // Allow the repository stream to finish subscribing.
       await Future<void>.delayed(Duration.zero);
 
       await repository.add(
@@ -134,9 +204,7 @@ void main() {
         ),
       );
 
-      final report = await updatedReport.future.timeout(
-        const Duration(seconds: 5),
-      );
+      final report = await updatedReportFuture;
 
       expect(
         report.totalExpenses,

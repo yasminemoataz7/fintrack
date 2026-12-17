@@ -299,6 +299,11 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String safeToSpendUpcomingBills(String amount) {
+    return 'فواتير جاية: $amount';
+  }
+
+  @override
   String get safeToSpendNoAllowance =>
       'ضيف مصروفك الشهري من البروفايل علشان تعرف تقدر تصرف قد إيه كل يوم.';
 
@@ -1347,6 +1352,162 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reportLastSixMonths => 'آخر ٦ أشهر';
 
   @override
+  String get reportForecastTitle => 'توقع الإنفاق';
+
+  @override
+  String get reportForecastThisMonth => 'هذا الشهر';
+
+  @override
+  String get reportForecastEstimated => 'الإنفاق المتوقع بنهاية الشهر';
+
+  @override
+  String reportForecastSpentSoFar(String amount) {
+    return 'المُنفق حتى الآن: $amount';
+  }
+
+  @override
+  String reportForecastDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count يوم متبقٍ',
+      many: '$count يومًا متبقيًا',
+      few: '$count أيام متبقية',
+      two: 'يومان متبقيان',
+      one: 'يوم واحد متبقٍ',
+      zero: 'آخر يوم في الشهر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportForecastBasis(String amount, int days) {
+    return 'بناءً على متوسط $amount يوميًا خلال آخر $days يوم';
+  }
+
+  @override
+  String reportForecastOverBudget(String amount) {
+    return '$amount فوق الميزانية';
+  }
+
+  @override
+  String reportForecastUnderBudget(String amount) {
+    return '$amount أقل من الميزانية';
+  }
+
+  @override
+  String get reportForecastOnBudget => 'مطابق للميزانية تمامًا';
+
+  @override
+  String reportForecastNotEnoughDays(int count) {
+    return 'لا توجد بيانات كافية بعد. يحتاج التوقع إلى سجل $count أيام على الأقل.';
+  }
+
+  @override
+  String reportForecastNextMonth(String month) {
+    return 'الشهر القادم: $month';
+  }
+
+  @override
+  String reportForecastNextMonthBasis(String months) {
+    return 'متوسط $months';
+  }
+
+  @override
+  String reportForecastNotEnoughMonths(int count) {
+    return 'لا توجد بيانات كافية بعد. يحتاج توقع الشهر القادم إلى سجل $count أشهر كاملة على الأقل.';
+  }
+
+  @override
+  String get reportForecastDisclaimer =>
+      'تقديرات مبنية على إنفاقك السابق، وليست مضمونة.';
+
+  @override
+  String get reportForecastExpectedDaily => 'المتوقع';
+
+  @override
+  String get reportAnomalyTitle => 'أيام إنفاق غير معتاد';
+
+  @override
+  String get reportAnomalyNone => 'لا توجد أيام إنفاق غير معتاد هذا الشهر.';
+
+  @override
+  String reportAnomalyNotEnoughData(int count) {
+    return 'لا توجد بيانات كافية بعد. يتم فحص الأيام بعد توفر سجل $count يومًا.';
+  }
+
+  @override
+  String reportAnomalyTimesUsual(String times, String usual) {
+    return 'حوالي $times× من معدلك اليومي المعتاد $usual';
+  }
+
+  @override
+  String reportAnomalyAboveUsual(String usual) {
+    return 'أكثر من معدلك اليومي المعتاد $usual';
+  }
+
+  @override
+  String reportAnomalyLimit(String limit) {
+    return 'نطاقك المعتاد يصل إلى $limit يوميًا';
+  }
+
+  @override
+  String get reportAnomalyExplanation =>
+      'يُعتبر اليوم غير معتاد عندما يزيد إنفاقه بأكثر من انحرافين معياريين عن متوسط الثلاثين يومًا السابقة. غير المعتاد لا يعني أنه خطأ.';
+
+  @override
+  String get reportAnomalyLegend => 'يوم غير معتاد';
+
+  @override
+  String get reportExportMenu => 'تصدير التقرير';
+
+  @override
+  String get reportExportPdf => 'تصدير PDF';
+
+  @override
+  String get reportExportCsv => 'تصدير CSV';
+
+  @override
+  String get reportExportEmpty => 'لا توجد معاملات لتصديرها هذا الشهر.';
+
+  @override
+  String get reportExportFailed => 'تعذّر إنشاء الملف. حاول مرة أخرى.';
+
+  @override
+  String get reportPdfTitle => 'التقرير الشهري';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'تاريخ الإنشاء $date';
+  }
+
+  @override
+  String get reportPdfSummary => 'الملخص';
+
+  @override
+  String get reportPdfAmount => 'المبلغ';
+
+  @override
+  String get reportPdfShare => 'النسبة';
+
+  @override
+  String get reportPdfCount => 'العدد';
+
+  @override
+  String get reportPdfTransactions => 'المعاملات';
+
+  @override
+  String get reportPdfType => 'النوع';
+
+  @override
+  String get reportPdfUnknownWallet => 'محفظة غير معروفة';
+
+  @override
+  String reportPdfPage(int current, int total) {
+    return 'صفحة $current من $total';
+  }
+
+  @override
   String get receiptAttached => 'صورة الفاتورة مرفقة';
 
   @override
@@ -1357,4 +1518,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get receiptNotSaved => 'المعاملة اتحفظت، بس صورة الفاتورة متحفظتش.';
+
+  @override
+  String notifBillTomorrowTitle(String name) {
+    return '$name ميعادها بكرة';
+  }
+
+  @override
+  String notifBillTodayTitle(String name) {
+    return '$name ميعادها النهارده';
+  }
+
+  @override
+  String notifBillBody(String amount) {
+    return 'جهّز $amount في محفظتك.';
+  }
+
+  @override
+  String get notifBillFallbackName => 'فاتورة';
 }

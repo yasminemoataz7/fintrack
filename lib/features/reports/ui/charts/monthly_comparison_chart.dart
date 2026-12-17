@@ -7,9 +7,9 @@ import 'package:intl/intl.dart';
 
 import '../../../../core/utils/money.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../transactions/logic/transaction_providers.dart';
 import '../../data/report_models.dart';
 import '../../logic/chart_providers.dart';
+import '../../logic/report_providers.dart';
 import 'chart_colors.dart';
 import 'chart_utils.dart';
 
@@ -68,15 +68,7 @@ class MonthlyComparisonChart extends ConsumerWidget {
                     OutlinedButton(
                       key: const Key('comparison-retry'),
                       onPressed: () {
-                        final months = ref.read(
-                          comparisonMonthsProvider,
-                        );
-
-                        for (final month in months) {
-                          ref.invalidate(
-                            monthTransactionsProvider(month),
-                          );
-                        }
+                        ref.invalidate(reportTransactionsProvider);
                       },
                       child: Text(t.tryAgain),
                     ),

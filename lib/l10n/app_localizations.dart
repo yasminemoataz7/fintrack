@@ -620,6 +620,12 @@ abstract class AppLocalizations {
   /// **'You\'re over your allowance by {amount}'**
   String safeToSpendOver(String amount);
 
+  /// No description provided for @safeToSpendUpcomingBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming bills: {amount}'**
+  String safeToSpendUpcomingBills(String amount);
+
   /// No description provided for @safeToSpendNoAllowance.
   ///
   /// In en, this message translates to:
@@ -2426,6 +2432,234 @@ abstract class AppLocalizations {
   /// **'Last 6 months'**
   String get reportLastSixMonths;
 
+  /// No description provided for @reportForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending forecast'**
+  String get reportForecastTitle;
+
+  /// No description provided for @reportForecastThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get reportForecastThisMonth;
+
+  /// No description provided for @reportForecastEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated month-end spending'**
+  String get reportForecastEstimated;
+
+  /// No description provided for @reportForecastSpentSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent so far: {amount}'**
+  String reportForecastSpentSoFar(String amount);
+
+  /// No description provided for @reportForecastDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Last day of the month} =1{1 day left} other{{count} days left}}'**
+  String reportForecastDaysLeft(int count);
+
+  /// No description provided for @reportForecastBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on an average of {amount} a day over the last {days} days'**
+  String reportForecastBasis(String amount, int days);
+
+  /// No description provided for @reportForecastOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} over budget'**
+  String reportForecastOverBudget(String amount);
+
+  /// No description provided for @reportForecastUnderBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} under budget'**
+  String reportForecastUnderBudget(String amount);
+
+  /// No description provided for @reportForecastOnBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly on budget'**
+  String get reportForecastOnBudget;
+
+  /// No description provided for @reportForecastNotEnoughDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet. The forecast needs at least {count} days of history.'**
+  String reportForecastNotEnoughDays(int count);
+
+  /// No description provided for @reportForecastNextMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month: {month}'**
+  String reportForecastNextMonth(String month);
+
+  /// No description provided for @reportForecastNextMonthBasis.
+  ///
+  /// In en, this message translates to:
+  /// **'Average of {months}'**
+  String reportForecastNextMonthBasis(String months);
+
+  /// No description provided for @reportForecastNotEnoughMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet. Next month\'s forecast needs at least {count} full months of history.'**
+  String reportForecastNotEnoughMonths(int count);
+
+  /// No description provided for @reportForecastDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimates from your past spending, not a guarantee.'**
+  String get reportForecastDisclaimer;
+
+  /// No description provided for @reportForecastExpectedDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected'**
+  String get reportForecastExpectedDaily;
+
+  /// No description provided for @reportAnomalyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual spending days'**
+  String get reportAnomalyTitle;
+
+  /// No description provided for @reportAnomalyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No unusual spending days this month.'**
+  String get reportAnomalyNone;
+
+  /// No description provided for @reportAnomalyNotEnoughData.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough data yet. Days are checked once there are {count} days of history.'**
+  String reportAnomalyNotEnoughData(int count);
+
+  /// No description provided for @reportAnomalyTimesUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'About {times}× your usual {usual} a day'**
+  String reportAnomalyTimesUsual(String times, String usual);
+
+  /// No description provided for @reportAnomalyAboveUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'More than your usual {usual} a day'**
+  String reportAnomalyAboveUsual(String usual);
+
+  /// No description provided for @reportAnomalyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Your usual range goes up to {limit} a day'**
+  String reportAnomalyLimit(String limit);
+
+  /// No description provided for @reportAnomalyExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'A day is unusual when its spending is more than 2 standard deviations above your average of the 30 days before it. Unusual doesn\'t mean wrong.'**
+  String get reportAnomalyExplanation;
+
+  /// No description provided for @reportAnomalyLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusual day'**
+  String get reportAnomalyLegend;
+
+  /// No description provided for @reportExportMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Export report'**
+  String get reportExportMenu;
+
+  /// No description provided for @reportExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get reportExportPdf;
+
+  /// No description provided for @reportExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get reportExportCsv;
+
+  /// No description provided for @reportExportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no transactions to export this month.'**
+  String get reportExportEmpty;
+
+  /// No description provided for @reportExportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the file. Please try again.'**
+  String get reportExportFailed;
+
+  /// No description provided for @reportPdfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly report'**
+  String get reportPdfTitle;
+
+  /// No description provided for @reportPdfGenerated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created on {date}'**
+  String reportPdfGenerated(String date);
+
+  /// No description provided for @reportPdfSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get reportPdfSummary;
+
+  /// No description provided for @reportPdfAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get reportPdfAmount;
+
+  /// No description provided for @reportPdfShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get reportPdfShare;
+
+  /// No description provided for @reportPdfCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Count'**
+  String get reportPdfCount;
+
+  /// No description provided for @reportPdfTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get reportPdfTransactions;
+
+  /// No description provided for @reportPdfType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get reportPdfType;
+
+  /// No description provided for @reportPdfUnknownWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown wallet'**
+  String get reportPdfUnknownWallet;
+
+  /// No description provided for @reportPdfPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {current} of {total}'**
+  String reportPdfPage(int current, int total);
+
   /// No description provided for @receiptAttached.
   ///
   /// In en, this message translates to:
@@ -2449,6 +2683,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved, but the receipt photo could not be kept.'**
   String get receiptNotSaved;
+
+  /// No description provided for @notifBillTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due tomorrow'**
+  String notifBillTomorrowTitle(String name);
+
+  /// No description provided for @notifBillTodayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due today'**
+  String notifBillTodayTitle(String name);
+
+  /// No description provided for @notifBillBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Have {amount} ready in your wallet.'**
+  String notifBillBody(String amount);
+
+  /// No description provided for @notifBillFallbackName.
+  ///
+  /// In en, this message translates to:
+  /// **'A bill'**
+  String get notifBillFallbackName;
 }
 
 class _AppLocalizationsDelegate

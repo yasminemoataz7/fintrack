@@ -1,4 +1,5 @@
 import 'package:fintrack/features/goals/data/goal_models.dart';
+import 'package:fintrack/core/router/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -10,6 +11,39 @@ Future<void> fillGoal(WidgetTester tester, {required String name, required Strin
 }
 
 void main() {
+  group('phone landscape 800×360', () {
+    const size = Size(800, 360);
+
+    Future<void> scrollToEnd(WidgetTester tester) async {
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -3000));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+
+    for (final locale in const [Locale('en'), Locale('ar')]) {
+      testWidgets('list and goal sheet fit ($locale)', (tester) async {
+        await pumpGoals(tester, logicalSize: size, locale: locale);
+        await scrollToEnd(tester);
+        await tester.tap(byKey('goals-fab'));
+        await tester.pumpAndSettle();
+        expect(byKey('goal-save'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('goal detail fits ($locale)', (tester) async {
+        await pumpGoalDetail(tester, 'g-laptop', logicalSize: size, locale: locale);
+        await scrollToEnd(tester);
+      });
+
+      testWidgets('add contribution fits ($locale)', (tester) async {
+        await pumpGoals(tester,
+            logicalSize: size, locale: locale, at: Routes.addContribution('g-fund'));
+        expect(byKey('contribution-amount'), findsOneWidget);
+        await scrollToEnd(tester);
+      });
+    }
+  });
+
   group('normal state', () {
     testWidgets('shows every goal with saved, deadline and status', (tester) async {
       await pumpGoals(tester);

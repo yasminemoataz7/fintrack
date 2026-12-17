@@ -268,7 +268,7 @@ void main() {
         );
 
         expect(
-          repository.watchesForMonth(currentMonth),
+          repository.watches,
           1,
         );
 
@@ -276,7 +276,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(
-          repository.watchesForMonth(currentMonth),
+          repository.watches,
           2,
         );
 

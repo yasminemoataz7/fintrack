@@ -1,0 +1,32 @@
+# Decision log
+
+One row per decision. The owner fills in the last two columns and sends the file back. A decision with no reason is not finished: the reason is the defense answer.
+
+| ID | Decision | Owner | Options | Recommended | Chosen | Reason |
+| --- | --- | --- | --- | --- | --- | --- |
+| M1-D1 | Wallet balance conflicts | M1 (with M2) | derive / recompute after sync / document | derive | | |
+| M1-D2 | Local database shape | M1 | keep JSON table / typed transactions table | keep | | |
+| M1-D3 | `USE_MOCKS` default in `.env.example` | M1 | true / false | true | | |
+| M1-D4 | Flutter version | M1 | keep 3.38.7 / upgrade | keep | | |
+| M1-D5 | Riverpod version | M1 | stay 2.6.1 / go to 3.0 | stay | | |
+| M1-D6 | Debug screens | M1 | debug-only routes / delete | debug-only | | |
+| M1-D7 | `mocktail` | M1 | remove / use | remove | | |
+| M1-D8 | Generated l10n files | M1 + M4 | untrack / `eol=lf` | `eol=lf` | | |
+| M2-D2 | Transaction details screen | M2 | build / change plan | change plan | | |
+| M2-D3 | View saved receipt | M2 | signed URL / stored only | follows D2 | | |
+| M2-D4 | Landscape: home, wallets | M2 | build / record | record | | |
+| M3-D1 | Theme font | M3 | add Poppins / remove | remove | | |
+| M3-D2 | Local or push notifications | M3 | local / push | local | | |
+| M3-D3 | Figma claim | M3 | link / delete | | | |
+| M3-D4 | Landscape: budgets, goals | M3 | build / record | record | | |
+| M3-D5 | "Upcoming" recurring rules in safe-to-spend | M3 (with M2) | write down paused / overdue handling | | | |
+| M4-D1 | Groups without internet | M4 | online-only with message / local read copy | online-only | | |
+| M4-D2 | Generated l10n files | M4 + M1 | untrack / `eol=lf` | `eol=lf` | | |
+| M4-D3 | Landscape: groups, profile | M4 | build / record | record | | |
+| M4-D4 | Where the course comparison goes | M4 | report only / report + manual | | | |
+| M5-D1 | `csv` package | M5 | hand-written / add package | hand-written | | |
+| M5-D2 | Forecast name | M5 | statistical forecasting / AI feature | statistical | | |
+| M5-D3 | `selectedReportMonthProvider` | M5 | `StateProvider` / `Notifier` | keep | | |
+| M5-D4 | Landscape: reports | M5 | build / record | record | | |
+
+Rules: M1-D5 and M1-D1 change other members' work, so M1 announces the choice to the team before anyone edits. Every "record" choice means one sentence in the report: portrait use intended, checked for overflow at 800x360 and at 320 px with 160% text.

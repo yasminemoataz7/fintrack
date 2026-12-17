@@ -301,6 +301,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String safeToSpendUpcomingBills(String amount) {
+    return 'Upcoming bills: $amount';
+  }
+
+  @override
   String get safeToSpendNoAllowance =>
       'Add your allowance in Profile to see how much you can spend each day.';
 
@@ -1353,6 +1358,161 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportLastSixMonths => 'Last 6 months';
 
   @override
+  String get reportForecastTitle => 'Spending forecast';
+
+  @override
+  String get reportForecastThisMonth => 'This month';
+
+  @override
+  String get reportForecastEstimated => 'Estimated month-end spending';
+
+  @override
+  String reportForecastSpentSoFar(String amount) {
+    return 'Spent so far: $amount';
+  }
+
+  @override
+  String reportForecastDaysLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days left',
+      one: '1 day left',
+      zero: 'Last day of the month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reportForecastBasis(String amount, int days) {
+    return 'Based on an average of $amount a day over the last $days days';
+  }
+
+  @override
+  String reportForecastOverBudget(String amount) {
+    return '$amount over budget';
+  }
+
+  @override
+  String reportForecastUnderBudget(String amount) {
+    return '$amount under budget';
+  }
+
+  @override
+  String get reportForecastOnBudget => 'Exactly on budget';
+
+  @override
+  String reportForecastNotEnoughDays(int count) {
+    return 'Not enough data yet. The forecast needs at least $count days of history.';
+  }
+
+  @override
+  String reportForecastNextMonth(String month) {
+    return 'Next month: $month';
+  }
+
+  @override
+  String reportForecastNextMonthBasis(String months) {
+    return 'Average of $months';
+  }
+
+  @override
+  String reportForecastNotEnoughMonths(int count) {
+    return 'Not enough data yet. Next month\'s forecast needs at least $count full months of history.';
+  }
+
+  @override
+  String get reportForecastDisclaimer =>
+      'Estimates from your past spending, not a guarantee.';
+
+  @override
+  String get reportForecastExpectedDaily => 'Expected';
+
+  @override
+  String get reportAnomalyTitle => 'Unusual spending days';
+
+  @override
+  String get reportAnomalyNone => 'No unusual spending days this month.';
+
+  @override
+  String reportAnomalyNotEnoughData(int count) {
+    return 'Not enough data yet. Days are checked once there are $count days of history.';
+  }
+
+  @override
+  String reportAnomalyTimesUsual(String times, String usual) {
+    return 'About $times× your usual $usual a day';
+  }
+
+  @override
+  String reportAnomalyAboveUsual(String usual) {
+    return 'More than your usual $usual a day';
+  }
+
+  @override
+  String reportAnomalyLimit(String limit) {
+    return 'Your usual range goes up to $limit a day';
+  }
+
+  @override
+  String get reportAnomalyExplanation =>
+      'A day is unusual when its spending is more than 2 standard deviations above your average of the 30 days before it. Unusual doesn\'t mean wrong.';
+
+  @override
+  String get reportAnomalyLegend => 'Unusual day';
+
+  @override
+  String get reportExportMenu => 'Export report';
+
+  @override
+  String get reportExportPdf => 'Export PDF';
+
+  @override
+  String get reportExportCsv => 'Export CSV';
+
+  @override
+  String get reportExportEmpty =>
+      'There are no transactions to export this month.';
+
+  @override
+  String get reportExportFailed =>
+      'Couldn\'t create the file. Please try again.';
+
+  @override
+  String get reportPdfTitle => 'Monthly report';
+
+  @override
+  String reportPdfGenerated(String date) {
+    return 'Created on $date';
+  }
+
+  @override
+  String get reportPdfSummary => 'Summary';
+
+  @override
+  String get reportPdfAmount => 'Amount';
+
+  @override
+  String get reportPdfShare => 'Share';
+
+  @override
+  String get reportPdfCount => 'Count';
+
+  @override
+  String get reportPdfTransactions => 'Transactions';
+
+  @override
+  String get reportPdfType => 'Type';
+
+  @override
+  String get reportPdfUnknownWallet => 'Unknown wallet';
+
+  @override
+  String reportPdfPage(int current, int total) {
+    return 'Page $current of $total';
+  }
+
+  @override
   String get receiptAttached => 'Receipt photo attached';
 
   @override
@@ -1364,4 +1524,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get receiptNotSaved =>
       'Saved, but the receipt photo could not be kept.';
+
+  @override
+  String notifBillTomorrowTitle(String name) {
+    return '$name is due tomorrow';
+  }
+
+  @override
+  String notifBillTodayTitle(String name) {
+    return '$name is due today';
+  }
+
+  @override
+  String notifBillBody(String amount) {
+    return 'Have $amount ready in your wallet.';
+  }
+
+  @override
+  String get notifBillFallbackName => 'A bill';
 }

@@ -156,6 +156,14 @@
       }
     }
   },
+  "safeToSpendUpcomingBills": "Upcoming bills: {amount}",
+  "@safeToSpendUpcomingBills": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "safeToSpendNoAllowance": "Add your allowance in Profile to see how much you can spend each day.",
   "budgetsAttention": "{count, plural, =1{1 budget needs attention} other{{count} budgets need attention}}",
   "@budgetsAttention": {
@@ -823,8 +831,185 @@
   "reportNoChartData": "No data to display",
   "reportChartDay": "Day",
   "reportLastSixMonths": "Last 6 months",
+  "reportForecastTitle": "Spending forecast",
+  "reportForecastThisMonth": "This month",
+  "reportForecastEstimated": "Estimated month-end spending",
+  "reportForecastSpentSoFar": "Spent so far: {amount}",
+  "@reportForecastSpentSoFar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastDaysLeft": "{count, plural, =0{Last day of the month} =1{1 day left} other{{count} days left}}",
+  "@reportForecastDaysLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportForecastBasis": "Based on an average of {amount} a day over the last {days} days",
+  "@reportForecastBasis": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "reportForecastOverBudget": "{amount} over budget",
+  "@reportForecastOverBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastUnderBudget": "{amount} under budget",
+  "@reportForecastUnderBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastOnBudget": "Exactly on budget",
+  "reportForecastNotEnoughDays": "Not enough data yet. The forecast needs at least {count} days of history.",
+  "@reportForecastNotEnoughDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportForecastNextMonth": "Next month: {month}",
+  "@reportForecastNextMonth": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastNextMonthBasis": "Average of {months}",
+  "@reportForecastNextMonthBasis": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "reportForecastNotEnoughMonths": "Not enough data yet. Next month's forecast needs at least {count} full months of history.",
+  "@reportForecastNotEnoughMonths": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportForecastDisclaimer": "Estimates from your past spending, not a guarantee.",
+  "reportForecastExpectedDaily": "Expected",
+  "reportAnomalyTitle": "Unusual spending days",
+  "reportAnomalyNone": "No unusual spending days this month.",
+  "reportAnomalyNotEnoughData": "Not enough data yet. Days are checked once there are {count} days of history.",
+  "@reportAnomalyNotEnoughData": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportAnomalyTimesUsual": "About {times}× your usual {usual} a day",
+  "@reportAnomalyTimesUsual": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      },
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAnomalyAboveUsual": "More than your usual {usual} a day",
+  "@reportAnomalyAboveUsual": {
+    "placeholders": {
+      "usual": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAnomalyLimit": "Your usual range goes up to {limit} a day",
+  "@reportAnomalyLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAnomalyExplanation": "A day is unusual when its spending is more than 2 standard deviations above your average of the 30 days before it. Unusual doesn't mean wrong.",
+  "reportAnomalyLegend": "Unusual day",
+  "reportExportMenu": "Export report",
+  "reportExportPdf": "Export PDF",
+  "reportExportCsv": "Export CSV",
+  "reportExportEmpty": "There are no transactions to export this month.",
+  "reportExportFailed": "Couldn't create the file. Please try again.",
+  "reportPdfTitle": "Monthly report",
+  "reportPdfGenerated": "Created on {date}",
+  "@reportPdfGenerated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "reportPdfSummary": "Summary",
+  "reportPdfAmount": "Amount",
+  "reportPdfShare": "Share",
+  "reportPdfCount": "Count",
+  "reportPdfTransactions": "Transactions",
+  "reportPdfType": "Type",
+  "reportPdfUnknownWallet": "Unknown wallet",
+  "reportPdfPage": "Page {current} of {total}",
+  "@reportPdfPage": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "receiptAttached": "Receipt photo attached",
   "removeReceiptPhoto": "Remove photo",
   "receiptSaved": "Receipt photo saved",
-  "receiptNotSaved": "Saved, but the receipt photo could not be kept."
+  "receiptNotSaved": "Saved, but the receipt photo could not be kept.",
+  "notifBillTomorrowTitle": "{name} is due tomorrow",
+  "@notifBillTomorrowTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBillTodayTitle": "{name} is due today",
+  "@notifBillTodayTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBillBody": "Have {amount} ready in your wallet.",
+  "@notifBillBody": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notifBillFallbackName": "A bill"
 }

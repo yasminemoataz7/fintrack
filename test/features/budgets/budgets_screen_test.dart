@@ -1,6 +1,11 @@
 import 'package:fintrack/features/budgets/data/income_allocation_models.dart';
 import 'package:fintrack/features/budgets/data/mock_budget_repository.dart';
 import 'package:fintrack/features/budgets/data/mock_income_allocation_repository.dart';
+import 'package:fintrack/features/auth/data/auth_models.dart';
+import 'package:fintrack/features/auth/data/mock_auth_service.dart';
+import 'package:fintrack/features/categories/data/category_models.dart';
+import 'package:fintrack/features/recurring/data/recurring_models.dart';
+import 'package:fintrack/features/recurring/data/recurring_rule_repository.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -23,7 +28,104 @@ Future<void> decideTutoring(WidgetTester tester, String option) async {
   await tester.pumpAndSettle();
 }
 
+/// Spending is 2830 of [allowance].
+class _AllowanceProfiles extends MockProfileRepository {
+  _AllowanceProfiles(this.allowance);
+  final double allowance;
+
+  @override
+  Future<Profile?> getMyProfile() async => Profile(
+      id: MockAuthService.demoUser.id,
+      onboardingDone: true,
+      monthlyAllowance: allowance,
+      allowanceDay: 1);
+}
+
+/// One monthly expense due on Dec 28, before the allowance on Jan 1.
+Future<MockRecurringRuleRepository> billOf(double amount) async {
+  final repo = MockRecurringRuleRepository(seed: false);
+  await repo.save(RecurringRule(
+    id: '',
+    walletId: 'w-bank',
+    type: EntryType.expense,
+    amount: amount,
+    frequency: RecurringFrequency.monthly,
+    nextRunAt: DateTime(2026, 12, 28, 12),
+  ));
+  return repo;
+}
+
 void main() {
+  group('upcoming bills on the card', () {
+    final bills = find.byKey(const Key('safe-to-spend-bills'));
+
+    testWidgets('no bills → no line', (tester) async {
+      await pumpScreen(tester);
+      expect(bills, findsNothing);
+    });
+
+    testWidgets('shows the total and lowers the daily amount', (tester) async {
+      await pumpScreen(tester, recurring: await billOf(100));
+      expect(find.text('Upcoming bills: EGP 100.00'), findsOneWidget);
+      expect(safeAmount(tester), 'EGP 10.00'); // (170 − 100) / 7
+    });
+
+    testWidgets('bills bigger than what is left are not called overspending', (tester) async {
+      await pumpScreen(tester, recurring: await billOf(500));
+      expect(safeAmount(tester), 'EGP 0.00');
+      expect(find.text('7 days until your allowance'), findsOneWidget);
+      expect(find.textContaining('over your allowance'), findsNothing);
+    });
+
+    testWidgets('real overspending warns, without counting the bills in it', (tester) async {
+      await pumpScreen(tester,
+          profiles: _AllowanceProfiles(2000), recurring: await billOf(500));
+      expect(find.text("You're over your allowance by EGP 830.00"), findsOneWidget);
+      expect(find.text('Upcoming bills: EGP 500.00'), findsOneWidget);
+    });
+
+    testWidgets('Arabic', (tester) async {
+      await pumpScreen(tester, recurring: await billOf(100), locale: const Locale('ar'));
+      expect(bills, findsOneWidget);
+    });
+  });
+
+  group('phone landscape 800×360', () {
+    for (final locale in const [Locale('en'), Locale('ar')]) {
+      testWidgets('overview, detail and sheets fit ($locale)', (tester) async {
+        const size = Size(800, 360);
+        final list = find.byType(Scrollable).first;
+        await pumpScreen(tester,
+            logicalSize: size, locale: locale, recurring: await billOf(100));
+        await tester.scrollUntilVisible(tile('b-overall'), 100, scrollable: list);
+        await tester.ensureVisible(tile('b-overall'));
+        await tester.pumpAndSettle();
+        await tester.tap(tile('b-overall'));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('budget-limit')), findsOneWidget);
+        await tester.tapAt(const Offset(5, 5)); // closes the sheet
+        await tester.pumpAndSettle();
+
+        await tester.scrollUntilVisible(tutoring, -100, scrollable: list);
+        await tester.ensureVisible(tutoring);
+        await tester.pumpAndSettle();
+        await tester.tap(tutoring);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('income-use')), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+
+      testWidgets('budget detail fits ($locale)', (tester) async {
+        await pumpScreen(tester,
+            location: '/budgets/b-groceries', logicalSize: const Size(800, 360), locale: locale);
+        expect(find.byKey(const Key('budget-detail-summary')), findsOneWidget);
+        await tester.drag(find.byType(Scrollable).first, const Offset(0, -2000));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+
   group('normal state', () {
     testWidgets('shows safe-to-spend, alerts and every budget', (tester) async {
       await pumpScreen(tester);

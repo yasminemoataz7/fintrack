@@ -14,9 +14,19 @@ class DailySpendingChart extends StatelessWidget {
   const DailySpendingChart({
     super.key,
     required this.report,
+    this.expectedDailyRate,
+    this.unusualDays = const {},
   });
 
   final MonthlyReport report;
+
+  /// Days of the month (1–31) flagged as unusual spending; drawn as larger
+  /// red dots.
+  final Set<int> unusualDays;
+
+  /// Expected spending per day for the rest of the month (EGP), from the
+  /// spending forecast. When set, a dashed line shows it after today.
+  final double? expectedDailyRate;
 
   @override
   Widget build(BuildContext context) {
@@ -53,11 +63,24 @@ class DailySpendingChart extends StatelessWidget {
       ),
     );
 
-    final interval = calculateChartInterval(highestAmount);
+    final daysInMonth = report.dailySpending.length;
+
+    final lastActualDay =
+        dailySpending.isEmpty ? 1 : dailySpending.last.date.day;
+
+    final rate = expectedDailyRate;
+
+    final showExpected =
+        rate != null && hasSpending && lastActualDay < daysInMonth;
+
+    final highestShown =
+        showExpected ? math.max(highestAmount, rate) : highestAmount;
+
+    final interval = calculateChartInterval(highestShown);
 
     final maxY = math.max(
       interval,
-      (highestAmount / interval).ceil() * interval,
+      (highestShown / interval).ceil() * interval,
     );
 
     final spots = dailySpending.map((item) {
@@ -67,7 +90,16 @@ class DailySpendingChart extends StatelessWidget {
       );
     }).toList();
 
-    final lastDay = dailySpending.isEmpty ? 1 : dailySpending.last.date.day;
+    final lastDay = showExpected ? daysInMonth : lastActualDay;
+
+    final expectedColor = theme.colorScheme.onSurfaceVariant;
+
+    final expectedSpots = showExpected
+        ? [
+            for (var day = lastActualDay; day <= daysInMonth; day++)
+              FlSpot(day.toDouble(), rate),
+          ]
+        : const <FlSpot>[];
 
     final maxX = math.max(2, lastDay).toDouble();
 
@@ -195,9 +227,14 @@ class DailySpendingChart extends StatelessWidget {
                             return spot.y > 0;
                           },
                           getDotPainter: (spot, percent, barData, index) {
+                            final unusual =
+                                unusualDays.contains(spot.x.toInt());
+
                             return FlDotCirclePainter(
-                              radius: 3,
-                              color: chartColor,
+                              radius: unusual ? 5 : 3,
+                              color: unusual
+                                  ? ReportChartColors.expense
+                                  : chartColor,
                               strokeWidth: 1.5,
                               strokeColor: theme.colorScheme.surface,
                             );
@@ -210,6 +247,15 @@ class DailySpendingChart extends StatelessWidget {
                           ),
                         ),
                       ),
+                      if (showExpected)
+                        LineChartBarData(
+                          spots: expectedSpots,
+                          isCurved: false,
+                          color: expectedColor,
+                          barWidth: 2,
+                          dashArray: [6, 4],
+                          dotData: const FlDotData(show: false),
+                        ),
                     ],
                     lineTouchData: LineTouchData(
                       enabled: true,
@@ -231,9 +277,13 @@ class DailySpendingChart extends StatelessWidget {
                             final dateLabel =
                                 DateFormat.MMMd(locale).format(date);
 
+                            final prefix = spot.barIndex == 1
+                                ? '${t.reportForecastExpectedDaily}: '
+                                : '';
+
                             return LineTooltipItem(
                               '$dateLabel\n'
-                              '${formatEgp(spot.y, locale: locale)}',
+                              '$prefix${formatEgp(spot.y, locale: locale)}',
                               TextStyle(
                                 color: theme.colorScheme.onInverseSurface,
                                 fontWeight: FontWeight.w600,
@@ -251,6 +301,37 @@ class DailySpendingChart extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
+              if (showExpected)
+                Row(
+                  key: const Key('daily-chart-expected-legend'),
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(width: 16, height: 3, color: chartColor),
+                    const SizedBox(width: 6),
+                    Text(t.reportDailySpending, style: axisStyle),
+                    const SizedBox(width: 16),
+                    Container(width: 16, height: 2, color: expectedColor),
+                    const SizedBox(width: 6),
+                    Text(t.reportForecastExpectedDaily, style: axisStyle),
+                  ],
+                ),
+              if (unusualDays.isNotEmpty)
+                Row(
+                  key: const Key('daily-chart-anomaly-legend'),
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: const BoxDecoration(
+                        color: ReportChartColors.expense,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(t.reportAnomalyLegend, style: axisStyle),
+                  ],
+                ),
               Text(
                 t.reportChartDay,
                 textAlign: TextAlign.center,

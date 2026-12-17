@@ -48,7 +48,7 @@ class SecondaryButton extends StatelessWidget {
         backgroundColor: isDark ? AppColors.darkSurface : AppColors.surfaceGrey,
         foregroundColor: isDark ? Colors.white : AppColors.ink,
         textStyle: const TextStyle(
-          fontFamily: AppTheme.fontFamily,
+          fontFamilyFallback: AppTheme.fontFamilyFallback,
           fontSize: 13,
           fontWeight: FontWeight.w400,
         ),

@@ -32,6 +32,11 @@ dependencies:
   image_picker: ^1.2.3
   fl_chart: 1.2.0
   path_provider: ^2.1.6
+  pdf: ^3.12.0
+  share_plus: ^13.3.1
+  # Used by pdf. image 4.11.0 calls archive APIs newer than the archive
+  # versions pdf allows (<4.1.0) and fails to compile, so stay below it.
+  image: ">=4.5.0 <4.11.0"
 
   # Added later by their owners (see README):
   #   drift / sqlite3_flutter_libs  – M1, week 4 (offline DB)
@@ -54,21 +59,14 @@ flutter:
   assets:
     - .env
     - assets/illustrations/
+    # Noto Naskh Arabic (SIL OFL 1.1), used by the Reports PDF export (M5).
+    - assets/fonts/NotoNaskhArabic-Regular.ttf
+    - assets/fonts/NotoNaskhArabic-Bold.ttf
 
-  # Poppins font (matches the design). To enable:
-  # 1. Download Poppins from fonts.google.com
-  # 2. Copy Poppins-Regular.ttf, Poppins-Medium.ttf, Poppins-SemiBold.ttf,
-  #    Poppins-Bold.ttf and Poppins-ExtraBold.ttf into assets/fonts/
-  # 3. Remove the # from the lines below, then run: flutter pub get
-  # fonts:
-  #   - family: Poppins
-  #     fonts:
-  #       - asset: assets/fonts/Poppins-Regular.ttf
-  #       - asset: assets/fonts/Poppins-Medium.ttf
-  #         weight: 500
-  #       - asset: assets/fonts/Poppins-SemiBold.ttf
-  #         weight: 600
-  #       - asset: assets/fonts/Poppins-Bold.ttf
-  #         weight: 700
-  #       - asset: assets/fonts/Poppins-ExtraBold.ttf
-  #         weight: 800
+  # Arabic fallback font of the app theme.
+  fonts:
+    - family: NotoNaskhArabic
+      fonts:
+        - asset: assets/fonts/NotoNaskhArabic-Regular.ttf
+        - asset: assets/fonts/NotoNaskhArabic-Bold.ttf
+          weight: 700
