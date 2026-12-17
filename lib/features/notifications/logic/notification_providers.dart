@@ -9,6 +9,9 @@ import '../../../core/settings/settings_providers.dart';
 import '../../auth/logic/auth_providers.dart';
 import '../../budgets/data/budget_models.dart';
 import '../../budgets/logic/budget_providers.dart';
+import '../../categories/data/category_models.dart';
+import '../../categories/logic/category_providers.dart';
+import '../../recurring/logic/recurring_providers.dart';
 import '../data/notification_service.dart';
 import '../data/notification_settings.dart';
 import '../data/notification_settings_repository.dart';
@@ -101,8 +104,33 @@ final budgetAlertWatcherProvider = Provider<void>((ref) {
   unawaited(dispatcher.sendBudgetNotices(overview, settings));
 });
 
-/// Watched once by the app so the two jobs above keep running.
+/// Keeps the scheduled bill reminders in step with the switch and M2's
+/// recurring rules (re-planned whenever a rule is added, edited, paused,
+/// deleted or moved on to its next date).
+final billReminderSyncProvider = Provider<void>((ref) {
+  final settings = ref.watch(notificationSettingsProvider).valueOrNull;
+  final dispatcher = ref.watch(notificationDispatcherProvider);
+  if (settings == null || dispatcher == null) return;
+  final now = ref.watch(budgetClockProvider)();
+  if (!settings.billReminders) {
+    // Switch off: nothing to read, just clear what was scheduled.
+    unawaited(dispatcher.syncBillReminders(settings, const [], const {}, now));
+    return;
+  }
+  final rules = ref.watch(recurringRulesProvider).valueOrNull;
+  if (rules == null) return; // still loading: keep what's scheduled for now
+  final categories = ref.watch(categoriesProvider(EntryType.expense)).valueOrNull ?? const [];
+  unawaited(dispatcher.syncBillReminders(
+    settings,
+    rules,
+    {for (final c in categories) c.id: c},
+    now,
+  ));
+});
+
+/// Watched once by the app so the jobs above keep running.
 final notificationCoordinatorProvider = Provider<void>((ref) {
   ref.watch(allowanceReminderSyncProvider);
+  ref.watch(billReminderSyncProvider);
   ref.watch(budgetAlertWatcherProvider);
 });

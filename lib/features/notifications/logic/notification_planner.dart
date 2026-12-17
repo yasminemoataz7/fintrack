@@ -2,6 +2,9 @@
 // they are easy to unit-test.
 import '../../auth/logic/allowance_dates.dart';
 import '../../budgets/logic/budget_calculator.dart';
+import '../../categories/data/category_models.dart';
+import '../../recurring/data/recurring_models.dart';
+import '../../recurring/logic/recurring_schedule.dart';
 import '../data/notification_settings.dart';
 
 /// The hour (device time) the allowance reminder arrives.
@@ -11,9 +14,22 @@ const allowanceReminderHour = 9;
 /// time the app opens, so this only has to cover a long gap between opens.
 const allowanceRemindersAhead = 6;
 
-/// Notification ids: allowance reminders use 1000…1005; budget alerts get a
-/// number from [budgetNoticeId] (always ≥ [_budgetIdBase]), so they never clash.
+/// The hour (device time) bill reminders arrive.
+const billReminderHour = 9;
+
+/// How far ahead bill reminders are planned. Like the allowance reminders they
+/// are re-planned every time the app opens or a recurring rule changes.
+const billReminderHorizon = Duration(days: 60);
+
+/// At most this many bill reminders are scheduled at once (iOS keeps only 64
+/// pending notifications per app; the allowance reminders need some too).
+const billRemindersMax = 30;
+
+/// Notification ids: allowance reminders use 1000…1005; bill reminders use
+/// 2000…2029; budget alerts get a number from [budgetNoticeId] (always ≥
+/// [_budgetIdBase]), so they never clash.
 const allowanceReminderIdBase = 1000;
+const billReminderIdBase = 2000;
 const _budgetIdBase = 100000;
 
 enum BudgetAlertLevel { warning, exceeded }
@@ -80,4 +96,71 @@ List<DateTime> allowanceReminderTimes({
     from = DateTime(d.year, d.month, d.day);
   }
   return times;
+}
+
+/// One bill reminder that should be scheduled.
+class BillReminder {
+  const BillReminder({required this.rule, required this.dueDate, required this.at});
+
+  /// The recurring rule (M2) the bill comes from.
+  final RecurringRule rule;
+
+  /// The day the bill is due (midday, like M2's dates).
+  final DateTime dueDate;
+
+  /// When the reminder arrives: the day before at [billReminderHour], or the
+  /// due day itself if that has already passed.
+  final DateTime at;
+
+  /// true = "due today", false = "due tomorrow".
+  bool get onDueDay =>
+      at.year == dueDate.year && at.month == dueDate.month && at.day == dueDate.day;
+
+  @override
+  bool operator ==(Object other) =>
+      other is BillReminder && other.rule.id == rule.id && other.dueDate == dueDate && other.at == at;
+
+  @override
+  int get hashCode => Object.hash(rule.id, dueDate, at);
+
+  @override
+  String toString() => 'BillReminder(${rule.id}, due $dueDate, at $at)';
+}
+
+/// Which recurring rules count as bills: active expenses. Daily rules are
+/// left out, because a reminder every single day would just be noise.
+bool isBill(RecurringRule r) =>
+    r.isActive && r.type == EntryType.expense && r.frequency != RecurringFrequency.daily;
+
+/// The bill reminders to schedule, soonest first: one for every due date of
+/// every bill within [billReminderHorizon] of [now], at most [max].
+///
+/// Each reminder comes the day before at [billReminderHour]. If that moment
+/// has already passed but the due day's [billReminderHour] hasn't, it comes on
+/// the due day instead. Due dates already in the past (a bill M2 couldn't pay
+/// yet) get no reminder.
+List<BillReminder> billReminderTimes({
+  required DateTime now,
+  required Iterable<RecurringRule> rules,
+  int max = billRemindersMax,
+}) {
+  final until = now.add(billReminderHorizon);
+  final out = <BillReminder>[];
+  for (final rule in rules.where(isBill)) {
+    // M2 keeps no "day of month" column; this rule's next date is the best guess.
+    final anchor = anchorDay(rule, const []);
+    var due = rule.nextRunAt;
+    while (!due.isAfter(until)) {
+      final dayBefore = DateTime(due.year, due.month, due.day - 1, billReminderHour);
+      final onDay = DateTime(due.year, due.month, due.day, billReminderHour);
+      final at = dayBefore.isAfter(now) ? dayBefore : (onDay.isAfter(now) ? onDay : null);
+      if (at != null) out.add(BillReminder(rule: rule, dueDate: due, at: at));
+      due = nextOccurrence(due, rule.frequency, anchor);
+    }
+  }
+  out.sort((a, b) {
+    final byTime = a.at.compareTo(b.at);
+    return byTime != 0 ? byTime : a.rule.id.compareTo(b.rule.id);
+  });
+  return out.length > max ? out.sublist(0, max) : out;
 }

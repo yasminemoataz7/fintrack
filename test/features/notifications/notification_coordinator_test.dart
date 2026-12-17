@@ -6,8 +6,12 @@ import 'package:fintrack/features/notifications/data/notification_settings.dart'
 import 'package:fintrack/features/notifications/data/notification_settings_repository.dart';
 import 'package:fintrack/features/notifications/logic/notification_planner.dart';
 import 'package:fintrack/features/notifications/logic/notification_providers.dart';
+import 'package:fintrack/features/recurring/data/recurring_models.dart';
+import 'package:fintrack/features/recurring/data/recurring_rule_repository.dart';
+import 'package:fintrack/features/recurring/logic/recurring_providers.dart';
 import 'package:fintrack/features/transactions/data/mock_transaction_repository.dart';
 import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
+import 'package:fintrack/features/categories/data/category_models.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,11 +22,15 @@ import 'notification_test_app.dart' show now;
 void main() {
   late InMemoryNotificationService service;
   late MockNotificationSettingsRepository repo;
+  late MockRecurringRuleRepository rules;
   late ProviderContainer container;
 
   setUp(() {
     service = InMemoryNotificationService();
     repo = MockNotificationSettingsRepository();
+    // Mock bills: Rent share EGP 2,000 due Jan 5, Vodafone recharge EGP 150
+    // due Jan 15, both monthly.
+    rules = MockRecurringRuleRepository(now: now);
     container = ProviderContainer(overrides: [
       useMocksProvider.overrideWithValue(true),
       budgetClockProvider.overrideWithValue(() => now),
@@ -30,6 +38,7 @@ void main() {
       budgetRepositoryProvider.overrideWithValue(MockBudgetRepository(now: now)),
       notificationSettingsRepositoryProvider.overrideWith((ref) async => repo),
       notificationServiceProvider.overrideWithValue(service),
+      recurringRuleRepositoryProvider.overrideWithValue(rules),
     ]);
     addTearDown(container.dispose);
   });
@@ -93,14 +102,72 @@ void main() {
     expect(service.scheduled, hasLength(allowanceRemindersAhead));
   });
 
-  test('bill reminders: the switch is stored, nothing is scheduled yet (needs M2 recurring rules)',
-      () async {
-    await start();
-    await container.read(notificationSettingsProvider.notifier)
-        .toggle(NotificationToggle.billReminders, true);
-    await settle();
-    expect((await repo.load()).billReminders, isTrue);
-    expect(service.shown, isEmpty);
-    expect(service.scheduled, isEmpty);
+  group('bill reminders (from M2 recurring rules)', () {
+    Future<void> turnOn() async {
+      await container.read(notificationSettingsProvider.notifier)
+          .toggle(NotificationToggle.billReminders, true);
+      await settle();
+    }
+
+    Iterable<SentNotification> bills() => service.scheduled.entries
+        .where((e) => e.key >= billReminderIdBase && e.key < billReminderIdBase + billRemindersMax)
+        .map((e) => e.value);
+
+    test('the switch schedules a reminder the day before each bill in the next 60 days', () async {
+      await start();
+      await turnOn();
+      expect((await repo.load()).billReminders, isTrue);
+      expect(service.shown, isEmpty);
+      // Rent Jan 5 + Feb 5, Vodafone Jan 15 + Feb 15.
+      expect(bills().map((n) => n.at), [
+        DateTime(2027, 1, 4, 9),
+        DateTime(2027, 1, 14, 9),
+        DateTime(2027, 2, 4, 9),
+        DateTime(2027, 2, 14, 9),
+      ]);
+      final first = service.scheduled[billReminderIdBase]!;
+      expect(first.title, 'Rent share is due tomorrow');
+      expect(first.body, contains('2,000'));
+    });
+
+    test('off removes them, and they never touch the allowance reminders', () async {
+      await repo.save(const NotificationSettings(allowanceReminder: true, billReminders: true));
+      await start();
+      expect(bills(), hasLength(4));
+      await container.read(notificationSettingsProvider.notifier)
+          .toggle(NotificationToggle.billReminders, false);
+      await settle();
+      expect(bills(), isEmpty);
+      expect(service.scheduled, hasLength(allowanceRemindersAhead));
+    });
+
+    test('pausing, adding or deleting a bill re-plans the reminders', () async {
+      await start();
+      await turnOn();
+      final rent = (await rules.getById('r-rent'))!;
+      await rules.save(rent.copyWith(isActive: false));
+      await settle();
+      expect(bills().map((n) => n.title), everyElement(startsWith('Vodafone')));
+      expect(bills(), hasLength(2));
+
+      final netflix = await rules.save(RecurringRule(
+        id: '', // empty id = add
+        walletId: 'w-bank',
+        categoryId: 'c-mobile',
+        type: EntryType.expense,
+        amount: 120,
+        merchant: 'Netflix',
+        frequency: RecurringFrequency.monthly,
+        nextRunAt: DateTime(2026, 12, 28, 12),
+      ));
+      await settle();
+      expect(service.scheduled[billReminderIdBase]!.title, 'Netflix is due tomorrow');
+      expect(service.scheduled[billReminderIdBase]!.at, DateTime(2026, 12, 27, 9));
+
+      await rules.delete(netflix.id);
+      await rules.delete('r-mobile');
+      await settle();
+      expect(bills(), isEmpty);
+    });
   });
 }
