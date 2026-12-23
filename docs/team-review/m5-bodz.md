@@ -52,3 +52,18 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 The emulator test so far covered Home, Wallets and Budgets, not Reports. Run the app, open Reports on a test account with the seed data, and check: are the numbers readable, do the charts make sense without explanation, is the forecast understandable to a student, does export work and share correctly. Write down anything slow, unclear or inconsistent, in the form: problem, where, proposed fix, your decision.
 
 **M5-U1. Walk-through findings and decisions.** Decision: ____  Reason: ____  Decide by: ____
+
+## Brief for M2-U7: skip adjustments in reports, forecast and export
+
+**Context.** M2 added an "Adjust balance" button to the wallet sheet. It records the difference between the stored balance and the real one as a normal transaction, so the wallet balance and the history agree. Today that correction is saved under the category "Other income" or "Other", so it counts as income or spending in budgets and reports. It is neither. The proposal (decision M2-U7) is a flag on the transaction, `is_adjustment`, that every spending/income calculation skips. The wallet balance still includes it.
+
+**Nothing below is built yet.** It only goes ahead if M1, M3 and M5 all accept it. If you decline, say so in the decision log; M2 keeps the category fallback and documents it as a known limit.
+
+**Your part** (after M1's migration and M2's model change land)
+1. In the report calculations (totals, category breakdown, trends, comparisons) and the forecast, ignore transactions where `isAdjustment` is true. Do this once where the data is loaded, not in every chart.
+2. In the CSV and PDF export, leave adjustments out of the income and expense totals. Either omit them or list them in a separate "Balance corrections" line.
+3. Add tests: with one adjustment in the data, the totals, charts, forecast and export totals equal the same data without it.
+
+**Done when:** a correction changes no report number, forecast or export total.
+
+- Decision: ____  Reason: ____  Decide by: ____

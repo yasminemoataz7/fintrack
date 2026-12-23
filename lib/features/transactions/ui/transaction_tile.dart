@@ -29,9 +29,10 @@ class TransactionTile extends StatelessWidget {
       onTap: onTap,
       leading: CircleAvatar(child: Icon(categoryIcon(category?.icon), size: 20)),
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(category == null ? date : '${category!.name} · $date'),
+      // With no note or merchant the title is the category already.
+      subtitle: Text(category == null || category!.name == title ? date : '${category!.name} · $date'),
       trailing: Text(
-        amount,
+        income ? '+$amount' : amount,
         style: TextStyle(
           fontWeight: FontWeight.w600,
           color: income ? AppColors.mint : Theme.of(context).colorScheme.error,

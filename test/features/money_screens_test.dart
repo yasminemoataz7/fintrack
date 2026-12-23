@@ -116,11 +116,58 @@ void main() {
       expect(find.text(money(3550)), findsOneWidget);
     });
 
+    testWidgets('adjust balance records the difference as a correction', (tester) async {
+      await open(tester, Routes.wallets);
+      await tap(tester, find.widgetWithText(ListTile, 'Cash').first);
+      await tap(tester, find.byKey(const Key('adjust-balance')));
+      await tester.enterText(find.byKey(const Key('adjust-balance-field')), '900');
+      await tap(tester, find.widgetWithText(TextButton, t.save));
+      expect(find.text(money(900)), findsOneWidget);
+      expect(find.text(money(3600)), findsOneWidget);
+
+      // Down again: an expense, still one entry per correction.
+      await tap(tester, find.widgetWithText(ListTile, 'Cash').first);
+      await tap(tester, find.byKey(const Key('adjust-balance')));
+      await tester.enterText(find.byKey(const Key('adjust-balance-field')), '800');
+      await tap(tester, find.widgetWithText(TextButton, t.save));
+      expect(find.text(money(800)), findsOneWidget);
+      expect(find.text(money(3500)), findsOneWidget);
+    });
+
+    testWidgets('adjust balance needs a number', (tester) async {
+      await open(tester, Routes.wallets);
+      await tap(tester, find.widgetWithText(ListTile, 'Cash').first);
+      await tap(tester, find.byKey(const Key('adjust-balance')));
+      await tap(tester, find.widgetWithText(TextButton, t.save));
+      expect(find.byKey(const Key('adjust-balance-field')), findsOneWidget);
+      expect(find.text('${t.realBalance} is required'), findsOneWidget);
+      expect(find.text(money(850)), findsOneWidget);
+    });
+
     testWidgets('requires a wallet name', (tester) async {
       await open(tester, Routes.wallets);
       await tap(tester, find.widgetWithText(FloatingActionButton, t.addWallet));
       await tap(tester, find.text(t.save));
       expect(find.text('${t.walletName} is required'), findsOneWidget);
+    });
+  });
+
+  group('home details', () {
+    testWidgets('shows the allowance and marks income with +', (tester) async {
+      await open(tester);
+      final line = tester.widget<Text>(find.byKey(const Key('home-allowance'))).data!;
+      expect(line, contains(money(3000)));
+      expect(find.textContaining('+${money(500)}'), findsWidgets);
+    });
+
+    testWidgets('does not repeat the category when it is the title', (tester) async {
+      await open(tester);
+      await tap(tester, find.byKey(const Key('home-add-transaction')));
+      await tester.enterText(find.byKey(const Key('tx-amount')), '20');
+      await tap(tester, find.widgetWithText(ChoiceChip, 'Health'));
+      await tap(tester, find.byKey(const Key('tx-save')));
+      // The row is titled "Health" (no note); the subtitle is only the date.
+      expect(find.textContaining('Health ·'), findsNothing);
     });
   });
 

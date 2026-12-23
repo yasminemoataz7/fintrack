@@ -49,6 +49,8 @@ One row per decision. The owner fills in the last two columns and sends the file
 | M4-U8 | Messages cover the main button | M4 | floating messages / leave | floating | floating messages | The "Add expense" button stays usable, and saving an expense now shows "Expense added". |
 | M4-U9 | Small inconsistencies in groups | M4 | fix / leave | fix | fix | Labels above the fields, EGP on the payment field, the same avatar letter everywhere, and a new group suggests adding friends first. |
 | M4-U10 | Arabic digits, icon names for screen readers | M4 (with M3) | fix / leave | fix | fix: 0-9 in dates | Amounts already use 0-9. Set once in `main.dart`, so it changes Arabic dates in the whole app; tell M3. Category icons have names for screen readers. |
+| M2-U7 | Balance corrections count as income/spending | M2 (with M1, M3, M5) | leave category fallback / `is_adjustment` flag | flag if all accept | | |
+| M2-U8 | Opening balances and transfers leave no feed row | M2 (with M1, M3, M5) | explain on Home / opening-balance row via flag / show transfers | opening row via the M2-U7 flag | | |
 | M5-U1 | Walk-through of Reports and export | M5 | report findings | | | |
 
 Rules: M1-D5 and M1-D1 change other members' work, so M1 announces the choice to the team before anyone edits. Every "record" choice means one sentence in the report: portrait use intended, checked for overflow at 800x360 and at 320 px with 160% text.
