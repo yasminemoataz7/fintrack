@@ -89,16 +89,23 @@ class LocalWalletRepository implements WalletRepository {
     final fromBalance = roundMoney(from.balance - value);
     if (fromBalance < 0 && !from.allowNegative) throw InsufficientFundsException(from.name);
 
-    // Check everything first, then write: the three rows change together.
+    // Check everything first, then write the three rows in one
+    // all-or-nothing database transaction: money never leaves one wallet
+    // without arriving in the other.
     final trimmedNote = note?.trim();
-    await _transfers.save({
-      'from_wallet_id': fromWalletId,
-      'to_wallet_id': toWalletId,
-      'amount': value,
-      'note': (trimmedNote == null || trimmedNote.isEmpty) ? null : trimmedNote,
-      'occurred_at': (occurredAt ?? DateTime.now()).toUtc().toIso8601String(),
-    });
-    await _wallets.save({...fromRow, 'balance': fromBalance});
-    await _wallets.save({...toRow, 'balance': roundMoney(to.balance + value)});
+    await SyncedTable.saveMany([
+      (
+        _transfers,
+        {
+          'from_wallet_id': fromWalletId,
+          'to_wallet_id': toWalletId,
+          'amount': value,
+          'note': (trimmedNote == null || trimmedNote.isEmpty) ? null : trimmedNote,
+          'occurred_at': (occurredAt ?? DateTime.now()).toUtc().toIso8601String(),
+        },
+      ),
+      (_wallets, {...fromRow, 'balance': fromBalance}),
+      (_wallets, {...toRow, 'balance': roundMoney(to.balance + value)}),
+    ]);
   }
 }

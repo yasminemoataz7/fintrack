@@ -47,27 +47,38 @@ class DriftLocalStore implements LocalStore {
     return row == null ? null : _decode(row.payload);
   }
 
-  @override
-  Future<void> writeLocal(String entity, Map<String, dynamic> row) {
+
+  /// Saves one row and queues it. Must run inside a transaction.
+  Future<void> _writeInside(String entity, Map<String, dynamic> row) async {
     final stamped = Map<String, dynamic>.of(row)
       ..['updated_at'] = _clock().toUtc().toIso8601String();
     final id = stamped['id'] as String;
-    return db.transaction(() async {
-      await db.into(db.localRows).insertOnConflictUpdate(_companion(entity, stamped));
-      // Only the latest version of a row needs uploading.
-      await (db.delete(db.syncQueue)
-            ..where((q) => q.entity.equals(entity) & q.rowId.equals(id)))
-          .go();
-      await db.into(db.syncQueue).insert(
-            SyncQueueCompanion.insert(
-              entity: entity,
-              rowId: id,
-              payload: jsonEncode(stamped),
-              createdAt: _clock(),
-            ),
-          );
-    });
+    await db.into(db.localRows).insertOnConflictUpdate(_companion(entity, stamped));
+    // Only the latest version of a row needs uploading.
+    await (db.delete(db.syncQueue)
+      ..where((q) => q.entity.equals(entity) & q.rowId.equals(id)))
+        .go();
+    await db.into(db.syncQueue).insert(
+      SyncQueueCompanion.insert(
+        entity: entity,
+        rowId: id,
+        payload: jsonEncode(stamped),
+        createdAt: _clock(),
+      ),
+    );
   }
+
+  @override
+  Future<void> writeLocal(String entity, Map<String, dynamic> row) =>
+      db.transaction(() => _writeInside(entity, row));
+
+  @override
+  Future<void> writeLocalMany(List<({String entity, Map<String, dynamic> row})> writes) =>
+      db.transaction(() async {
+        for (final write in writes) {
+          await _writeInside(write.entity, write.row);
+        }
+      });
 
   @override
   Future<List<QueuedChange>> pendingChanges({int limit = 500, int maxAttempts = 5}) async {

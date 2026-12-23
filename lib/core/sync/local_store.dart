@@ -17,7 +17,7 @@ abstract class LocalStore {
   /// transaction. Stamps `updated_at` with the current time. Any older
   /// queued change for the same row is replaced (only the latest matters).
   Future<void> writeLocal(String entity, Map<String, dynamic> row);
-
+  Future<void> writeLocalMany(List<({String entity, Map<String, dynamic> row})> writes);
   /// Queued changes in the order they were made, skipping changes that
   /// already failed [maxAttempts] times.
   Future<List<QueuedChange>> pendingChanges({int limit = 500, int maxAttempts = 5});

@@ -175,7 +175,11 @@ class _SummaryCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 4),
-              Text(total, style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
+              Text(
+                total,
+                key: const Key('home-total'),
+                style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
+              ),
               const SizedBox(height: 12),
               Row(
                 children: [
