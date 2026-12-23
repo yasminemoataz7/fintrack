@@ -8,7 +8,9 @@ import 'transaction_repository.dart';
 ///
 /// Every add / update / delete also changes the wallet balance, so the
 /// wallet always equals opening balance + income − expenses ± transfers.
-/// All checks run before anything is written.
+/// All checks run before anything is written, and the transaction and its
+/// wallets are saved together in one all-or-nothing database transaction
+/// ([SyncedTable.saveMany]), so a crash never leaves a balance out of step.
 class LocalTransactionRepository implements TransactionRepository {
   LocalTransactionRepository({
     required SyncedTable transactions,
@@ -50,9 +52,11 @@ class LocalTransactionRepository implements TransactionRepository {
   Future<AppTransaction> add(AppTransaction transaction) async {
     _validate(transaction);
     final wallet = await _walletAfter(transaction.walletId, transaction.signedAmount);
-    final saved = await _transactions.save(_json(transaction));
-    await _wallets.save(wallet);
-    return AppTransaction.fromJson(saved);
+    final saved = await SyncedTable.saveMany([
+      (_transactions, _json(transaction)),
+      (_wallets, wallet),
+    ]);
+    return AppTransaction.fromJson(saved.first);
   }
 
   @override
@@ -72,10 +76,10 @@ class LocalTransactionRepository implements TransactionRepository {
         ..add(await _walletAfter(transaction.walletId, transaction.signedAmount));
     }
 
-    await _transactions.save({...oldRow, ..._json(transaction)});
-    for (final w in walletChanges) {
-      await _wallets.save(w);
-    }
+    await SyncedTable.saveMany([
+      (_transactions, {...oldRow, ..._json(transaction)}),
+      for (final w in walletChanges) (_wallets, w),
+    ]);
   }
 
   @override
@@ -85,8 +89,11 @@ class LocalTransactionRepository implements TransactionRepository {
     final old = AppTransaction.fromJson(row);
     // Undo its effect: deleting an expense gives the money back.
     final wallet = await _walletAfter(old.walletId, -old.signedAmount);
-    await _transactions.delete(id);
-    await _wallets.save(wallet);
+    // Soft delete (synced as deleted_at), saved together with the wallet.
+    await SyncedTable.saveMany([
+      (_transactions, {...row, 'deleted_at': DateTime.now().toUtc().toIso8601String()}),
+      (_wallets, wallet),
+    ]);
   }
 
   @override

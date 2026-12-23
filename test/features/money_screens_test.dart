@@ -33,6 +33,11 @@ void main() {
     }
   }
 
+  // The balance card's total. Matching by text alone is not safe: the mock
+  // income for the month can add up to the same amount, depending on the date.
+  String total(WidgetTester tester) =>
+      tester.widget<Text>(find.byKey(const Key('home-total'))).data!;
+
   Future<void> tap(WidgetTester tester, Finder finder) async {
     await tester.tap(finder);
     await tester.pumpAndSettle();
@@ -50,24 +55,24 @@ void main() {
 
     testWidgets('saves an expense, then edits and deletes it', (tester) async {
       await open(tester);
-      expect(find.text(money(3550)), findsOneWidget);
+      expect(total(tester), money(3550));
 
       await fill(tester, '50');
       await tap(tester, find.widgetWithText(ChoiceChip, 'Health'));
       await tap(tester, find.byKey(const Key('tx-save')));
       expect(find.text('Test lunch'), findsOneWidget);
-      expect(find.text(money(3500)), findsOneWidget);
+      expect(total(tester), money(3500));
 
       await tap(tester, find.text('Test lunch'));
       await tester.enterText(find.byKey(const Key('tx-amount')), '80');
       await tap(tester, find.byKey(const Key('tx-save')));
-      expect(find.text(money(3470)), findsOneWidget);
+      expect(total(tester), money(3470));
 
       await tap(tester, find.text('Test lunch'));
       await tap(tester, find.byTooltip(t.delete));
       await tap(tester, find.widgetWithText(TextButton, t.delete));
       expect(find.text('Test lunch'), findsNothing);
-      expect(find.text(money(3550)), findsOneWidget);
+      expect(total(tester), money(3550));
     });
 
     testWidgets('does not save without a category', (tester) async {
