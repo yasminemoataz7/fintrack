@@ -163,7 +163,11 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
             occurredAt: _date,
             splits: result.splits,
           ));
-      if (mounted) context.pop();
+      if (!mounted) return;
+      final messenger = ScaffoldMessenger.of(context);
+      final text = AppLocalizations.of(context).expenseAdded;
+      context.pop();
+      showGroupMessage(messenger, text);
     } catch (e) {
       if (mounted) setState(() => _error = groupErrorText(context, e));
     } finally {
@@ -185,6 +189,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
+          FieldLabel(t.expenseLabel),
           AppTextField(
             key: const Key('expense-description'),
             controller: _description,
@@ -194,33 +199,35 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
             validator: (v) => (v == null || v.trim().isEmpty) ? t.expenseDescriptionRequired : null,
           ),
           const SizedBox(height: 12),
+          FieldLabel(t.amountEgp),
           AppTextField(
             key: const Key('expense-amount'),
             controller: _amount,
-            hint: t.amountEgp,
+            hint: '0.00',
             icon: Icons.payments_outlined,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             validator: (v) => Validators.amount(v) == null ? null : t.invalidAmount,
           ),
           const SizedBox(height: 12),
+          FieldLabel(t.paidBy),
           DropdownButtonFormField<String>(
             key: const Key('expense-paid-by'),
             initialValue: _paidBy,
-            decoration: InputDecoration(labelText: t.paidBy, prefixIcon: const Icon(Icons.person_outline, size: 20)),
+            decoration: const InputDecoration(prefixIcon: Icon(Icons.person_outline, size: 20)),
             items: [
               for (final m in widget.members) DropdownMenuItem(value: m.userId, child: Text(name(m))),
             ],
             onChanged: (v) => setState(() => _paidBy = v ?? _paidBy),
           ),
           const SizedBox(height: 12),
+          FieldLabel(t.dateLabel),
           InkWell(
             key: const Key('expense-date'),
             borderRadius: BorderRadius.circular(AppTheme.radius),
             onTap: _pickDate,
             child: InputDecorator(
-              decoration: InputDecoration(
-                labelText: t.dateLabel,
-                prefixIcon: const Icon(Icons.event_outlined, size: 20),
+              decoration: const InputDecoration(
+                prefixIcon: Icon(Icons.event_outlined, size: 20),
               ),
               child: Text(MaterialLocalizations.of(context).formatMediumDate(_date)),
             ),
@@ -279,7 +286,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                       validator: _validateValue,
                       decoration: InputDecoration(
                         hintText: '0',
-                        suffixText: _type == SplitType.percentage ? '%' : 'EGP',
+                        suffixText: _type == SplitType.percentage ? '%' : t.currencyShort,
                         isDense: true,
                       ),
                     ),
@@ -296,6 +303,11 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ],
           const SizedBox(height: 20),
+          Text(t.groupsWalletNote,
+              key: const Key('expense-wallet-note'),
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall),
+          const SizedBox(height: 12),
           FilledButton(
             key: const Key('expense-save'),
             onPressed: _busy ? null : _save,

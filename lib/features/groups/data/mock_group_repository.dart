@@ -212,6 +212,14 @@ class MockGroupRepository implements GroupRepository {
   }
 
   @override
+  Future<void> deleteSettlement(String settlementId) async {
+    final involved = _settlements.rows
+        .any((s) => s.id == settlementId && (s.fromUser == me.userId || s.toUser == me.userId));
+    if (!involved) throw const GroupFailure(GroupErrorCode.notAllowed);
+    _settlements.removeWhere((s) => s.id == settlementId);
+  }
+
+  @override
   Stream<List<SharedExpense>> watchAllExpenses() =>
       _expenses.watch().map((all) => all.where((e) => _isMember(e.groupId, me.userId)).toList());
 
