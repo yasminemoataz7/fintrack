@@ -203,4 +203,12 @@ class SupabaseGroupRepository implements GroupRepository {
         _changed();
         return Settlement.fromJson(row);
       });
+
+  @override
+  Future<void> deleteSettlement(String settlementId) => _guard(() async {
+        await _client
+            .from('settlements')
+            .update({'deleted_at': DateTime.now().toUtc().toIso8601String()}).eq('id', settlementId);
+        _changed();
+      });
 }

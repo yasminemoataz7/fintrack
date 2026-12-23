@@ -1161,6 +1161,156 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allSettled => 'الجميع متساوون 🎉';
 
   @override
+  String youPay(String name) {
+    return 'تدفع لـ $name';
+  }
+
+  @override
+  String paysYou(String name) {
+    return '$name يدفع لك';
+  }
+
+  @override
+  String youPaid(String name) {
+    return 'دفعت لـ $name';
+  }
+
+  @override
+  String paidYou(String name) {
+    return '$name دفع لك';
+  }
+
+  @override
+  String youPaidOn(String date) {
+    return 'دفعت · $date';
+  }
+
+  @override
+  String youGetBack(String amount) {
+    return 'تسترد $amount';
+  }
+
+  @override
+  String youOweShort(String amount) {
+    return 'عليك $amount';
+  }
+
+  @override
+  String get deletePaymentTitle => 'حذف هذه الدفعة؟';
+
+  @override
+  String get deletePaymentBody => 'سيعود الدين كما كان قبلها.';
+
+  @override
+  String get deleteGroupUnsettledBody =>
+      'ما زال على بعض الأعضاء ديون. ستُحذف المجموعة ومصروفاتها وديونها لكل الأعضاء.';
+
+  @override
+  String get expenseAdded => 'تمت إضافة المصروف';
+
+  @override
+  String get expenseLabel => 'الوصف';
+
+  @override
+  String get currencyShort => 'ج.م.';
+
+  @override
+  String get groupAddFriendsFirst => 'أضف أصدقاءك أولاً، ثم شاركهم المصروفات.';
+
+  @override
+  String get groupsWalletNote =>
+      'هذا يحدّث المجموعة فقط وليس محفظتك. إذا دفعت، سجّل المبلغ في محفظتك أيضاً.';
+
+  @override
+  String get signOutPendingTitle => 'تغييرات لم تُرفع بعد';
+
+  @override
+  String signOutPendingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تغيير موجود',
+      many: '$count تغييراً موجوداً',
+      few: '$count تغييرات موجودة',
+      two: 'تغييران موجودان',
+      one: 'تغيير واحد موجود',
+    );
+    return '$_temp0 على هذا الهاتف فقط، وسيضيع ذلك إذا سجلت الخروج الآن. اتصل بالإنترنت وحاول مرة أخرى.';
+  }
+
+  @override
+  String get staySignedIn => 'البقاء';
+
+  @override
+  String get signOutAnyway => 'الخروج على أي حال';
+
+  @override
+  String defaultCategoryName(String slug, String name) {
+    String _temp0 = intl.Intl.selectLogic(slug, {
+      'cat_food_drinks': 'طعام ومشروبات',
+      'cat_groceries': 'بقالة',
+      'cat_transport': 'مواصلات',
+      'cat_rent_housing': 'إيجار وسكن',
+      'cat_mobile_internet': 'موبايل وإنترنت',
+      'cat_education': 'تعليم',
+      'cat_entertainment': 'ترفيه',
+      'cat_shopping': 'تسوق',
+      'cat_health': 'صحة',
+      'cat_subscriptions': 'اشتراكات',
+      'cat_other': 'أخرى',
+      'cat_allowance': 'المصروف الشهري',
+      'cat_freelance': 'عمل حر',
+      'cat_tutoring': 'دروس خصوصية',
+      'cat_gift': 'هدية',
+      'cat_other_income': 'دخل آخر',
+      'other': '$name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String categoryIconName(String icon) {
+    String _temp0 = intl.Intl.selectLogic(icon, {
+      'restaurant': 'مطعم',
+      'local_grocery_store': 'عربة تسوق',
+      'directions_bus': 'أتوبيس',
+      'home': 'منزل',
+      'phone_android': 'موبايل',
+      'school': 'تعليم',
+      'movie': 'أفلام',
+      'shopping_bag': 'حقيبة تسوق',
+      'local_hospital': 'صحة',
+      'subscriptions': 'اشتراكات',
+      'more_horiz': 'أخرى',
+      'account_balance_wallet': 'محفظة',
+      'laptop': 'لابتوب',
+      'menu_book': 'كتاب',
+      'card_giftcard': 'هدية',
+      'attach_money': 'نقود',
+      'local_cafe': 'قهوة',
+      'fastfood': 'وجبات سريعة',
+      'local_taxi': 'تاكسي',
+      'local_gas_station': 'بنزين',
+      'flight': 'سفر',
+      'sports_esports': 'ألعاب',
+      'fitness_center': 'رياضة',
+      'checkroom': 'ملابس',
+      'spa': 'عناية شخصية',
+      'pets': 'حيوانات أليفة',
+      'celebration': 'احتفال',
+      'volunteer_activism': 'تبرعات',
+      'work': 'عمل',
+      'savings': 'ادخار',
+      'music_note': 'موسيقى',
+      'build': 'صيانة',
+      'local_laundry_service': 'غسيل',
+      'print': 'طباعة',
+      'other': 'أيقونة',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String paysTo(String from, String to) {
     return '$from يدفع لـ $to';
   }

@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
 import '../../categories/ui/category_icons.dart';
+import '../../categories/ui/category_labels.dart';
 
 /// Categories manager (M4): the default categories plus the student's own,
 /// for expenses and income. Only your own categories can be edited.
@@ -96,7 +97,7 @@ class _CategoryList extends ConsumerWidget {
               ListTile(
                 key: Key('category-${c.id}'),
                 leading: _IconBubble(c.icon),
-                title: Text(c.name),
+                title: Text(categoryLabel(t, c)),
                 trailing: Tooltip(
                   message: t.defaultCategoryLocked,
                   child: const Icon(Icons.lock_outline, size: 18, color: AppColors.grey),
@@ -160,7 +161,10 @@ String? validateCategoryName(
   final name = value?.trim() ?? '';
   if (name.isEmpty) return t.categoryNameRequired;
   if (name.length > 30) return t.nameTooLong(30);
-  final taken = sameType.any((c) => c.id != editingId && c.name.trim().toLowerCase() == name.toLowerCase());
+  final wanted = name.toLowerCase();
+  final taken = sameType.any((c) =>
+      c.id != editingId &&
+      (c.name.trim().toLowerCase() == wanted || categoryLabel(t, c).toLowerCase() == wanted));
   if (taken) return t.categoryNameTaken;
   return null;
 }
@@ -261,11 +265,16 @@ class _CategoryEditorSheetState extends ConsumerState<CategoryEditorSheet> {
               runSpacing: 8,
               children: [
                 for (final name in pickableCategoryIconNames)
-                  InkWell(
-                    key: Key('icon-$name'),
-                    borderRadius: BorderRadius.circular(10),
-                    onTap: () => setState(() => _icon = name),
-                    child: _IconBubble(name, selected: name == _icon),
+                  Semantics(
+                    label: t.categoryIconName(name),
+                    button: true,
+                    selected: name == _icon,
+                    child: InkWell(
+                      key: Key('icon-$name'),
+                      borderRadius: BorderRadius.circular(10),
+                      onTap: () => setState(() => _icon = name),
+                      child: _IconBubble(name, selected: name == _icon),
+                    ),
                   ),
               ],
             ),

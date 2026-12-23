@@ -50,4 +50,43 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 
 The emulator test so far covered Home, Wallets and Budgets, not your screens. Run the app on an emulator or phone and go through groups (create, add a member, add an expense, settle up), Profile, Settings and the categories manager. Write down anything that is slow, unclear, crowded or inconsistent with the rest of the app, in the same form: problem, where, proposed fix, your decision.
 
-**M4-U1. Walk-through findings and decisions.** Decision: ____  Reason: ____  Decide by: ____
+**M4-U1. Walk-through: done on 2026-12-23** on the Android emulator (1080x2400) with fake data (`USE_MOCKS=true`), in English and light mode, then Arabic and dark mode. Not covered: the real Supabase, slow or lost internet, and a real phone. M4-U2 to M4-U10 are decided and built below; they were checked with automated tests, not again on the emulator.
+
+Works well: creating a group, the "no user has this email" message, live split totals, settling up, theme and language switching, right-to-left layout, and forms staying visible above the keyboard.
+
+**M4-U2. Bug: Edit profile does not close after saving (high).** Changing the allowance day from 1 to 25 and tapping Save shows "Profile saved", but the form stays open and shows 1 again. The new value is saved; the user thinks it is not, and a second Save would write the old value back.
+- Cause: `ref.invalidate(myProfileProvider)` refreshes the router while the screen is closing, and the router puts the screen back. File: `edit_profile_screen.dart`, `_save()`.
+- Fix (tried in a copy, works): reload the profile one frame after `context.pop()`, or use `context.go(Routes.profile)`. Closing first and reloading in the same frame is not enough. The earlier test used a small test router and missed this.
+- Decision: fixed (reload one frame after closing)  Reason: it looked as if the change was lost, and a second Save wrote the old value back. Test with the real router in `edit_profile_test.dart`.  Decided: 2026-12-23
+
+**M4-U3. Signing out without internet can lose changes (high, with M1).** The dialog says "Your data is saved to the cloud first", but `profile_screen.dart` ignores the result of `syncNow()`, and sign-out then clears the phone's data together with the upload queue. Found by reading the code, not tested.
+- Fix: if changes are still waiting after the sync, stop and warn ("3 changes are not uploaded yet"), with "Stay signed in" and "Sign out anyway".
+- Recommendation: fix now. Decision: fixed: warn first  Reason: Signing out wiped changes that were not uploaded. Now the app warns, with "Stay signed in" and "Sign out anyway". Tests in `sign_out_test.dart`. No change to the sync code; tell M1.  Decided: 2026-12-23
+
+**M4-U4. Group payments do not reach the wallet (medium, with M2).** Paying a shared expense or tapping "Mark paid" changes only the group. The wallet, Home and Reports do not change, and nothing says so.
+- Options: (A) one line of text saying that wallets are not changed; (B) an optional "Also add to my wallet" choice; (C) leave it.
+- Recommendation: A now, B if time remains. Decision: A: explain  Reason: A short note in Add expense and in the payment sheet is honest and small. Option B needs M2's wallet code, so it is left out.  Decided: 2026-12-23
+
+**M4-U5. Default categories stay in English in Arabic mode (medium, with M2).** The categories manager shows "Food & Drinks", "Groceries" and so on under Arabic headings.
+- Fix: translate the default names when showing them, using keys in the ARB files; the user's own categories stay as typed.
+- Recommendation: fix. Decision: translate (categories manager done)  Reason: Names are translated when shown; the database is unchanged. M2, M3 and M5 can use `categoryLabel()` on their own screens, which still show English names.  Decided: 2026-12-23
+
+**M4-U6. "You" is put into sentences wrongly (medium).** English: "Omar Khaled pays You", "Nour Hassan paid You". Arabic: "يدفع لـ أنت" and "دفع أنت", which are not correct Arabic.
+- Fix: separate texts for "you" ("Omar Khaled pays you", "You pay Omar Khaled"; "Omar Khaled يدفع لك", "دفعت أنت").
+- Recommendation: fix. Decision: separate texts  Reason: "pays You" and "لـ أنت" were wrong grammar.  Decided: 2026-12-23
+
+**M4-U7. Mistakes in groups are hard to correct (medium).** A shared expense can only be deleted, not edited, and a recorded payment cannot be undone at all. The expense details do not show who paid or the date. Deleting a group shows the same warning even when people still owe money, although leaving is blocked in that case.
+- Fix: show payer and date in the details, let the user delete a payment they recorded, and mention open debts before deleting a group.
+- Recommendation: do these three; leave expense editing as a known limit. Decision: three small fixes  Reason: Details show payer and date, a payment can be deleted by the two people in it, and deleting a group mentions open debts. Editing an expense is declined (known limit): delete it and add it again.  Decided: 2026-12-23
+
+**M4-U8. Messages cover the main button (low).** "Salma Tarek was added" and "Payment saved" hide most of the "Add expense" button for a few seconds. Saving an expense shows no message at all.
+- Fix: floating messages above the button, and an "Expense added" message.
+- Recommendation: fix. Decision: floating messages  Reason: The "Add expense" button stays usable, and saving an expense now shows "Expense added".  Decided: 2026-12-23
+
+**M4-U9. Small inconsistencies in groups (low).** Add expense shows its first two field names only as hints, which disappear when typing, while Edit profile has labels above the fields. The payment field shows "2020.00" with no EGP. "You" has the avatar "Y" in the payment sheet and the first letter of the name elsewhere. A new group with one member says "Settled up" and suggests adding an expense; it should suggest adding a member first.
+- Recommendation: fix together. Decision: fix  Reason: Labels above the fields, EGP on the payment field, the same avatar letter everywhere, and a new group suggests adding friends first.  Decided: 2026-12-23
+
+**M4-U10. Details for Arabic and screen readers (low).** In Arabic, amounts use 2,900.00 but dates use ٢٠٢٦; pick one style of digits (with M3). The icons in the category editor have no names, so a screen reader cannot tell them apart.
+- Recommendation: fix. Decision: fix: 0-9 in dates  Reason: Amounts already use 0-9. Set once in `main.dart`, so it changes Arabic dates in the whole app; tell M3. Category icons have names for screen readers.  Decided: 2026-12-23
+
+Also visible on these screens: M3-U1 (numbers in a different font) and M3-U2 (black buttons next to mint ones). M3 decides those.
