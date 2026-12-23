@@ -1542,4 +1542,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifBillFallbackName => 'A bill';
+
+  @override
+  String get adjustBalance => 'Adjust balance';
+
+  @override
+  String get adjustBalanceHint =>
+      'Type what this wallet really holds now. We record the difference as a correction.';
+
+  @override
+  String get realBalance => 'Real balance (EGP)';
+
+  @override
+  String get balanceCorrection => 'Balance correction';
+
+  @override
+  String get balanceAdjusted => 'Balance updated';
+
+  @override
+  String allowanceLine(String amount, int days) {
+    return 'Monthly allowance $amount · in $days days';
+  }
 }

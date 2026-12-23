@@ -1011,5 +1011,17 @@
       }
     }
   },
-  "notifBillFallbackName": "A bill"
+  "notifBillFallbackName": "A bill",
+  "adjustBalance": "Adjust balance",
+  "adjustBalanceHint": "Type what this wallet really holds now. We record the difference as a correction.",
+  "realBalance": "Real balance (EGP)",
+  "balanceCorrection": "Balance correction",
+  "balanceAdjusted": "Balance updated",
+  "allowanceLine": "Monthly allowance {amount} · in {days} days",
+  "@allowanceLine": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "days": {"type": "int"}
+    }
+  }
 }

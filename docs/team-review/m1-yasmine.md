@@ -78,3 +78,19 @@ Found while running the real app on the Android emulator. Each item needs your d
 - Options: (A) after the allowance step, ask "Add this month's allowance to your first wallet now?" and create the wallet with that opening balance; (B) create a monthly "Allowance" income rule on the allowance day using M2's recurring rules, so the balance fills itself; (C) only explain it: add a sentence under the allowance field saying what it is used for.
 - Recommendation: B, together with M2-U6 (allowance line on Home). Needs M3 to confirm the allowance is not counted twice in safe-to-spend (see M3-U3).
 - Decision: ____  Reason: ____  Decide by: ____
+
+## Brief for M2-U7: add the `is_adjustment` flag (database and sync)
+
+**Context.** M2 added an "Adjust balance" button to the wallet sheet. It records the difference between the stored balance and the real one as a normal transaction, so the wallet balance and the history agree. Today that correction is saved under the category "Other income" or "Other", so it counts as income or spending in budgets and reports. It is neither. The proposal (decision M2-U7) is a flag on the transaction, `is_adjustment`, that every spending/income calculation skips. The wallet balance still includes it.
+
+**Nothing below is built yet.** It only goes ahead if M1, M3 and M5 all accept it. If you decline, say so in the decision log; M2 keeps the category fallback and documents it as a known limit.
+
+**Your part**
+1. Add a migration (next number after the current latest) that runs: `alter table public.transactions add column is_adjustment boolean not null default false;`. Existing rows keep `false`.
+2. Add `is_adjustment` to the sync column list / table definition for `transactions`, so push and pull carry it. Check that `updated_at` handling and last-write-wins are unaffected.
+3. Check that RLS needs no change (the column sits on a row the user already owns) and that no view or function sums `transactions` without the filter, for example the wallet-balance trigger (it must still include adjustments) and anything that reports income or expense.
+4. Tell M2 the migration is applied on the shared project, so M2 can ship the model change.
+
+**Done when:** the column exists on the shared project, a row with `is_adjustment = true` syncs both ways, and the wallet balance still includes it.
+
+- Decision: ____  Reason: ____  Decide by: ____
