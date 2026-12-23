@@ -48,6 +48,7 @@ class SupabaseAuthService implements AuthService {
       final res = await _client.auth.signUp(
         email: email,
         password: password,
+        emailRedirectTo: redirectUrl, // confirmation link opens the app
         data: {
           'full_name': fullName,
           if (phone != null) 'phone': phone,

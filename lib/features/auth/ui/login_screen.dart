@@ -123,36 +123,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     ),
                   ),
                   const SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   PrimaryButton(label: t.login, busy: _busy, onPressed: _submit),
-                  const SizedBox(height: 20),
-                  Row(
-                    children: [
-                      const Expanded(child: Divider()),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          t.orDivider,
-                          style: const TextStyle(color: AppColors.grey, fontSize: 12),
-                        ),
-                      ),
-                      const Expanded(child: Divider()),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  OutlinedButton.icon(
-                    onPressed: _busy
-                        ? null
-                        : () => _run(ref.read(authServiceProvider).signInWithGoogle),
-                    icon: const Text(
-                      'G',
-                      style: TextStyle(
-                        color: Color(0xFF4285F4),
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    label: Text(t.continueWithGoogle),
-                  ),
                   gap,
                   SecondaryButton(
                     icon: Icons.person_add_alt_1_outlined,

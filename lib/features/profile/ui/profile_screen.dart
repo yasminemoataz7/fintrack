@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -161,21 +160,7 @@ class ProfileScreen extends ConsumerWidget {
             onTap: () => context.push(Routes.notificationSettings),
           ),
           const _SyncTile(),
-          if (kDebugMode) ...[
-            const _Section('Developer'),
-            ListTile(
-              leading: const Icon(Icons.science_outlined),
-              title: const Text('Offline test (developer)'),
-              subtitle: const Text('Only visible in debug builds'),
-              onTap: () => context.push(Routes.offlineTest),
-            ),
-            ListTile(
-              leading: const Icon(Icons.auto_awesome_outlined),
-              title: const Text('Categorisation test (developer)'),
-              subtitle: const Text('Only visible in debug builds'),
-              onTap: () => context.push(Routes.categoriseTest),
-            ),
-          ],
+
           const Divider(),
           ListTile(
             key: const Key('profile-sign-out'),
