@@ -2833,6 +2833,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A bill'**
   String get notifBillFallbackName;
+
+  /// No description provided for @adjustBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust balance'**
+  String get adjustBalance;
+
+  /// No description provided for @adjustBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what this wallet really holds now. We record the difference as a correction.'**
+  String get adjustBalanceHint;
+
+  /// No description provided for @realBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Real balance (EGP)'**
+  String get realBalance;
+
+  /// No description provided for @balanceCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance correction'**
+  String get balanceCorrection;
+
+  /// No description provided for @balanceAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance updated'**
+  String get balanceAdjusted;
+
+  /// No description provided for @allowanceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly allowance {amount} · in {days} days'**
+  String allowanceLine(String amount, int days);
 }
 
 class _AppLocalizationsDelegate

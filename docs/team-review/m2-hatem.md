@@ -64,3 +64,14 @@ Found while running the real app on the Android emulator. Nothing here is built 
 **M2-U6. The allowance is not shown on Home.** Add one line on the Home card ("Monthly allowance EGP 3,000 · 9 days to go"), and, if M1-U2 chooses an automatic allowance rule, make sure the rule shows in the recurring list. Depends on M1-U2 and M3-U3. Decision: ____  Decide by: ____
 
 Test steps for the real-backend check (recurring, offline, offline receipt) are in the team chat; steps 8, 9 and 11 of the checklist.
+
+**M2-U7. Balance corrections should not count as income or spending.** Proposal: an `is_adjustment` flag on the transaction (see the briefs in M1, M3 and M5). My part, once M1's migration is applied: add the field to the model and JSON; make "Adjust balance" set it and use no category; skip flagged rows in the Home income/expense card; show them in the feed as "Balance correction" without a "+"; update the seed script and tests. Until then the correction is saved under "Other income" / "Other".
+- Options: (A) leave the category fallback and document it as a known limit; (B) the flag, with all three members changing their part.
+- Recommendation: B if M1, M3 and M5 accept; otherwise A.
+- Decision: ____  Decide by: ____
+
+**M2-U8. Opening balances and transfers leave no row in the feed.** A wallet created with money, or a transfer, changes the total balance without any transaction, so the Home card ("Income 500 / Expense 0") does not explain the total. Found when the total read 491.12 on an account with one income row.
+- Options: (A) leave it and add a line on Home explaining that the total includes opening balances and transfers; (B) when a wallet is created with money, also create an "Opening balance" row marked so it is not counted as income (needs the same `is_adjustment` flag as M2-U7, so decide both together); (C) show transfers in the feed as their own rows.
+- Recommendation: B together with M2-U7, and C if time allows.
+- Decision: ____  Decide by: ____
+

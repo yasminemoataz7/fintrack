@@ -458,5 +458,11 @@
   "notifBillTomorrowTitle": "{name} ميعادها بكرة",
   "notifBillTodayTitle": "{name} ميعادها النهارده",
   "notifBillBody": "جهّز {amount} في محفظتك.",
-  "notifBillFallbackName": "فاتورة"
+  "notifBillFallbackName": "فاتورة",
+  "adjustBalance": "تعديل الرصيد",
+  "adjustBalanceHint": "اكتب الفلوس اللي في المحفظة دي فعلاً دلوقتي. هنسجّل الفرق كتصحيح.",
+  "realBalance": "الرصيد الفعلي (جنيه)",
+  "balanceCorrection": "تصحيح الرصيد",
+  "balanceAdjusted": "الرصيد اتعدّل",
+  "allowanceLine": "المصروف الشهري {amount} · بعد {days} يوم"
 }
