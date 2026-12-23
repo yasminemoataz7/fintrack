@@ -45,3 +45,9 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 **D3. Landscape for groups, profile and settings.** Build a landscape layout or record that portrait-only use is intended. Recommendation: record it, unless time remains. Decision: record  Reason: portrait use is intended; the screens were checked for overflow at 800x360 and at 320 px with 160% text.  Decided: 2026-12-23
 
 **D4. Where the "Course alignment" chapter lives.** Put the lecture comparison table in the final report only, or also in the user manual. Decision: report only  Reason: the comparison is for examiners; the manual is for students who use the app.  Decided: 2026-12-23
+
+## UI/UX walk-through (2026-12-23): please do the same test
+
+The emulator test so far covered Home, Wallets and Budgets, not your screens. Run the app on an emulator or phone and go through groups (create, add a member, add an expense, settle up), Profile, Settings and the categories manager. Write down anything that is slow, unclear, crowded or inconsistent with the rest of the app, in the same form: problem, where, proposed fix, your decision.
+
+**M4-U1. Walk-through findings and decisions.** Decision: ____  Reason: ____  Decide by: ____

@@ -46,3 +46,21 @@ Result: `flutter analyze` clean, 626 tests pass (620 before plus 6 new). Nothing
 - Recommendation: A if D2 is A, otherwise B. Decision: ____  Reason: ____  Decide by: ____
 
 **D4. Landscape for home and wallets.** Build a Row layout (Lecture 7 slide 15) or record that portrait use is intended. Recommendation: record it. Decision: ____  Reason: ____  Decide by: ____
+
+## UI/UX findings from the emulator test (2026-12-23): decide what to do
+
+Found while running the real app on the Android emulator. Nothing here is built yet; each item needs your decision.
+
+**M2-U1. A category name appears twice.** A transaction with no note shows the category as its title and again in the subtitle ("Entertainment" over "Entertainment · Wed, Dec 23"). Fix: show only the date when the title is the category. File: `transaction_tile.dart`. Decision: ____  Decide by: ____
+
+**M2-U2. Income and expense are marked differently.** Expenses show "-EGP 50.00" and income shows "EGP 500.00". Fix: add "+" to income. Decision: ____  Decide by: ____
+
+**M2-U3. One icon, two meanings.** The ⇄ icon is "recurring bills" on Home and "transfer" on Wallets. Fix: keep swap arrows for transfers and use a repeat-calendar icon for recurring. Decision: ____  Decide by: ____
+
+**M2-U4. Wallet balances are small.** In the wallet list the amount is smaller than the name. Fix: larger, with shrink-to-fit so it still passes the 320 px / 160% text test. Decision: ____  Decide by: ____
+
+**M2-U5. No way to correct a balance.** The balance field exists only when adding a wallet. Fix: an "Adjust balance" button in the wallet sheet: the user types the real balance and the app records the difference as a correction transaction (one atomic save). Decision: ____  Decide by: ____
+
+**M2-U6. The allowance is not shown on Home.** Add one line on the Home card ("Monthly allowance EGP 3,000 · 9 days to go"), and, if M1-U2 chooses an automatic allowance rule, make sure the rule shows in the recurring list. Depends on M1-U2 and M3-U3. Decision: ____  Decide by: ____
+
+Test steps for the real-backend check (recurring, offline, offline receipt) are in the team chat; steps 8, 9 and 11 of the checklist.
