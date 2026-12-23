@@ -15,7 +15,7 @@ Result: `flutter analyze` clean, 626 tests pass (620 before plus 6 new). Nothing
 
 | # | Item | Needs | Notes |
 | --- | --- | --- | --- |
-| 1 | Atomic transaction + wallet write, atomic transfer | M1 adds `LocalStore.writeLocalMany` (see `m1-yasmine.md`) | Then switch `LocalTransactionRepository.add/update/delete`, `LocalWalletRepository` transfer, and the recurring runner to one atomic call, and add a test that a failing second write leaves nothing behind. |
+| 1 | ~~Atomic transaction + wallet write, atomic transfer~~ | done | `LocalTransactionRepository` (add, update, delete) and `LocalWalletRepository.transfer` now use `SyncedTable.saveMany`: the entry and its wallets are one write. Tests in `local_m2_repositories_test.dart`. The recurring runner uses the same repository; its rule update is a separate write but safe, because a repeated occurrence is detected by its fixed id and skipped. |
 | 2 | Wallet balance can lose an entry when two phones edit offline | Team decision with M1 | Derived balance (opening balance + entries) removes the conflict. If chosen, M2 changes `Wallet`, the repositories and the seed script. |
 | 3 | Real Supabase test | An account (dashboard "Add user" with Auto Confirm, or wait out the email limit), `USE_MOCKS=false` | Check wallets, transactions, transfer, recurring rule, receipt upload (`receipts/<user id>/...`), offline then online sync, and the seed SQL. |
 | 4 | Transaction details screen | Decision | Listed in the plan; today it is the edit screen. Either build a read-only details page or change the plan text. |
