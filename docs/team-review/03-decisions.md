@@ -40,4 +40,18 @@ One row per decision. The owner fills in the last two columns and sends the file
 | M5-D4 | Landscape: reports | M5 | build / record | record | record | Portrait use intended. No overflow at 800x360. At 320x568 with 160% text the new test found two chart legends overflowing; they now wrap, and `reports_small_screen_test.dart` keeps it checked in English and Arabic. |
 >>>>>>> 1077de322b75b8b66a75a250ad511e8dd8a0e336
 
+| M1-U1 | Email confirmation link goes to localhost | M1 | add `emailRedirectTo` + Site URL / turn off confirmation | add `emailRedirectTo` | | |
+| M1-U2 | Onboarding allowance is invisible and the wallet starts empty | M1 (with M2, M3) | add to wallet now / monthly Allowance rule / explain only | monthly rule | | |
+| M3-U1 | Numbers in a different font | M3 | Arabic fallback only in Arabic / explicit Latin font / leave | Arabic only in Arabic | | |
+| M3-U2 | Button style consistency | M3 | one primary style / document the difference | one style | | |
+| M3-U3 | Safe-to-spend explanation and double counting | M3 (with M1, M2) | explain on card / info button / both | both | | |
+| M2-U1 | Category shown twice in a row | M2 | date only / leave | date only | | |
+| M2-U2 | "+" on income | M2 | add / leave | add | | |
+| M2-U3 | Recurring and transfer use the same icon | M2 | different icon / leave | different | | |
+| M2-U4 | Wallet amount size | M2 | larger with shrink-to-fit / leave | larger | | |
+| M2-U5 | Adjust balance | M2 | build / leave | build | | |
+| M2-U6 | Allowance line on Home | M2 (with M1, M3) | add / leave | add after M1-U2 | | |
+| M4-U1 | Walk-through of groups, profile, settings | M4 | report findings | | | |
+| M5-U1 | Walk-through of Reports and export | M5 | report findings | | | |
+
 Rules: M1-D5 and M1-D1 change other members' work, so M1 announces the choice to the team before anyone edits. Every "record" choice means one sentence in the report: portrait use intended, checked for overflow at 800x360 and at 320 px with 160% text.

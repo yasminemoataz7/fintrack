@@ -63,3 +63,18 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 **D7. Unused `mocktail`.** Remove it from `pubspec.yaml` or use it in a test. Recommendation: remove. Decision: ____  Reason: ____  Decide by: ____
 
 **D8. Generated l10n files (with M4).** Untrack them or keep them with `.gitattributes` `eol=lf`. Recommendation: keep tracked with `eol=lf`. Decision: ____  Reason: ____  Decide by: ____
+
+## UI/UX findings from the emulator test (2026-12-23): decide what to do
+
+Found while running the real app on the Android emulator. Each item needs your decision: do it, change it, or decline with a reason.
+
+**M1-U1. The email confirmation link does not work.** After sign-up, the email link opens `http://localhost:3000/?error=access_denied&error_code=otp_expired...`, which nothing serves on a phone.
+- Cause: `signUpWithEmail` in `supabase_auth_service.dart` does not pass `emailRedirectTo`, so Supabase falls back to the project's Site URL, still the default `http://localhost:3000`. Google sign-in and password reset already pass `redirectUrl`.
+- Options: (A) add `emailRedirectTo: redirectUrl` to `signUp(...)` and set the Supabase Site URL and Redirect URLs to `io.fintrack.app://login-callback`; (B) turn off "Confirm email" for the demo project (weaker, but no email step).
+- Recommendation: A. It must be done before real users sign up on the shared project.
+- Decision: ____  Reason: ____  Decide by: ____
+
+**M1-U2. The monthly allowance entered in onboarding is invisible.** The user enters 3000 and the allowance day, then sees a wallet at 0 EGP and the number nowhere. It feeds only "Safe to spend today" on Budgets. The first wallet is created empty.
+- Options: (A) after the allowance step, ask "Add this month's allowance to your first wallet now?" and create the wallet with that opening balance; (B) create a monthly "Allowance" income rule on the allowance day using M2's recurring rules, so the balance fills itself; (C) only explain it: add a sentence under the allowance field saying what it is used for.
+- Recommendation: B, together with M2-U6 (allowance line on Home). Needs M3 to confirm the allowance is not counted twice in safe-to-spend (see M3-U3).
+- Decision: ____  Reason: ____  Decide by: ____
