@@ -51,3 +51,22 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 **D4. Landscape for budgets and goals.** Build a two-column layout in landscape (Lecture 7 slide 15) or record that portrait-only use is intended (no overflow was found at 800x360). Recommendation: record it, unless time remains. Decision: ____  Reason: ____  Decide by: ____
 
 **D5. Which recurring rules count as "upcoming" in safe-to-spend.** Decide and write down how paused rules and overdue rules are treated, so the formula and M2's rules agree. Decision: ____  Reason: ____  Decide by: ____
+
+## UI/UX findings from the emulator test (2026-12-23): decide what to do
+
+Found while running the real app on the Android emulator. Each item needs your decision: do it, change it, or decline with a reason.
+
+**M3-U1. Numbers use a different font from the text.** On Home, Wallets and Budgets, amounts such as "EGP 450.00" and the year in "December 2026" look serif next to the sans-serif words around them.
+- Likely cause (not yet confirmed): commit `8d4b3db` (Dec 17) set `fontFamilyFallback = ['NotoNaskhArabic']` on the whole theme. With no main font set, the Arabic font is first in line for any glyph it has, including digits and bold letters.
+- To confirm: remove `fontFamilyFallback` from `app_theme.dart` (lines 57 and 66) and re-run; the digits should turn sans-serif.
+- Options: (A) apply the Arabic fallback only when the app language is Arabic; (B) set an explicit Latin font first, then the Arabic one; (C) leave it and call it a design choice.
+- Recommendation: A. Check Arabic mode afterwards.
+- Decision: ____  Reason: ____  Decide by: ____
+
+**M3-U2. Button styles are not consistent.** Budgets shows a black "Set a budget" button while the rest of the app uses mint buttons and a mint floating button. Pick one primary button style and use it everywhere, or document why this one differs.
+- Decision: ____  Reason: ____  Decide by: ____
+
+**M3-U3. Safe-to-spend is not explained, and may clash with the allowance idea.** The card says "Safe to spend today EGP 327.78 · 9 days until your allowance". That is (3000 allowance - 50 spent) / 9 days, but the user's wallet shows 450, so two different amounts of money look unrelated. Decide with M1 (M1-U2) and M2 (M2-U6): if the allowance becomes real income in a wallet, confirm that safe-to-spend does not count it twice. Add one line of explanation or an info button on the card.
+- Decision: ____  Reason: ____  Decide by: ____
+
+**Also noticed.** The test `turning budget alerts on shows an alert for each budget at 80%+ (once)` failed once in a full run and passed when run alone. It looks timing-dependent; check for a real-clock dependency.
