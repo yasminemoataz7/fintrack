@@ -20,6 +20,7 @@
   "monthlyAllowance": "Monthly allowance (EGP)",
   "allowanceDay": "Allowance arrives on day",
   "allowanceDayHint": "Day of the month, 1–31",
+  "allowanceHelp": "Used to work out how much you can safely spend each day. It isn't added to a wallet.",
   "finish": "Finish",
   "home": "Home",
   "budgets": "Budgets",

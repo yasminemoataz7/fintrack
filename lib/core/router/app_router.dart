@@ -12,7 +12,6 @@ import '../../features/auth/ui/splash_screen.dart';
 import '../../features/auth/ui/welcome_screen.dart';
 import '../../features/budgets/ui/budget_detail_screen.dart';
 import '../../features/budgets/ui/budgets_screen.dart';
-import '../../features/categories/ui/categorise_test_screen.dart';
 import '../../features/goals/ui/add_contribution_screen.dart';
 import '../../features/goals/ui/goal_detail_screen.dart';
 import '../../features/goals/ui/goals_screen.dart';
@@ -32,7 +31,6 @@ import '../../features/transactions/ui/home_screen.dart';
 import '../../features/transactions/ui/search_transactions_screen.dart';
 import '../../features/wallets/ui/transfer_screen.dart';
 import '../../features/wallets/ui/wallets_screen.dart';
-import '../sync/ui/offline_test_screen.dart';
 import '../widgets/main_shell.dart';
 import 'routes.dart';
 import 'package:flutter/foundation.dart';
@@ -45,14 +43,22 @@ String? authRedirect({
   required bool onboardingDone,
   bool recoveringPassword = false,
 }) {
-  if (loading) return location == Routes.splash ? null : Routes.splash;
 
+  //lw lesa byload aft7 al splash,if condtion lw true:lw false
+  if (loading) return location == Routes.splash ? null : Routes.splash;
+//check lw pages de whda mn authpaths
   final onAuthPage = Routes.authPaths.contains(location);
+
+//lw not signed in send to welcome page
   if (!signedIn) return onAuthPage ? null : Routes.welcome;
+  //in reset password thing
   if (recoveringPassword) {
     return location == Routes.resetPassword ? null : Routes.resetPassword;
   }
+//you have to finish onboarding ashan afth home
   if (!onboardingDone) return location == Routes.onboarding ? null : Routes.onboarding;
+
+
   if (onAuthPage ||
       location == Routes.splash ||
       location == Routes.onboarding ||
@@ -62,32 +68,31 @@ String? authRedirect({
   return null;
 }
 
-final routerProvider = Provider<GoRouter>((ref) {
-  // Re-run redirect whenever auth or profile state changes.
+final routerProvider = Provider<GoRouter>((ref) {//gorouter de package al feha routes of my app
   final refresh = ValueNotifier<int>(0);
-  ref.listen(authStateProvider, (_, __) => refresh.value++);
+  ref.listen(authStateProvider, (_, __) => refresh.value++);//lama state bta3t ay hd ttghyr fel auth inc the val
   ref.listen(myProfileProvider, (_, __) => refresh.value++);
   ref.listen(passwordRecoveryProvider, (_, __) => refresh.value++);
-  ref.onDispose(refresh.dispose);
+  ref.onDispose(refresh.dispose);//close it and free its space
 
   return GoRouter(
-    initialLocation: Routes.splash,
-    refreshListenable: refresh,
+    initialLocation: Routes.splash,//first screen
+    refreshListenable: refresh,//listenn y3ny akhly baly mn lw refresh atghyr
+
     redirect: (context, state) {
-      final auth = ref.read(authStateProvider);
-      final profile = ref.read(myProfileProvider);
-      final signedIn = auth.valueOrNull != null;
+      final auth = ref.read(authStateProvider); //bshof current sigin state
+      final profile = ref.read(myProfileProvider);//khls onboarding aw la?
+      final signedIn = auth.valueOrNull != null;//user wla no
       return authRedirect(
-        location: state.matchedLocation,
-        // Only the first profile load counts: reloading it after an edit
-        // (Edit profile, M4) must not bounce the user to the splash screen.
+        location: state.matchedLocation,//state de al hwa awez yro7ha fa hyro7
+
         loading: auth.isLoading || (signedIn && profile.isLoading && !profile.hasValue),
         signedIn: signedIn,
         onboardingDone: profile.valueOrNull?.onboardingDone ?? false,
-        recoveringPassword: ref.read(passwordRecoveryProvider),
+        recoveringPassword: ref.read(passwordRecoveryProvider),//lw dost ala reset password
       );
     },
-    routes: [
+    routes: [//hena baa khlas user hyro7 al mkan al hwa awzo
       GoRoute(path: Routes.splash, builder: (_, __) => const SplashScreen()),
       GoRoute(path: Routes.welcome, builder: (_, __) => const WelcomeScreen()),
       GoRoute(path: Routes.login, builder: (_, __) => const LoginScreen()),
@@ -198,11 +203,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 GoRoute(path: 'settings', builder: (_, __) => const SettingsScreen()),
                 GoRoute(path: 'edit', builder: (_, __) => const EditProfileScreen()),
-                GoRoute(path: 'categories', builder: (_, __) => const CategoriesManagerScreen()),
-                if (kDebugMode) ...[
-                  GoRoute(path: 'offline-test', builder: (_, __) => const OfflineTestScreen()),
-                  GoRoute(path: 'categorise-test', builder: (_, __) => const CategoriseTestScreen()),
-                ],
+                GoRoute(path: 'categories', builder: (_, __) => const CategoriesManagerScreen())
               ],
             ),
           ]),

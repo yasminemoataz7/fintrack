@@ -8,11 +8,13 @@ import 'core/config/env.dart';
 import 'core/settings/settings_providers.dart';
 import 'core/utils/arabic_digits.dart';
 
+//async msh btkhly al main y run gher ama ttcheck awel al if the tht
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
+  WidgetsFlutterBinding.ensureInitialized(); //Connects Flutter's engine to the platform.
   useSameDigitsInArabicDates();
-  await Env.load();
+  await Env.load(); //btakhod supabase url mn .env we tlwdo
 
+  //ashan supabase tshtghl ama nbaa tfyeen al mocks bs
   if (!Env.useMocks) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
@@ -20,12 +22,13 @@ Future<void> main() async {
     );
   }
 
-  // Saved theme + language (M4), read before the first frame so the app
+  // Saved theme + language (M4), sharedprenfesc zy notes keda 3n akhet state f run mslan dark mode is on keda
+  //ashan when you run again akher state tbaa saved
   // never flashes the wrong theme.
   final prefs = await SharedPreferences.getInstance();
 
   runApp(ProviderScope(
-    overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+    overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],//ashan akhod al shared prefrences we ahoto fel providor bta3o
     child: const FinTrackApp(),
   ));
 }

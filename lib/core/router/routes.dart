@@ -1,7 +1,6 @@
-/// All route paths in one place. Add yours here, never hard-code strings.
 class Routes {
   Routes._();
-
+//strings ashan mghltsh fel ktaba we adkhl aaltol klmat de
   static const splash = '/splash';
   static const welcome = '/welcome';
   static const login = '/login';
@@ -13,7 +12,7 @@ class Routes {
   // Bottom navigation tabs
   static const home = '/home';
   static const addTransaction = '/home/add';
-  static String editTransaction(String id) => '/home/transaction/$id';
+  static String editTransaction(String id) => '/home/transaction/$id'; //dol keda ashan bykhdo id fa amlto function
   static const searchTransactions = '/home/search';
   static const recurring = '/home/recurring';
   static const addRecurring = '/home/recurring/add';
@@ -34,8 +33,6 @@ class Routes {
   static const settings = '/profile/settings'; // M4
   static const editProfile = '/profile/edit'; // M4
   static const categoriesManager = '/profile/categories'; // M4
-  static const offlineTest = '/profile/offline-test'; // debug builds only
-  static const categoriseTest = '/profile/categorise-test'; // debug builds only
 
   static const authPaths = {welcome, login, signUp, forgotPassword};
 }

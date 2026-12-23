@@ -665,7 +665,7 @@ class _EgpPrefix extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('kCurrencyCode', style: TextStyle(fontSize: 13, color: AppColors.grey)),
+            Text(kCurrencyCode, style: TextStyle(fontSize: 13, color: AppColors.grey)),
           ],
         ),
       );

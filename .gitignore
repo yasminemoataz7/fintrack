@@ -34,3 +34,4 @@ ios/Flutter/flutter_export_environment.sh
 ios/Runner/GeneratedPluginRegistrant.*
 .env.*
 !.env.example
+hs_err_pid*.log
