@@ -14,7 +14,7 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = AppLocalizations.of(context);
+    final t = AppLocalizations.of(context); //y2ma bel user hyn2eh y2ma his own phone language
     final ink = Theme.of(context).colorScheme.onSurface;
     final headline = Theme.of(context).textTheme.headlineSmall?.copyWith(
           fontWeight: FontWeight.w700,
@@ -24,14 +24,13 @@ class WelcomeScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
+          padding: const EdgeInsets.symmetric(horizontal: 24),//mben edge wel design
           child: Column(
             children: [
               const SizedBox(height: 32),
               const BrandLogo(),
               const Spacer(),
               const Illustration(
-                asset: 'assets/illustrations/welcome.png',
                 icons: [
                   Icons.account_balance_wallet_outlined,
                   Icons.payments_outlined,
@@ -42,9 +41,9 @@ class WelcomeScreen extends StatelessWidget {
                 height: 240,
               ),
               const SizedBox(height: 40),
-              Wrap(
+              Wrap(  //make them in a row and make new line lw mfesh space
                 alignment: WrapAlignment.center,
-                spacing: 8,
+                spacing: 8, //mben items in the same row
                 children: [
                   Text(t.welcomeTitleStart, style: headline),
                   Column(
@@ -60,7 +59,7 @@ class WelcomeScreen extends StatelessWidget {
                 ],
               ),
               Text(t.welcomeTitleEnd, style: headline),
-              const Spacer(),
+              const Spacer(), //takes up left spaceing
               _NextButton(
                 key: const Key('welcome-next'),
                 onTap: () => context.go(Routes.signUp),
@@ -82,7 +81,7 @@ class _NextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final isDark = Theme.of(context).brightness == Brightness.dark;//check lw app dark or light themed ashan circle
     return Container(
       padding: const EdgeInsets.all(6),
       decoration: BoxDecoration(
@@ -92,7 +91,7 @@ class _NextButton extends StatelessWidget {
       child: Material(
         color: AppColors.mint,
         shape: const CircleBorder(),
-        child: InkWell(
+        child: InkWell( //bydetect ama aamel tap
           customBorder: const CircleBorder(),
           onTap: onTap,
           child: const SizedBox.square(

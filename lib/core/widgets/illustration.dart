@@ -12,26 +12,36 @@ import '../theme/app_theme.dart';
 class Illustration extends StatelessWidget {
   const Illustration({
     super.key,
-    required this.asset,
+    this.asset,
     required this.icons,
     this.height = 140,
   });
 
-  final String asset;
+  /// Optional. If it's null, the icon composition is drawn.
+  final String? asset;
 
   /// First icon is drawn big in the middle; the rest float around it.
   final List<IconData> icons;
   final double height;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
+  Widget build(BuildContext context) {
+    final path = asset;
+    if (path == null) {
+      return SizedBox(
         height: height,
-        child: Image.asset(
-          asset,
-          fit: BoxFit.contain,
-          errorBuilder: (_, __, ___) => _IconComposition(icons: icons, height: height),
-        ),
+        child: _IconComposition(icons: icons, height: height),
       );
+    }
+    return SizedBox(
+      height: height,
+      child: Image.asset(
+        path,
+        fit: BoxFit.contain,
+        errorBuilder: (_, __, ___) => _IconComposition(icons: icons, height: height),
+      ),
+    );
+  }
 }
 
 class _IconComposition extends StatelessWidget {
