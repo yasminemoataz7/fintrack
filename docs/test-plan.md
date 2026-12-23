@@ -2,26 +2,24 @@
 
 ## Automated tests
 
-703 tests on 23 December 2026, run with `flutter test`. CI runs
+726 tests on 23 December 2026, run with `flutter test`. CI runs
 `flutter analyze` and all tests on every pull request into `develop` or `main`.
-702 pass. One fails: "saves an expense, then edits and deletes it" in
-`money_screens_test.dart` (M2). It expects EGP 3,500.00 once on the home
-screen and finds it twice.
+All of them pass.
 
 | Area | Owner | Tests | What they cover |
 | --- | --- | --- | --- |
-| App start, login redirect, sync, validators | M1 / M2 | 30 | `app_test.dart`, `core/` |
+| App start, login redirect, sync, validators | M1 / M2 / M4 | 31 | `app_test.dart`, `core/` |
 | Category suggestions (rules, Naive Bayes) | M1 | 25 | `category_suggester_test.dart`, `naive_bayes_test.dart` |
-| Money screens, search, wallets, transactions, recurring rules, demo data | M2 | 51 | `money_screens_test.dart`, `search_transactions_test.dart`, `local_m2_repositories_test.dart`, `mock_repositories_test.dart`, `recurring_rules_test.dart`, `demo_data_test.dart` |
+| Money screens, search, wallets, transactions, recurring rules, demo data | M2 | 55 | `money_screens_test.dart`, `search_transactions_test.dart`, `local_m2_repositories_test.dart`, `mock_repositories_test.dart`, `recurring_rules_test.dart`, `demo_data_test.dart` |
 | Receipts (parsing, scan, upload) | M2 | 28 | `receipt_*_test.dart` |
 | Budgets and income allocation | M3 | 132 | `budgets/` |
 | Goals | M3 | 89 | `goals/` |
 | Notifications and allowance dates | M3 | 79 | `notifications/`, `allowance_dates_test.dart` |
-| Groups and split expenses | M4 | 56 | `groups/`: splits, debt simplifier, screens, every group action without internet |
-| Profile, settings, categories manager | M4 | 25 | `profile/`: saved theme and language, categories, edit profile, phone format |
+| Groups and split expenses | M4 | 67 | `groups/`: splits, debt simplifier, screens, wording, undoing payments, every group action without internet |
+| Profile, settings, categories manager | M4 | 32 | `profile/`: saved theme and language, categories, edit profile, phone format, sign-out warning |
 | Localisation | M4 | 1 | `l10n_keys_test.dart`: English and Arabic have the same keys |
 | Reports, forecast, unusual days, export | M5 | 187 | `reports/` |
-| **Total** | | **703** | |
+| **Total** | | **726** | |
 
 Automated tests use fake data or a local database. They do not reach the real
 Supabase project.

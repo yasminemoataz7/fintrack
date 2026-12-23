@@ -16,6 +16,7 @@ Future<void> showSettleUpSheet(
   BuildContext context, {
   required String groupId,
   required Payment payment,
+  required String title,
   required String fromName,
   required String toName,
 }) =>
@@ -23,7 +24,7 @@ Future<void> showSettleUpSheet(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => SettleUpSheet(groupId: groupId, payment: payment, fromName: fromName, toName: toName),
+      builder: (_) => SettleUpSheet(groupId: groupId, payment: payment, title: title, fromName: fromName, toName: toName),
     );
 
 class SettleUpSheet extends ConsumerStatefulWidget {
@@ -31,12 +32,18 @@ class SettleUpSheet extends ConsumerStatefulWidget {
     super.key,
     required this.groupId,
     required this.payment,
+    required this.title,
     required this.fromName,
     required this.toName,
   });
 
   final String groupId;
   final Payment payment;
+
+  /// "Omar pays you"
+  final String title;
+
+  /// Full names, for the avatars.
   final String fromName;
   final String toName;
 
@@ -84,7 +91,7 @@ class _SettleUpSheetState extends ConsumerState<SettleUpSheet> {
       final messenger = ScaffoldMessenger.of(context);
       final text = AppLocalizations.of(context).paymentRecorded;
       Navigator.of(context).pop();
-      messenger.showSnackBar(SnackBar(content: Text(text)));
+      showGroupMessage(messenger, text);
     } catch (e) {
       if (mounted) setState(() => _error = groupErrorText(context, e));
     } finally {
@@ -117,12 +124,13 @@ class _SettleUpSheetState extends ConsumerState<SettleUpSheet> {
               ],
             ),
             const SizedBox(height: 8),
-            Text(t.paysTo(widget.fromName, widget.toName), textAlign: TextAlign.center),
+            Text(widget.title, textAlign: TextAlign.center),
             const SizedBox(height: 16),
+            FieldLabel(t.amountEgp),
             AppTextField(
               key: const Key('settle-amount'),
               controller: _amount,
-              hint: t.amountEgp,
+              hint: '0.00',
               icon: Icons.payments_outlined,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
               textInputAction: TextInputAction.done,
@@ -131,6 +139,11 @@ class _SettleUpSheetState extends ConsumerState<SettleUpSheet> {
             ),
             const SizedBox(height: 6),
             Text(t.settleHint, style: Theme.of(context).textTheme.bodySmall, textAlign: TextAlign.center),
+            const SizedBox(height: 6),
+            Text(t.groupsWalletNote,
+                key: const Key('settle-wallet-note'),
+                style: Theme.of(context).textTheme.bodySmall,
+                textAlign: TextAlign.center),
             if (_error != null) ...[
               const SizedBox(height: 12),
               Text(_error!,

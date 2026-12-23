@@ -733,6 +733,100 @@
     }
   },
   "allSettled": "Everyone is settled up 🎉",
+  "youPay": "You pay {name}",
+  "@youPay": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paysYou": "{name} pays you",
+  "@paysYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youPaid": "You paid {name}",
+  "@youPaid": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "paidYou": "{name} paid you",
+  "@paidYou": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youPaidOn": "You paid · {date}",
+  "@youPaidOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "youGetBack": "get back {amount}",
+  "@youGetBack": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "youOweShort": "owe {amount}",
+  "@youOweShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "deletePaymentTitle": "Delete this payment?",
+  "deletePaymentBody": "The debt comes back as it was before.",
+  "deleteGroupUnsettledBody": "Some members still owe money. The group, its expenses and its debts are deleted for everyone.",
+  "expenseAdded": "Expense added",
+  "expenseLabel": "Description",
+  "currencyShort": "EGP",
+  "groupAddFriendsFirst": "Add your friends first, then share costs with them.",
+  "groupsWalletNote": "This only updates the group, not your wallet. If you paid, add it to your wallet too.",
+  "signOutPendingTitle": "Changes not uploaded yet",
+  "signOutPendingBody": "{count, plural, =1{1 change is} other{{count} changes are}} only on this phone and will be lost if you sign out now. Connect to the internet and try again.",
+  "@signOutPendingBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "staySignedIn": "Stay signed in",
+  "signOutAnyway": "Sign out anyway",
+  "defaultCategoryName": "{slug, select, cat_food_drinks{Food & Drinks} cat_groceries{Groceries} cat_transport{Transport} cat_rent_housing{Rent & Housing} cat_mobile_internet{Mobile & Internet} cat_education{Education} cat_entertainment{Entertainment} cat_shopping{Shopping} cat_health{Health} cat_subscriptions{Subscriptions} cat_other{Other} cat_allowance{Allowance} cat_freelance{Freelance} cat_tutoring{Tutoring} cat_gift{Gift} cat_other_income{Other income} other{{name}}}",
+  "@defaultCategoryName": {
+    "placeholders": {
+      "slug": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryIconName": "{icon, select, restaurant{Restaurant} local_grocery_store{Shopping cart} directions_bus{Bus} home{Home} phone_android{Phone} school{Education} movie{Movies} shopping_bag{Shopping bag} local_hospital{Health} subscriptions{Subscriptions} more_horiz{Other} account_balance_wallet{Wallet} laptop{Laptop} menu_book{Book} card_giftcard{Gift} attach_money{Money} local_cafe{Coffee} fastfood{Fast food} local_taxi{Taxi} local_gas_station{Fuel} flight{Travel} sports_esports{Games} fitness_center{Sports} checkroom{Clothes} spa{Beauty} pets{Pets} celebration{Party} volunteer_activism{Charity} work{Work} savings{Savings} music_note{Music} build{Repairs} local_laundry_service{Laundry} print{Printing} other{Icon}}",
+  "@categoryIconName": {
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      }
+    }
+  },
   "paysTo": "{from} pays {to}",
   "@paysTo": {
     "placeholders": {
@@ -1011,5 +1105,17 @@
       }
     }
   },
-  "notifBillFallbackName": "A bill"
+  "notifBillFallbackName": "A bill",
+  "adjustBalance": "Adjust balance",
+  "adjustBalanceHint": "Type what this wallet really holds now. We record the difference as a correction.",
+  "realBalance": "Real balance (EGP)",
+  "balanceCorrection": "Balance correction",
+  "balanceAdjusted": "Balance updated",
+  "allowanceLine": "Monthly allowance {amount} · in {days} days",
+  "@allowanceLine": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "days": {"type": "int"}
+    }
+  }
 }

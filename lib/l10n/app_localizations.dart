@@ -2066,6 +2066,132 @@ abstract class AppLocalizations {
   /// **'Everyone is settled up 🎉'**
   String get allSettled;
 
+  /// No description provided for @youPay.
+  ///
+  /// In en, this message translates to:
+  /// **'You pay {name}'**
+  String youPay(String name);
+
+  /// No description provided for @paysYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} pays you'**
+  String paysYou(String name);
+
+  /// No description provided for @youPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid {name}'**
+  String youPaid(String name);
+
+  /// No description provided for @paidYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paid you'**
+  String paidYou(String name);
+
+  /// No description provided for @youPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'You paid · {date}'**
+  String youPaidOn(String date);
+
+  /// No description provided for @youGetBack.
+  ///
+  /// In en, this message translates to:
+  /// **'get back {amount}'**
+  String youGetBack(String amount);
+
+  /// No description provided for @youOweShort.
+  ///
+  /// In en, this message translates to:
+  /// **'owe {amount}'**
+  String youOweShort(String amount);
+
+  /// No description provided for @deletePaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this payment?'**
+  String get deletePaymentTitle;
+
+  /// No description provided for @deletePaymentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The debt comes back as it was before.'**
+  String get deletePaymentBody;
+
+  /// No description provided for @deleteGroupUnsettledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Some members still owe money. The group, its expenses and its debts are deleted for everyone.'**
+  String get deleteGroupUnsettledBody;
+
+  /// No description provided for @expenseAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense added'**
+  String get expenseAdded;
+
+  /// No description provided for @expenseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get expenseLabel;
+
+  /// No description provided for @currencyShort.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get currencyShort;
+
+  /// No description provided for @groupAddFriendsFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your friends first, then share costs with them.'**
+  String get groupAddFriendsFirst;
+
+  /// No description provided for @groupsWalletNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This only updates the group, not your wallet. If you paid, add it to your wallet too.'**
+  String get groupsWalletNote;
+
+  /// No description provided for @signOutPendingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes not uploaded yet'**
+  String get signOutPendingTitle;
+
+  /// No description provided for @signOutPendingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change is} other{{count} changes are}} only on this phone and will be lost if you sign out now. Connect to the internet and try again.'**
+  String signOutPendingBody(int count);
+
+  /// No description provided for @staySignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get staySignedIn;
+
+  /// No description provided for @signOutAnyway.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get signOutAnyway;
+
+  /// No description provided for @defaultCategoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'{slug, select, cat_food_drinks{Food & Drinks} cat_groceries{Groceries} cat_transport{Transport} cat_rent_housing{Rent & Housing} cat_mobile_internet{Mobile & Internet} cat_education{Education} cat_entertainment{Entertainment} cat_shopping{Shopping} cat_health{Health} cat_subscriptions{Subscriptions} cat_other{Other} cat_allowance{Allowance} cat_freelance{Freelance} cat_tutoring{Tutoring} cat_gift{Gift} cat_other_income{Other income} other{{name}}}'**
+  String defaultCategoryName(String slug, String name);
+
+  /// No description provided for @categoryIconName.
+  ///
+  /// In en, this message translates to:
+  /// **'{icon, select, restaurant{Restaurant} local_grocery_store{Shopping cart} directions_bus{Bus} home{Home} phone_android{Phone} school{Education} movie{Movies} shopping_bag{Shopping bag} local_hospital{Health} subscriptions{Subscriptions} more_horiz{Other} account_balance_wallet{Wallet} laptop{Laptop} menu_book{Book} card_giftcard{Gift} attach_money{Money} local_cafe{Coffee} fastfood{Fast food} local_taxi{Taxi} local_gas_station{Fuel} flight{Travel} sports_esports{Games} fitness_center{Sports} checkroom{Clothes} spa{Beauty} pets{Pets} celebration{Party} volunteer_activism{Charity} work{Work} savings{Savings} music_note{Music} build{Repairs} local_laundry_service{Laundry} print{Printing} other{Icon}}'**
+  String categoryIconName(String icon);
+
   /// No description provided for @paysTo.
   ///
   /// In en, this message translates to:
@@ -2707,6 +2833,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A bill'**
   String get notifBillFallbackName;
+
+  /// No description provided for @adjustBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust balance'**
+  String get adjustBalance;
+
+  /// No description provided for @adjustBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type what this wallet really holds now. We record the difference as a correction.'**
+  String get adjustBalanceHint;
+
+  /// No description provided for @realBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Real balance (EGP)'**
+  String get realBalance;
+
+  /// No description provided for @balanceCorrection.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance correction'**
+  String get balanceCorrection;
+
+  /// No description provided for @balanceAdjusted.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance updated'**
+  String get balanceAdjusted;
+
+  /// No description provided for @allowanceLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly allowance {amount} · in {days} days'**
+  String allowanceLine(String amount, int days);
 }
 
 class _AppLocalizationsDelegate

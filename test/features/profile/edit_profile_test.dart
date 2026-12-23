@@ -1,10 +1,13 @@
+import 'package:fintrack/app.dart';
 import 'package:fintrack/core/providers.dart';
+import 'package:fintrack/core/router/routes.dart';
 import 'package:fintrack/core/theme/app_theme.dart';
 import 'package:fintrack/core/validation/validators.dart';
 import 'package:fintrack/features/auth/data/auth_models.dart';
 import 'package:fintrack/features/auth/data/auth_service.dart';
 import 'package:fintrack/features/auth/logic/auth_providers.dart';
 import 'package:fintrack/features/profile/ui/edit_profile_screen.dart';
+import 'package:fintrack/features/transactions/ui/home_screen.dart';
 import 'package:fintrack/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -102,6 +105,34 @@ void main() {
     expect(repo.profile.monthlyAllowance, 3500.50);
     expect(repo.profile.allowanceDay, 25);
     expect(repo.profile.phone, '+201012345678');
+  });
+
+  // Uses the app's own router: it refreshes when the profile reloads, which
+  // used to put Edit profile back on screen with the old values.
+  testWidgets('in the real app, saving goes back to Profile with the new values', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(800, 1800);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(ProviderScope(
+      overrides: [useMocksProvider.overrideWithValue(true)],
+      child: const FinTrackApp(),
+    ));
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(HomeScreen))).go(Routes.profile);
+    await tester.pumpAndSettle();
+
+    await tester.tap(byKey('profile-edit'));
+    await tester.pumpAndSettle();
+    await tester.enterText(byKey('profile-day'), '25');
+    await save(tester);
+    expect(byKey('profile-save'), findsNothing);
+    expect(find.text(t.profileSaved), findsOneWidget);
+    expect(find.text(t.allowanceOnDay(25)), findsOneWidget);
+
+    // Opening it again starts from the saved value.
+    await tester.tap(byKey('profile-edit'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextFormField, '25'), findsOneWidget);
   });
 
   testWidgets('name and university are required', (tester) async {

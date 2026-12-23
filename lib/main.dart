@@ -6,9 +6,11 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'app.dart';
 import 'core/config/env.dart';
 import 'core/settings/settings_providers.dart';
+import 'core/utils/arabic_digits.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  useSameDigitsInArabicDates();
   await Env.load();
 
   if (!Env.useMocks) {

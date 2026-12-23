@@ -60,9 +60,12 @@ L7 Firebase, dark mode and responsive UI, L8 sqflite.
 | **Groups are online-only** | Groups, shared expenses and settlements need internet. Without it the app shows "No internet connection. Groups need to be online." in the app's language, and a half-filled expense form is kept so the user can retry. Everything else (wallets, transactions, budgets, goals, reports) works offline. | A group is shared, so every member must see the same balances. Next step: a read-only copy of groups on the phone. |
 | **One JSON table on the phone** | All eight synced tables are stored in one local table as JSON. There are no per-table columns, SQL filters or indexes; filtering runs in Dart. The local schema is version 1 with no migration path yet. | One sync engine serves every module. It suits hundreds to a few thousand rows. Next step: a typed table for transactions, with a migration (L8 s24). |
 | **Balance conflicts** | The wallet balance is stored, and the latest change wins. If two phones add an expense offline, both expenses are kept but the balance misses one of them. | Next step: calculate the balance from an opening balance plus all entries, so it cannot conflict. |
-| **Local writes are not atomic** | A transaction and its wallet balance are saved one after the other. A crash exactly between them leaves the balance one entry behind. | Checks run first, so ordinary errors write nothing. The all-or-nothing write for several rows now exists (`SyncedTable.saveMany`, L8 s21-22); next step: use it when saving transactions and transfers. Group expenses and their splits are already saved together by a database function. |
 | **Arabic receipts** | The scanner reads Latin letters only. Arabic words are missed; the user confirms every field before saving. | Reading happens on the phone for privacy, offline use and no cost. A cloud service could read Arabic but needs internet, consent and a protected key. |
 | **Portrait use** | There is no separate landscape layout. | FinTrack is meant for portrait use. It was checked for overflow at 800x360 and at 320 px with 160% text. |
+
+Solved since the review: a transaction or transfer and its wallet balances are
+now saved in one all-or-nothing write (`SyncedTable.saveMany`, L8 s21-22), so a
+crash cannot leave a balance out of step.
 
 ## Text for the user manual
 

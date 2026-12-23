@@ -39,6 +39,9 @@ abstract class GroupRepository {
   /// Records that [Settlement.fromUser] paid [Settlement.toUser].
   Future<Settlement> addSettlement(Settlement settlement);
 
+  /// Undoes a recorded payment. Only the two people in it can.
+  Future<void> deleteSettlement(String settlementId);
+
   /// Every expense and settlement of every group the user is in (used for
   /// the "you owe / you are owed" line on the groups list).
   Stream<List<SharedExpense>> watchAllExpenses();

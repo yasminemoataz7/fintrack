@@ -1165,6 +1165,154 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allSettled => 'Everyone is settled up 🎉';
 
   @override
+  String youPay(String name) {
+    return 'You pay $name';
+  }
+
+  @override
+  String paysYou(String name) {
+    return '$name pays you';
+  }
+
+  @override
+  String youPaid(String name) {
+    return 'You paid $name';
+  }
+
+  @override
+  String paidYou(String name) {
+    return '$name paid you';
+  }
+
+  @override
+  String youPaidOn(String date) {
+    return 'You paid · $date';
+  }
+
+  @override
+  String youGetBack(String amount) {
+    return 'get back $amount';
+  }
+
+  @override
+  String youOweShort(String amount) {
+    return 'owe $amount';
+  }
+
+  @override
+  String get deletePaymentTitle => 'Delete this payment?';
+
+  @override
+  String get deletePaymentBody => 'The debt comes back as it was before.';
+
+  @override
+  String get deleteGroupUnsettledBody =>
+      'Some members still owe money. The group, its expenses and its debts are deleted for everyone.';
+
+  @override
+  String get expenseAdded => 'Expense added';
+
+  @override
+  String get expenseLabel => 'Description';
+
+  @override
+  String get currencyShort => 'EGP';
+
+  @override
+  String get groupAddFriendsFirst =>
+      'Add your friends first, then share costs with them.';
+
+  @override
+  String get groupsWalletNote =>
+      'This only updates the group, not your wallet. If you paid, add it to your wallet too.';
+
+  @override
+  String get signOutPendingTitle => 'Changes not uploaded yet';
+
+  @override
+  String signOutPendingBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes are',
+      one: '1 change is',
+    );
+    return '$_temp0 only on this phone and will be lost if you sign out now. Connect to the internet and try again.';
+  }
+
+  @override
+  String get staySignedIn => 'Stay signed in';
+
+  @override
+  String get signOutAnyway => 'Sign out anyway';
+
+  @override
+  String defaultCategoryName(String slug, String name) {
+    String _temp0 = intl.Intl.selectLogic(slug, {
+      'cat_food_drinks': 'Food & Drinks',
+      'cat_groceries': 'Groceries',
+      'cat_transport': 'Transport',
+      'cat_rent_housing': 'Rent & Housing',
+      'cat_mobile_internet': 'Mobile & Internet',
+      'cat_education': 'Education',
+      'cat_entertainment': 'Entertainment',
+      'cat_shopping': 'Shopping',
+      'cat_health': 'Health',
+      'cat_subscriptions': 'Subscriptions',
+      'cat_other': 'Other',
+      'cat_allowance': 'Allowance',
+      'cat_freelance': 'Freelance',
+      'cat_tutoring': 'Tutoring',
+      'cat_gift': 'Gift',
+      'cat_other_income': 'Other income',
+      'other': '$name',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String categoryIconName(String icon) {
+    String _temp0 = intl.Intl.selectLogic(icon, {
+      'restaurant': 'Restaurant',
+      'local_grocery_store': 'Shopping cart',
+      'directions_bus': 'Bus',
+      'home': 'Home',
+      'phone_android': 'Phone',
+      'school': 'Education',
+      'movie': 'Movies',
+      'shopping_bag': 'Shopping bag',
+      'local_hospital': 'Health',
+      'subscriptions': 'Subscriptions',
+      'more_horiz': 'Other',
+      'account_balance_wallet': 'Wallet',
+      'laptop': 'Laptop',
+      'menu_book': 'Book',
+      'card_giftcard': 'Gift',
+      'attach_money': 'Money',
+      'local_cafe': 'Coffee',
+      'fastfood': 'Fast food',
+      'local_taxi': 'Taxi',
+      'local_gas_station': 'Fuel',
+      'flight': 'Travel',
+      'sports_esports': 'Games',
+      'fitness_center': 'Sports',
+      'checkroom': 'Clothes',
+      'spa': 'Beauty',
+      'pets': 'Pets',
+      'celebration': 'Party',
+      'volunteer_activism': 'Charity',
+      'work': 'Work',
+      'savings': 'Savings',
+      'music_note': 'Music',
+      'build': 'Repairs',
+      'local_laundry_service': 'Laundry',
+      'print': 'Printing',
+      'other': 'Icon',
+    });
+    return '$_temp0';
+  }
+
+  @override
   String paysTo(String from, String to) {
     return '$from pays $to';
   }
@@ -1542,4 +1690,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notifBillFallbackName => 'A bill';
+
+  @override
+  String get adjustBalance => 'Adjust balance';
+
+  @override
+  String get adjustBalanceHint =>
+      'Type what this wallet really holds now. We record the difference as a correction.';
+
+  @override
+  String get realBalance => 'Real balance (EGP)';
+
+  @override
+  String get balanceCorrection => 'Balance correction';
+
+  @override
+  String get balanceAdjusted => 'Balance updated';
+
+  @override
+  String allowanceLine(String amount, int days) {
+    return 'Monthly allowance $amount · in $days days';
+  }
 }
