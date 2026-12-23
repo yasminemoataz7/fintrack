@@ -16,7 +16,7 @@ git branch develop
 
 ## 1. First-time setup (everyone)
 
-1. Install Flutter (stable) and run `flutter doctor`.
+1. Install Flutter 3.38.7 (see `.fvmrc`) and run `flutter doctor`.
 2. Clone the repo and switch to `develop`:
    ```bash
    git clone <repo-url> && cd fintrack
@@ -184,7 +184,7 @@ never a raw error.
 | `fl_chart` | M5 | Week 3 |
 | `google_mlkit_text_recognition`, `image_picker` | M2 | Week 5 |
 | `flutter_local_notifications` | M3 | Week 5 |
-| `pdf`, `csv`, `share_plus` | M5 | Week 6 |
+| `pdf`, `share_plus` | M5 | Week 6 (CSV is built by hand, no package) |
 
 ## 8. Supabase setup (M1)
 

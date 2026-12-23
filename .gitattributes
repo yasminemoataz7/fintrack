@@ -1,0 +1,2 @@
+* text=auto eol=lf
+lib/l10n/app_localizations*.dart text eol=lf

@@ -20,6 +20,7 @@ One row per decision. The owner fills in the last two columns and sends the file
 | M3-D3 | Figma claim | M3 | link / delete | | | |
 | M3-D4 | Landscape: budgets, goals | M3 | build / record | record | | |
 | M3-D5 | "Upcoming" recurring rules in safe-to-spend | M3 (with M2) | write down paused / overdue handling | | | |
+<<<<<<< HEAD
 | M4-D1 | Groups without internet | M4 | online-only with message / local read copy | online-only | online-only with message | Shared balances must be the same for every member; an old copy could show wrong debts. |
 | M4-D2 | Generated l10n files | M4 + M1 | untrack / `eol=lf` | `eol=lf` | `eol=lf` | One line in `.gitattributes` stops the false changes on Windows. |
 | M4-D3 | Landscape: groups, profile | M4 | build / record | record | record | Portrait use intended, checked for overflow at 800x360 and at 320 px with 160% text. |
@@ -28,5 +29,15 @@ One row per decision. The owner fills in the last two columns and sends the file
 | M5-D2 | Forecast name | M5 | statistical forecasting / AI feature | statistical | | |
 | M5-D3 | `selectedReportMonthProvider` | M5 | `StateProvider` / `Notifier` | keep | | |
 | M5-D4 | Landscape: reports | M5 | build / record | record | | |
+=======
+| M4-D1 | Groups without internet | M4 | online-only with message / local read copy | online-only | | |
+| M4-D2 | Generated l10n files | M4 + M1 | untrack / `eol=lf` | `eol=lf` | | |
+| M4-D3 | Landscape: groups, profile | M4 | build / record | record | | |
+| M4-D4 | Where the course comparison goes | M4 | report only / report + manual | | | |
+| M5-D1 | `csv` package | M5 | hand-written / add package | hand-written | hand-written | Already written and tested (BOM, CRLF, RFC 4180 quoting, formula protection, fixed number format); no extra dependency. `csv` removed from README and the pubspec comment. |
+| M5-D2 | Forecast name | M5 | statistical forecasting / AI feature | statistical | statistical | It is a 14-day moving average and a mean + 2 SD rule, not a trained model. Honest name; little data, no training, offline, every number explainable. |
+| M5-D3 | `selectedReportMonthProvider` | M5 | `StateProvider` / `Notifier` | keep | keep | Correct on Riverpod 2.6.1, which the project uses. Moving only one of the three `StateProvider`s would mix styles; switch all three together if M1 moves to Riverpod 3.0 (M1-D5). |
+| M5-D4 | Landscape: reports | M5 | build / record | record | record | Portrait use intended. No overflow at 800x360. At 320x568 with 160% text the new test found two chart legends overflowing; they now wrap, and `reports_small_screen_test.dart` keeps it checked in English and Arabic. |
+>>>>>>> 1077de322b75b8b66a75a250ad511e8dd8a0e336
 
 Rules: M1-D5 and M1-D1 change other members' work, so M1 announces the choice to the team before anyone edits. Every "record" choice means one sentence in the report: portrait use intended, checked for overflow at 800x360 and at 320 px with 160% text.
