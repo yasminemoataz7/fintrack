@@ -39,7 +39,16 @@ One row per decision. The owner fills in the last two columns and sends the file
 | M2-U4 | Wallet amount size | M2 | larger with shrink-to-fit / leave | larger | | |
 | M2-U5 | Adjust balance | M2 | build / leave | build | | |
 | M2-U6 | Allowance line on Home | M2 (with M1, M3) | add / leave | add after M1-U2 | | |
-| M4-U1 | Walk-through of groups, profile, settings | M4 | report findings | | | |
+| M4-U1 | Walk-through of groups, profile, settings | M4 | report findings | | done 2026-12-23 | Findings are M4-U2 to M4-U10 in `m4-rawan.md`. |
+| M4-U2 | Edit profile does not close after saving | M4 | fix / leave | fix now | fixed | It looked as if the change was lost, and a second Save wrote the old value back. |
+| M4-U3 | Signing out offline can lose changes | M4 (with M1) | warn first / leave | warn first | fixed: warn first | Signing out wiped changes that were not uploaded. Now the app warns, with "Stay signed in" and "Sign out anyway". Tests in `sign_out_test.dart`. No change to the sync code; tell M1. |
+| M4-U4 | Group payments do not reach the wallet | M4 (with M2) | explain / optional wallet entry / leave | explain | A: explain | A short note in Add expense and in the payment sheet is honest and small. Option B needs M2's wallet code, so it is left out. |
+| M4-U5 | Default categories in English in Arabic mode | M4 (with M2) | translate / leave | translate | translate (categories manager done) | Names are translated when shown; the database is unchanged. M2, M3 and M5 can use `categoryLabel()` on their own screens, which still show English names. |
+| M4-U6 | "You" in group sentences | M4 | separate texts / leave | separate texts | separate texts | "pays You" and "لـ أنت" were wrong grammar. |
+| M4-U7 | Correcting mistakes in groups | M4 | three small fixes / leave | three small fixes | three small fixes | Details show payer and date, a payment can be deleted by the two people in it, and deleting a group mentions open debts. Editing an expense is declined (known limit): delete it and add it again. |
+| M4-U8 | Messages cover the main button | M4 | floating messages / leave | floating | floating messages | The "Add expense" button stays usable, and saving an expense now shows "Expense added". |
+| M4-U9 | Small inconsistencies in groups | M4 | fix / leave | fix | fix | Labels above the fields, EGP on the payment field, the same avatar letter everywhere, and a new group suggests adding friends first. |
+| M4-U10 | Arabic digits, icon names for screen readers | M4 (with M3) | fix / leave | fix | fix: 0-9 in dates | Amounts already use 0-9. Set once in `main.dart`, so it changes Arabic dates in the whole app; tell M3. Category icons have names for screen readers. |
 | M5-U1 | Walk-through of Reports and export | M5 | report findings | | | |
 
 Rules: M1-D5 and M1-D1 change other members' work, so M1 announces the choice to the team before anyone edits. Every "record" choice means one sentence in the report: portrait use intended, checked for overflow at 800x360 and at 320 px with 160% text.

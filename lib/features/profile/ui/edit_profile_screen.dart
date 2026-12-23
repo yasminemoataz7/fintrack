@@ -72,6 +72,8 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
       _busy = true;
       _error = null;
     });
+    // Still usable after this screen has closed, unlike `ref`.
+    final container = ProviderScope.containerOf(context, listen: false);
     try {
       await ref.read(profileRepositoryProvider).updateMyProfile(widget.profile.copyWith(
             fullName: _name.text.trim(),
@@ -79,11 +81,16 @@ class _ProfileFormState extends ConsumerState<_ProfileForm> {
             monthlyAllowance: double.parse(_allowance.text.trim()),
             allowanceDay: int.parse(_day.text.trim()),
           ));
-      ref.invalidate(myProfileProvider);
-      if (!mounted) return;
+      if (!mounted) {
+        container.invalidate(myProfileProvider);
+        return;
+      }
       final messenger = ScaffoldMessenger.of(context);
       final text = AppLocalizations.of(context).profileSaved;
       context.pop();
+      // Reloading the profile refreshes the router. Wait until this screen has
+      // closed, or the router puts it back with the old values.
+      WidgetsBinding.instance.addPostFrameCallback((_) => container.invalidate(myProfileProvider));
       messenger.showSnackBar(SnackBar(content: Text(text)));
     } catch (_) {
       if (mounted) setState(() => _error = AppLocalizations.of(context).budgetSaveError);

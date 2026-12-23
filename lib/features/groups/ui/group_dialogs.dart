@@ -112,7 +112,7 @@ class _AddMemberSheetState extends ConsumerState<AddMemberSheet> {
       final messenger = ScaffoldMessenger.of(context);
       final text = AppLocalizations.of(context).memberAdded(member.name);
       Navigator.of(context).pop();
-      messenger.showSnackBar(SnackBar(content: Text(text)));
+      showGroupMessage(messenger, text);
     } catch (e) {
       if (mounted) setState(() => _error = groupErrorText(context, e));
     } finally {

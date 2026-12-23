@@ -8,6 +8,7 @@ import '../../../core/utils/money.dart';
 import '../../../core/widgets/error_snackbar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/group_models.dart';
+import '../logic/group_providers.dart';
 
 /// Formats EGP in the app's current language.
 String egpOf(BuildContext context, num amount) =>
@@ -33,6 +34,42 @@ String groupErrorText(BuildContext context, Object error) {
 
 void showGroupError(BuildContext context, Object error) =>
     showErrorSnackBar(context, groupErrorText(context, error));
+
+/// Short confirmation, floating above the "Add expense" button so it stays
+/// usable.
+void showGroupMessage(ScaffoldMessengerState messenger, String text) => messenger
+  ..hideCurrentSnackBar()
+  ..showSnackBar(SnackBar(
+    content: Text(text),
+    behavior: SnackBarBehavior.floating,
+    margin: const EdgeInsets.fromLTRB(16, 0, 16, 88),
+  ));
+
+/// "Omar pays Nour", "You pay Omar" or "Omar pays you".
+String paysSentence(AppLocalizations t, GroupDetail d, String from, String to) {
+  if (from == d.currentUserId) return t.youPay(d.nameOf(to));
+  if (to == d.currentUserId) return t.paysYou(d.nameOf(from));
+  return t.paysTo(d.nameOf(from), d.nameOf(to));
+}
+
+/// "Omar paid Nour", "You paid Omar" or "Omar paid you".
+String paidSentence(AppLocalizations t, GroupDetail d, String from, String to) {
+  if (from == d.currentUserId) return t.youPaid(d.nameOf(to));
+  if (to == d.currentUserId) return t.paidYou(d.nameOf(from));
+  return t.paidBack(d.nameOf(from), d.nameOf(to));
+}
+
+/// Label above a form field, like on Edit profile.
+class FieldLabel extends StatelessWidget {
+  const FieldLabel(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 6),
+        child: Text(text, style: Theme.of(context).textTheme.labelLarge),
+      );
+}
 
 /// "You are owed / You owe / Settled up" in mint, red or grey.
 (String, Color) balanceLook(BuildContext context, double balance) {
