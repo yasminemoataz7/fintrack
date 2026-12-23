@@ -32,7 +32,8 @@ class GroupDetailScreen extends ConsumerWidget {
           if (name != null) await repo.renameGroup(groupId, name);
         case _MenuAction.delete:
           final ok = await confirmDelete(context,
-              title: t.deleteGroupTitle, body: t.deleteGroupBody, keyPrefix: 'group');
+              title: t.deleteGroupTitle,
+              body: d.allSettled ? t.deleteGroupBody : t.deleteGroupUnsettledBody, keyPrefix: 'group');
           if (!ok) return;
           await repo.deleteGroup(groupId);
           if (context.mounted) context.pop();
@@ -144,29 +145,43 @@ class _ExpensesTab extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final d = detail;
     final (text, color) = balanceLook(context, d.myBalance);
+    final alone = d.members.length < 2;
 
     return ListView(
       key: const Key('expenses-list'),
       physics: const AlwaysScrollableScrollPhysics(),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 96),
       children: [
-        GroupCard(
-          child: Row(children: [
-            Icon(Icons.account_balance_wallet_outlined, color: color),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(text,
-                  key: const Key('my-balance'),
-                  style: TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 16)),
-            ),
-          ]),
-        ),
-        const SizedBox(height: 12),
+        // A new group has no balance to show yet.
+        if (d.expenses.isNotEmpty || d.settlements.isNotEmpty) ...[
+          GroupCard(
+            child: Row(children: [
+              Icon(Icons.account_balance_wallet_outlined, color: color),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(text,
+                    key: const Key('my-balance'),
+                    style: TextStyle(color: color, fontWeight: FontWeight.w600, fontSize: 16)),
+              ),
+            ]),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (d.expenses.isEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 48),
-            child: Text(t.noGroupExpenses, key: const Key('expenses-empty'), textAlign: TextAlign.center),
+            child: Text(alone ? t.groupAddFriendsFirst : t.noGroupExpenses,
+                key: const Key('expenses-empty'), textAlign: TextAlign.center),
           ),
+        if (d.expenses.isEmpty && alone && d.isCreator) ...[
+          const SizedBox(height: 16),
+          OutlinedButton.icon(
+            key: const Key('empty-add-member'),
+            onPressed: () => showAddMemberSheet(context, d.group.id),
+            icon: const Icon(Icons.person_add_alt_1_outlined),
+            label: Text(t.addMember),
+          ),
+        ],
         for (final e in d.expenses) ...[
           _ExpenseTile(expense: e, detail: d),
           const SizedBox(height: 8),
@@ -186,8 +201,6 @@ class _ExpenseTile extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final e = expense;
     final me = detail.currentUserId;
-    final payer = e.paidBy == me ? t.you : detail.nameOf(e.paidBy);
-    final date = MaterialLocalizations.of(context).formatShortDate(e.occurredAt);
     final myShare = e.splits.where((s) => s.userId == me).fold<double>(0, (a, s) => a + s.share);
     final canDelete = e.createdBy == me;
 
@@ -206,7 +219,7 @@ class _ExpenseTile extends ConsumerWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(e.description?.isNotEmpty == true ? e.description! : t.groupExpenses,
                 style: const TextStyle(fontWeight: FontWeight.w600), overflow: TextOverflow.ellipsis),
-            Text(t.paidByOn(payer, date), style: Theme.of(context).textTheme.bodySmall),
+            Text(_paidLine(context), style: Theme.of(context).textTheme.bodySmall),
             if (myShare > 0)
               Text(t.yourShare(egpOf(context, myShare)), style: Theme.of(context).textTheme.bodySmall),
           ]),
@@ -224,6 +237,15 @@ class _ExpenseTile extends ConsumerWidget {
         ]),
       ]),
     );
+  }
+
+  /// "You paid · Dec 23, 2026"
+  String _paidLine(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final date = MaterialLocalizations.of(context).formatShortDate(expense.occurredAt);
+    return expense.paidBy == detail.currentUserId
+        ? t.youPaidOn(date)
+        : t.paidByOn(detail.nameOf(expense.paidBy), date);
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -255,6 +277,11 @@ class _ExpenseTile extends ConsumerWidget {
           Text(expense.description ?? '', style: Theme.of(c).textTheme.titleLarge, textAlign: TextAlign.center),
           const SizedBox(height: 4),
           Text('${egpOf(c, expense.amount)} · $splitName', textAlign: TextAlign.center),
+          const SizedBox(height: 4),
+          Text(_paidLine(c),
+              key: const Key('expense-paid-line'),
+              textAlign: TextAlign.center,
+              style: Theme.of(c).textTheme.bodySmall),
           const Divider(height: 24),
           for (final s in expense.splits)
             ListTile(
@@ -271,12 +298,24 @@ class _ExpenseTile extends ConsumerWidget {
   }
 }
 
-class _BalancesTab extends StatelessWidget {
+class _BalancesTab extends ConsumerWidget {
   const _BalancesTab({required this.detail});
   final GroupDetail detail;
 
+  Future<void> _deletePayment(BuildContext context, WidgetRef ref, Settlement s) async {
+    final t = AppLocalizations.of(context);
+    final ok = await confirmDelete(context,
+        title: t.deletePaymentTitle, body: t.deletePaymentBody, keyPrefix: 'payment');
+    if (!ok) return;
+    try {
+      await ref.read(groupRepositoryProvider).deleteSettlement(s.id);
+    } catch (e) {
+      if (context.mounted) showGroupError(context, e);
+    }
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
     final d = detail;
     final me = d.currentUserId;
@@ -302,7 +341,7 @@ class _BalancesTab extends StatelessWidget {
             child: Row(children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(t.paysTo(name(p.from), name(p.to)), style: const TextStyle(fontWeight: FontWeight.w600)),
+                  Text(paysSentence(t, d, p.from, p.to), style: const TextStyle(fontWeight: FontWeight.w600)),
                   Text(egpOf(context, p.amount)),
                 ]),
               ),
@@ -313,7 +352,11 @@ class _BalancesTab extends StatelessWidget {
                   // The theme makes buttons full-width; this one sits in a row.
                   style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
                   onPressed: () => showSettleUpSheet(context,
-                      groupId: d.group.id, payment: p, fromName: name(p.from), toName: name(p.to)),
+                      groupId: d.group.id,
+                      payment: p,
+                      title: paysSentence(t, d, p.from, p.to),
+                      fromName: d.nameOf(p.from),
+                      toName: d.nameOf(p.to)),
                   child: Text(t.markPaid),
                 ),
             ]),
@@ -329,18 +372,30 @@ class _BalancesTab extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             leading: InitialAvatar(d.nameOf(id)),
             title: Text(name(id)),
-            trailing: _BalanceText(balance: d.balances[id] ?? 0),
+            trailing: _BalanceText(balance: d.balances[id] ?? 0, isMe: id == me),
           ),
         if (d.settlements.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(t.paymentsHistory, style: Theme.of(context).textTheme.titleMedium),
           for (final s in d.settlements)
             ListTile(
+              key: Key('settlement-${s.id}'),
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.check_circle_outline, color: AppColors.mint),
-              title: Text(t.paidBack(name(s.fromUser), name(s.toUser))),
+              title: Text(paidSentence(t, d, s.fromUser, s.toUser)),
               subtitle: Text(MaterialLocalizations.of(context).formatShortDate(s.settledAt)),
-              trailing: Text(egpOf(context, s.amount)),
+              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                Text(egpOf(context, s.amount)),
+                // Like recording: only the two people in the payment.
+                if (s.fromUser == me || s.toUser == me)
+                  IconButton(
+                    key: Key('settlement-delete-${s.id}'),
+                    visualDensity: VisualDensity.compact,
+                    tooltip: t.delete,
+                    icon: const Icon(Icons.delete_outline, size: 20),
+                    onPressed: () => _deletePayment(context, ref, s),
+                  ),
+              ]),
             ),
         ],
       ],
@@ -349,8 +404,9 @@ class _BalancesTab extends StatelessWidget {
 }
 
 class _BalanceText extends StatelessWidget {
-  const _BalanceText({required this.balance});
+  const _BalanceText({required this.balance, required this.isMe});
   final double balance;
+  final bool isMe;
 
   @override
   Widget build(BuildContext context) {
@@ -359,8 +415,10 @@ class _BalanceText extends StatelessWidget {
       return Text(t.settledUp, style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant));
     }
     return balance > 0
-        ? Text(t.getsBack(egpOf(context, balance)), style: const TextStyle(color: AppColors.mint))
-        : Text(t.owes(egpOf(context, -balance)), style: TextStyle(color: Theme.of(context).colorScheme.error));
+        ? Text((isMe ? t.youGetBack : t.getsBack)(egpOf(context, balance)),
+            style: const TextStyle(color: AppColors.mint))
+        : Text((isMe ? t.youOweShort : t.owes)(egpOf(context, -balance)),
+            style: TextStyle(color: Theme.of(context).colorScheme.error));
   }
 }
 

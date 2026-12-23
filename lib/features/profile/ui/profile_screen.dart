@@ -8,6 +8,7 @@ import '../../../core/sync/sync_models.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
+import '../../../core/widgets/error_snackbar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/logic/auth_providers.dart';
 
@@ -33,9 +34,48 @@ class ProfileScreen extends ConsumerWidget {
       ),
     );
     if (ok != true) return;
-    // Upload any offline changes before the phone's copy is wiped.
-    await ref.read(syncServiceProvider).syncNow();
-    await ref.read(authServiceProvider).signOut();
+    // Upload any offline changes: signing out wipes the phone's copy.
+    final sync = ref.read(syncServiceProvider);
+    final store = ref.read(localStoreProvider);
+    final status = await sync.syncNow();
+    var waiting = await store.watchPendingCount().first;
+    if (waiting > 0 && status.state == SyncState.idle) {
+      // That sync may have started before the newest change: try once more.
+      await sync.syncNow();
+      waiting = await store.watchPendingCount().first;
+    }
+    if (!context.mounted) return;
+    if (waiting > 0 && !await _confirmLosing(context, waiting)) return;
+    try {
+      await ref.read(authServiceProvider).signOut();
+    } catch (_) {
+      if (context.mounted) showErrorSnackBar(context, t.errGeneric);
+    }
+  }
+
+  /// Some changes couldn't be uploaded (no internet, or the server refused
+  /// them). True only if the user accepts losing them.
+  Future<bool> _confirmLosing(BuildContext context, int count) async {
+    final t = AppLocalizations.of(context);
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(t.signOutPendingTitle),
+        content: Text(t.signOutPendingBody(count)),
+        actions: [
+          TextButton(
+              key: const Key('sign-out-anyway'),
+              onPressed: () => Navigator.pop(c, true),
+              style: TextButton.styleFrom(foregroundColor: Theme.of(c).colorScheme.error),
+              child: Text(t.signOutAnyway)),
+          TextButton(
+              key: const Key('sign-out-stay'),
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(t.staySignedIn)),
+        ],
+      ),
+    );
+    return leave ?? false;
   }
 
   @override

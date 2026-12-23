@@ -4,9 +4,12 @@ import 'package:fintrack/core/theme/app_theme.dart';
 import 'package:fintrack/features/categories/data/category_models.dart';
 import 'package:fintrack/features/categories/data/mock_category_repository.dart';
 import 'package:fintrack/features/categories/logic/category_providers.dart';
+import 'package:fintrack/features/categories/ui/category_icons.dart';
+import 'package:fintrack/features/categories/ui/category_labels.dart';
 import 'package:fintrack/features/profile/ui/categories_manager_screen.dart';
 import 'package:fintrack/features/profile/ui/settings_screen.dart';
 import 'package:fintrack/l10n/app_localizations.dart';
+import 'package:fintrack/l10n/app_localizations_ar.dart';
 import 'package:fintrack/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -41,12 +44,14 @@ class _App extends ConsumerWidget {
   }
 }
 
-Future<void> pump(WidgetTester tester, Widget home, {SharedPreferences? prefs, MockCategoryRepository? categories}) async {
+Future<void> pump(WidgetTester tester, Widget home,
+    {SharedPreferences? prefs, MockCategoryRepository? categories, Locale? locale}) async {
   tester.view.devicePixelRatio = 3;
   tester.view.physicalSize = const Size(400, 1600) * 3;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(ProviderScope(
     overrides: [
+      if (locale != null) localeProvider.overrideWith((_) => locale),
       useMocksProvider.overrideWithValue(true),
       sharedPreferencesProvider.overrideWithValue(prefs),
       categoryRepositoryProvider.overrideWithValue(categories ?? MockCategoryRepository()),
@@ -142,6 +147,36 @@ void main() {
       await tester.tap(byKey('category-delete-confirm'));
       await tester.pumpAndSettle();
       expect(byKey('category-${added.id}'), findsNothing);
+    });
+
+    testWidgets('default names are translated, own names stay as typed', (tester) async {
+      final repo = MockCategoryRepository();
+      await repo.addCategory(name: 'Gym', type: EntryType.expense, icon: 'more_horiz');
+      await pump(tester, const CategoriesManagerScreen(), categories: repo, locale: const Locale('ar'));
+      expect(find.text('طعام ومشروبات'), findsOneWidget);
+      expect(find.text('Food & Drinks'), findsNothing);
+      expect(find.text('Gym'), findsOneWidget);
+    });
+
+    test('every default category and icon has its own text in both languages', () {
+      final en = AppLocalizationsEn(), ar = AppLocalizationsAr();
+      for (final c in defaultCategories) {
+        expect(categoryLabel(en, c), c.name);
+        expect(categoryLabel(ar, c), isNot(c.name), reason: c.name);
+      }
+      for (final icon in pickableCategoryIconNames) {
+        expect(en.categoryIconName(icon), isNot('Icon'), reason: icon);
+        expect(ar.categoryIconName(icon), isNot('أيقونة'), reason: icon);
+      }
+    });
+
+    testWidgets('icons have names for screen readers', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await pump(tester, const CategoriesManagerScreen());
+      await tester.tap(byKey('category-fab'));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel('Coffee'), findsOneWidget);
+      semantics.dispose();
     });
 
     testWidgets('income tab adds income categories', (tester) async {
