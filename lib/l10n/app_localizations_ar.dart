@@ -1536,4 +1536,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notifBillFallbackName => 'فاتورة';
+
+  @override
+  String get adjustBalance => 'تعديل الرصيد';
+
+  @override
+  String get adjustBalanceHint =>
+      'اكتب الفلوس اللي في المحفظة دي فعلاً دلوقتي. هنسجّل الفرق كتصحيح.';
+
+  @override
+  String get realBalance => 'الرصيد الفعلي (جنيه)';
+
+  @override
+  String get balanceCorrection => 'تصحيح الرصيد';
+
+  @override
+  String get balanceAdjusted => 'الرصيد اتعدّل';
+
+  @override
+  String allowanceLine(String amount, int days) {
+    return 'المصروف الشهري $amount · بعد $days يوم';
+  }
 }
