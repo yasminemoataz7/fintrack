@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:fintrack/core/providers.dart';
 import 'package:fintrack/core/router/routes.dart';
 import 'package:fintrack/core/theme/app_theme.dart';
+import 'package:fintrack/features/groups/data/group_models.dart';
 import 'package:fintrack/features/groups/data/mock_group_repository.dart';
 import 'package:fintrack/features/groups/logic/group_providers.dart';
 import 'package:fintrack/features/groups/ui/add_shared_expense_screen.dart';
@@ -15,6 +18,31 @@ import 'package:go_router/go_router.dart';
 
 final now = DateTime(2026, 12, 20, 12);
 Finder byKey(String k) => find.byKey(Key(k));
+
+/// Groups that load, but every change fails as if the internet was lost.
+class OfflineGroupRepository extends MockGroupRepository {
+  OfflineGroupRepository({this.error = const SocketException('Failed host lookup')})
+      : super(clock: () => now);
+
+  final Object error;
+
+  @override
+  Future<Group> createGroup(String name) => Future.error(error);
+  @override
+  Future<void> renameGroup(String groupId, String name) => Future.error(error);
+  @override
+  Future<void> deleteGroup(String groupId) => Future.error(error);
+  @override
+  Future<void> leaveGroup(String groupId) => Future.error(error);
+  @override
+  Future<GroupMember> addMemberByEmail(String groupId, String email) => Future.error(error);
+  @override
+  Future<SharedExpense> addExpense(SharedExpense expense) => Future.error(error);
+  @override
+  Future<void> deleteExpense(String expenseId) => Future.error(error);
+  @override
+  Future<Settlement> addSettlement(Settlement settlement) => Future.error(error);
+}
 
 Future<MockGroupRepository> pumpGroups(
   WidgetTester tester, {
@@ -236,6 +264,115 @@ void main() {
       await tester.pumpAndSettle();
       final saved = (await repo.watchExpenses('grp-flat').first).firstWhere((e) => e.description == 'Pizza');
       expect(saved.splits.map((s) => s.share), [120, 80]);
+    });
+  });
+
+  group('without internet', () {
+    const offline = 'No internet connection. Groups need to be online.';
+    const offlineArabic = 'لا يوجد اتصال بالإنترنت. المجموعات تحتاج إلى الإنترنت.';
+
+    Future<void> saveExpense(WidgetTester tester) async {
+      await tester.enterText(byKey('expense-description'), 'Pizza');
+      await tester.enterText(byKey('expense-amount'), '300');
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('expense-save'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('add expense: friendly message, the form keeps what was typed', (tester) async {
+      await pumpGroups(tester, at: Routes.addSharedExpense('grp-flat'), repo: OfflineGroupRepository());
+      await saveExpense(tester);
+      expect(find.text(offline), findsOneWidget);
+      expect(find.textContaining('SocketException'), findsNothing);
+      expect(find.text('Pizza'), findsOneWidget);
+      // Save works again, so the user can retry.
+      expect(tester.widget<FilledButton>(byKey('expense-save')).onPressed, isNotNull);
+    });
+
+    testWidgets('add expense: the repository offline failure, in Arabic', (tester) async {
+      await pumpGroups(tester,
+          at: Routes.addSharedExpense('grp-flat'),
+          locale: const Locale('ar'),
+          repo: OfflineGroupRepository(error: const GroupFailure(GroupErrorCode.offline)));
+      await saveExpense(tester);
+      expect(find.text(offlineArabic), findsOneWidget);
+    });
+
+    testWidgets('create group', (tester) async {
+      await pumpGroups(tester, repo: OfflineGroupRepository());
+      await tester.tap(byKey('groups-fab'));
+      await tester.pumpAndSettle();
+      await tester.enterText(byKey('group-name'), 'Study trip');
+      await tester.tap(byKey('group-name-save'));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+    });
+
+    testWidgets('add member', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OfflineGroupRepository());
+      await tester.tap(byKey('group-add-member'));
+      await tester.pumpAndSettle();
+      await tester.enterText(byKey('member-email'), 'salma@fintrack.app');
+      await tester.tap(byKey('member-add'));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+    });
+
+    testWidgets('settle up', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OfflineGroupRepository());
+      await tester.tap(byKey('tab-balances'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('settle-u-nour-${MockGroupRepository.me.userId}'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('settle-save'));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+    });
+
+    testWidgets('rename group', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OfflineGroupRepository());
+      await tester.tap(byKey('group-menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Rename group'));
+      await tester.pumpAndSettle();
+      await tester.enterText(byKey('group-name'), 'Flat 14');
+      await tester.tap(byKey('group-name-save'));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+      expect(find.text('Flat 12'), findsOneWidget);
+    });
+
+    testWidgets('delete group', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OfflineGroupRepository());
+      await tester.tap(byKey('group-menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete group'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('group-delete-confirm'));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+      expect(find.text('Flat 12'), findsOneWidget); // still on the group
+    });
+
+    testWidgets('leave group', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-trip'), repo: OfflineGroupRepository());
+      await tester.tap(byKey('group-menu'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Leave group'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('leave-confirm'));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+    });
+
+    testWidgets('delete expense', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OfflineGroupRepository());
+      await tester.tap(byKey('expense-delete-exp-rent'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('expense-delete-confirm'));
+      await tester.pumpAndSettle();
+      expect(find.text(offline), findsOneWidget);
+      expect(byKey('expense-tile-exp-rent'), findsOneWidget);
     });
   });
 }

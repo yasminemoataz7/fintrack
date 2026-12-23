@@ -46,3 +46,9 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 **D3. `selectedReportMonthProvider`.** Keep `StateProvider` (correct on Riverpod 2.6.1) or move it to a `Notifier`. Recommendation: keep unless M1 chooses Riverpod 3.0. Decision: **keep `StateProvider`**  Reason: correct on Riverpod 2.6.1; theme and language use it too, so all three should move together if M1 picks 3.0 (M1-D5).  Decided: 2026-12-17
 
 **D4. Landscape for the Reports tab.** Build a landscape layout (charts side by side) or record that portrait use is intended (no overflow was found). Recommendation: record it. Decision: **record**  Reason: a phone budgeting app used in portrait; no overflow at 800x360. The new small-screen test found that two chart legends overflowed at 320x568 with 160% text; they now wrap, and the test guards it.  Decided: 2026-12-17
+
+## UI/UX walk-through (2026-12-23): please do the same test
+
+The emulator test so far covered Home, Wallets and Budgets, not Reports. Run the app, open Reports on a test account with the seed data, and check: are the numbers readable, do the charts make sense without explanation, is the forecast understandable to a student, does export work and share correctly. Write down anything slow, unclear or inconsistent, in the form: problem, where, proposed fix, your decision.
+
+**M5-U1. Walk-through findings and decisions.** Decision: ____  Reason: ____  Decide by: ____
