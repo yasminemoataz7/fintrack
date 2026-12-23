@@ -72,7 +72,7 @@ test/                       unit + widget tests, same folders as lib/
   then use `AppLocalizations.of(context).yourKey`.
 - **Money** is `numeric(12,2)` in the database; always format with `formatEgp()`.
 - **Definition of done:** matches Figma, light + dark, validation + errors,
-  works offline, strings localised, ≥1 unit test, merged into `develop`.
+  works offline (groups: a clear "no internet" message), strings localised, ≥1 unit test, merged into `develop`.
 
 ## 4. Git workflow
 
@@ -161,7 +161,9 @@ Test the TypeScript model code (optional, needs Deno):
 ## 7a. Groups & split expenses (M4)
 
 Groups are **online-only** (shared between users), so `GroupRepository`
-talks to Supabase directly instead of using `syncedTableProvider`.
+talks to Supabase directly instead of using `syncedTableProvider`. Without
+internet every group action shows a translated message (`groupErrorText`),
+never a raw error.
 
 - Run `supabase/migrations/008_groups.sql` after 007. It adds
   `group_member_list`, `add_group_member_by_email` and `add_shared_expense`

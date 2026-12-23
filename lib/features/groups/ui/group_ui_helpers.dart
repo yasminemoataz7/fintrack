@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
@@ -13,7 +16,12 @@ String egpOf(BuildContext context, num amount) =>
 /// Friendly, translated message for a group error.
 String groupErrorText(BuildContext context, Object error) {
   final t = AppLocalizations.of(context);
-  final code = error is GroupFailure ? error.code : GroupErrorCode.unknown;
+  final code = switch (error) {
+    GroupFailure(:final code) => code,
+    // A connection error the repository didn't wrap is still "offline".
+    SocketException() || TimeoutException() => GroupErrorCode.offline,
+    _ => GroupErrorCode.unknown,
+  };
   return switch (code) {
     GroupErrorCode.userNotFound => t.errUserNotFound,
     GroupErrorCode.alreadyMember => t.errAlreadyMember,

@@ -157,5 +157,46 @@ void main() {
       final added = (await repo.getCategories()).firstWhere((c) => c.name == 'Scholarship');
       expect(added.type, EntryType.income);
     });
+
+    testWidgets('cancelling the delete keeps the category', (tester) async {
+      final repo = MockCategoryRepository();
+      final gym = await repo.addCategory(name: 'Gym', type: EntryType.expense, icon: 'more_horiz');
+      await pump(tester, const CategoriesManagerScreen(), categories: repo);
+
+      await tester.tap(byKey('category-delete-${gym.id}'));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete this category?'), findsOneWidget);
+      await tester.tap(byKey('category-delete-cancel'));
+      await tester.pumpAndSettle();
+      expect(byKey('category-${gym.id}'), findsOneWidget);
+      expect((await repo.getCategories()).any((c) => c.id == gym.id), isTrue);
+    });
+
+    testWidgets('edit the name and icon of a custom category', (tester) async {
+      final repo = MockCategoryRepository();
+      final gym = await repo.addCategory(name: 'Gym', type: EntryType.expense, icon: 'more_horiz');
+      await pump(tester, const CategoriesManagerScreen(), categories: repo);
+
+      await tester.tap(byKey('category-${gym.id}'));
+      await tester.pumpAndSettle();
+      await tester.enterText(byKey('category-name'), 'Coffee');
+      await tester.tap(byKey('icon-local_cafe'));
+      await tester.tap(byKey('category-save'));
+      await tester.pumpAndSettle();
+
+      final saved = (await repo.getCategories()).firstWhere((c) => c.id == gym.id);
+      expect((saved.name, saved.icon, saved.type), ('Coffee', 'local_cafe', EntryType.expense));
+      expect(find.text('Coffee'), findsOneWidget);
+    });
+
+    testWidgets('default categories have no delete button and do not open the editor', (tester) async {
+      final repo = MockCategoryRepository();
+      await pump(tester, const CategoriesManagerScreen(), categories: repo);
+      final food = (await repo.getCategories()).firstWhere((c) => c.name == 'Food & Drinks');
+      expect(byKey('category-delete-${food.id}'), findsNothing);
+      await tester.tap(byKey('category-${food.id}'));
+      await tester.pumpAndSettle();
+      expect(byKey('category-name'), findsNothing);
+    });
   });
 }
