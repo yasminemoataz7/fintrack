@@ -52,6 +52,7 @@ One row per decision. The owner fills in the last two columns and sends the file
 | M2-U5 | Adjust balance | M2 | build / leave | build | | |
 | M2-U6 | Allowance line on Home | M2 (with M1, M3) | add / leave | add after M1-U2 | | |
 | M2-U7 | Balance corrections count as income/spending | M2 (with M1, M3, M5) | leave category fallback / `is_adjustment` flag | flag if all accept | | |
+| M2-U8 | Opening balances and transfers leave no feed row | M2 (with M1, M3, M5) | explain on Home / opening-balance row via flag / show transfers | opening row via the M2-U7 flag | | |
 | M4-U1 | Walk-through of groups, profile, settings | M4 | report findings | | | |
 | M5-U1 | Walk-through of Reports and export | M5 | report findings | | | |
 
