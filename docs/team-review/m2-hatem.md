@@ -69,3 +69,9 @@ Test steps for the real-backend check (recurring, offline, offline receipt) are 
 - Options: (A) leave the category fallback and document it as a known limit; (B) the flag, with all three members changing their part.
 - Recommendation: B if M1, M3 and M5 accept; otherwise A.
 - Decision: ____  Decide by: ____
+
+**M2-U8. Opening balances and transfers leave no row in the feed.** A wallet created with money, or a transfer, changes the total balance without any transaction, so the Home card ("Income 500 / Expense 0") does not explain the total. Found when the total read 491.12 on an account with one income row.
+- Options: (A) leave it and add a line on Home explaining that the total includes opening balances and transfers; (B) when a wallet is created with money, also create an "Opening balance" row marked so it is not counted as income (needs the same `is_adjustment` flag as M2-U7, so decide both together); (C) show transfers in the feed as their own rows.
+- Recommendation: B together with M2-U7, and C if time allows.
+- Decision: ____  Decide by: ____
+
