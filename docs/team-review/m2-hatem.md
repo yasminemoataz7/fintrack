@@ -64,3 +64,8 @@ Found while running the real app on the Android emulator. Nothing here is built 
 **M2-U6. The allowance is not shown on Home.** Add one line on the Home card ("Monthly allowance EGP 3,000 · 9 days to go"), and, if M1-U2 chooses an automatic allowance rule, make sure the rule shows in the recurring list. Depends on M1-U2 and M3-U3. Decision: ____  Decide by: ____
 
 Test steps for the real-backend check (recurring, offline, offline receipt) are in the team chat; steps 8, 9 and 11 of the checklist.
+
+**M2-U7. Balance corrections should not count as income or spending.** Proposal: an `is_adjustment` flag on the transaction (see the briefs in M1, M3 and M5). My part, once M1's migration is applied: add the field to the model and JSON; make "Adjust balance" set it and use no category; skip flagged rows in the Home income/expense card; show them in the feed as "Balance correction" without a "+"; update the seed script and tests. Until then the correction is saved under "Other income" / "Other".
+- Options: (A) leave the category fallback and document it as a known limit; (B) the flag, with all three members changing their part.
+- Recommendation: B if M1, M3 and M5 accept; otherwise A.
+- Decision: ____  Decide by: ____

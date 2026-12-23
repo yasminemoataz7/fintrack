@@ -6,6 +6,7 @@ import '../../../core/router/routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/logic/allowance_dates.dart';
 import '../../auth/logic/auth_providers.dart';
 import '../../categories/data/category_models.dart';
 import '../../wallets/logic/wallet_providers.dart';
@@ -35,7 +36,7 @@ class HomeScreen extends ConsumerWidget {
           IconButton(
             key: const Key('home-recurring'),
             tooltip: t.recurring,
-            icon: const Icon(Icons.repeat),
+            icon: const Icon(Icons.event_repeat), // transfers keep the swap arrows
             onPressed: () => context.push(Routes.recurring),
           ),
           IconButton(
@@ -75,7 +76,18 @@ class HomeScreen extends ConsumerWidget {
             itemCount: headerRows + (items.isEmpty ? 1 : items.length),
             itemBuilder: (context, index) {
               if (index == 0) {
+                final allowance = profile?.monthlyAllowance;
+                final day = profile?.allowanceDay;
+                String? allowanceLine;
+                if (allowance != null && allowance > 0 && day != null) {
+                  final today = DateTime.now();
+                  allowanceLine = t.allowanceLine(
+                    formatEgp(allowance, locale: locale),
+                    daysUntil(today, nextAllowanceDate(today, day)),
+                  );
+                }
                 return _SummaryCard(
+                  allowanceLine: allowanceLine,
                   total: formatEgp(total, locale: locale),
                   income: formatEgp(roundMoney(income), locale: locale),
                   spent: formatEgp(roundMoney(spent), locale: locale),
@@ -131,8 +143,10 @@ class _SummaryCard extends StatelessWidget {
     required this.income,
     required this.spent,
     required this.onWallets,
+    this.allowanceLine,
   });
 
+  final String? allowanceLine;
   final String total;
   final String income;
   final String spent;
@@ -194,6 +208,24 @@ class _SummaryCard extends StatelessWidget {
                   ),
                 ],
               ),
+              if (allowanceLine != null) ...[
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    const Icon(Icons.event_available, size: 16, color: AppColors.grey),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        allowanceLine!,
+                        key: const Key('home-allowance'),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: AppColors.grey, fontSize: 13),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
             ],
           ),
         ),

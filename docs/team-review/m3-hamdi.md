@@ -70,3 +70,18 @@ Found while running the real app on the Android emulator. Each item needs your d
 - Decision: ____  Reason: ____  Decide by: ____
 
 **Also noticed.** The test `turning budget alerts on shows an alert for each budget at 80%+ (once)` failed once in a full run and passed when run alone. It looks timing-dependent; check for a real-clock dependency.
+
+## Brief for M2-U7: skip adjustments in budgets and safe-to-spend
+
+**Context.** M2 added an "Adjust balance" button to the wallet sheet. It records the difference between the stored balance and the real one as a normal transaction, so the wallet balance and the history agree. Today that correction is saved under the category "Other income" or "Other", so it counts as income or spending in budgets and reports. It is neither. The proposal (decision M2-U7) is a flag on the transaction, `is_adjustment`, that every spending/income calculation skips. The wallet balance still includes it.
+
+**Nothing below is built yet.** It only goes ahead if M1, M3 and M5 all accept it. If you decline, say so in the decision log; M2 keeps the category fallback and documents it as a known limit.
+
+**Your part** (after M1's migration and M2's model change land)
+1. In `lib/features/budgets/logic/budget_calculator.dart`, ignore transactions where `isAdjustment` is true when computing: spent per category, total spent, extra income, and the safe-to-spend figure.
+2. Add tests: an adjustment of +200 does not raise "extra income"; an adjustment of -200 does not reduce safe-to-spend and does not count against the "Other" budget.
+3. Check the alert planner (`notification_planner.dart`) the same way, so a correction never triggers an 80% or 100% budget alert.
+
+**Done when:** adding a correction of any size changes no budget figure, spent amount or alert.
+
+- Decision: ____  Reason: ____  Decide by: ____

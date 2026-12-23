@@ -9,6 +9,10 @@ import '../../../core/validation/validators.dart';
 import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/error_snackbar.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../categories/data/category_models.dart';
+import '../../categories/logic/category_providers.dart';
+import '../../transactions/data/transaction_models.dart';
+import '../../transactions/logic/transaction_providers.dart';
 import '../data/wallet_models.dart';
 import '../logic/wallet_providers.dart';
 import 'wallet_icons.dart';
@@ -65,11 +69,20 @@ class WalletsScreen extends ConsumerWidget {
                 leading: CircleAvatar(child: Icon(walletIcon(w.type))),
                 title: Text(w.name),
                 subtitle: Text(walletTypeLabel(t, w.type)),
-                trailing: Text(
-                  formatEgp(w.balance, locale: locale),
-                  style: TextStyle(
-                    fontWeight: FontWeight.w600,
-                    color: w.balance < 0 ? Theme.of(context).colorScheme.error : null,
+                // Bigger than before, and shrinks instead of overflowing on a
+                // narrow phone or with large text.
+                trailing: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 130),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      formatEgp(w.balance, locale: locale),
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: w.balance < 0 ? Theme.of(context).colorScheme.error : null,
+                      ),
+                    ),
                   ),
                 ),
                 onTap: () => showWalletSheet(context, wallet: w),
@@ -169,6 +182,41 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
     await _run(() => ref.read(walletRepositoryProvider).deleteWallet(widget.wallet!.id));
   }
 
+  /// Records the difference between the stored balance and the real one as
+  /// a "Balance correction" transaction, so history and balance still agree.
+  Future<void> _adjust() async {
+    final t = AppLocalizations.of(context);
+    final w = widget.wallet!;
+    final real = await showDialog<double>(context: context, builder: (_) => const _AdjustBalanceDialog());
+    if (real == null || !mounted) return;
+    final diff = roundMoney(real - w.balance);
+    if (diff == 0) {
+      Navigator.pop(context);
+      return;
+    }
+    final income = diff > 0;
+    await _run(() async {
+      // Never "Allowance": M3's safe-to-spend counts that category as the allowance.
+      final categories = await ref.read(categoryRepositoryProvider).getCategories(
+            type: income ? EntryType.income : EntryType.expense,
+          );
+      final wanted = income ? 'Other income' : 'Other';
+      final category = categories.where((c) => c.name == wanted).firstOrNull;
+      await ref.read(transactionRepositoryProvider).add(
+            AppTransaction(
+              id: '',
+              walletId: w.id,
+              categoryId: category?.id,
+              type: income ? EntryType.income : EntryType.expense,
+              amount: diff.abs(),
+              note: t.balanceCorrection,
+              occurredAt: DateTime.now(),
+            ),
+          );
+    });
+    if (mounted) ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(t.balanceAdjusted)));
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
@@ -224,6 +272,12 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
             if (_isEdit) ...[
               const SizedBox(height: 8),
               TextButton.icon(
+                key: const Key('adjust-balance'),
+                onPressed: _busy ? null : _adjust,
+                icon: const Icon(Icons.tune),
+                label: Text(t.adjustBalance),
+              ),
+              TextButton.icon(
                 onPressed: _busy ? null : _delete,
                 icon: const Icon(Icons.delete_outline),
                 label: Text(t.delete),
@@ -233,6 +287,63 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Asks for the wallet's real balance. Owns its text controller, so it is
+/// disposed only after the dialog has finished closing.
+class _AdjustBalanceDialog extends StatefulWidget {
+  const _AdjustBalanceDialog();
+
+  @override
+  State<_AdjustBalanceDialog> createState() => _AdjustBalanceDialogState();
+}
+
+class _AdjustBalanceDialogState extends State<_AdjustBalanceDialog> {
+  final _key = GlobalKey<FormState>();
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(t.adjustBalance),
+      content: Form(
+        key: _key,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(t.adjustBalanceHint),
+            const SizedBox(height: 12),
+            TextFormField(
+              key: const Key('adjust-balance-field'),
+              controller: _controller,
+              autofocus: true,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              validator: (v) => Validators.required(v, field: t.realBalance) ?? Validators.nonNegativeAmount(v),
+              decoration: InputDecoration(labelText: t.realBalance),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(t.cancel)),
+        TextButton(
+          onPressed: () {
+            if (_key.currentState?.validate() ?? false) {
+              Navigator.pop(context, double.parse(_controller.text.trim()));
+            }
+          },
+          child: Text(t.save),
+        ),
+      ],
     );
   }
 }
