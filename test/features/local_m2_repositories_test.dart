@@ -9,8 +9,25 @@ import 'package:fintrack/features/wallets/data/mock_wallet_repository.dart';
 import 'package:fintrack/features/wallets/data/wallet_models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+/// Remembers which rows each database write contained, and can be told to
+/// fail, to prove that related rows are saved together or not at all.
+class _RecordingStore extends InMemoryLocalStore {
+  final writes = <List<String>>[];
+  bool failNext = false;
+
+  @override
+  Future<void> writeLocalMany(List<({String entity, Map<String, dynamic> row})> items) async {
+    if (failNext) {
+      failNext = false;
+      throw StateError('disk full');
+    }
+    writes.add([for (final i in items) i.entity]);
+    return super.writeLocalMany(items);
+  }
+}
+
 void main() {
-  late InMemoryLocalStore store;
+  late _RecordingStore store;
   late LocalWalletRepository wallets;
   late LocalTransactionRepository txns;
   late Wallet cash;
@@ -39,7 +56,7 @@ void main() {
       );
 
   setUp(() async {
-    store = InMemoryLocalStore();
+    store = _RecordingStore();
     wallets = LocalWalletRepository(
       wallets: table('wallets'),
       transfers: table('transfers'),
@@ -134,5 +151,52 @@ void main() {
     expect((await mockWallets.getWallets()).firstWhere((w) => w.id == 'w-cash').balance, 800);
     await mockTxns.delete(saved.id);
     expect((await mockWallets.getWallets()).firstWhere((w) => w.id == 'w-cash').balance, 850);
+  });
+
+  group('all-or-nothing saves', () {
+    test('a transaction and its wallet are one write', () async {
+      store.writes.clear();
+      final saved = await txns.add(tx(walletId: cash.id, amount: 50));
+      expect(store.writes, [
+        ['transactions', 'wallets'],
+      ]);
+
+      store.writes.clear();
+      await txns.update(tx(id: saved.id, walletId: bank.id, amount: 70));
+      expect(store.writes, [
+        ['transactions', 'wallets', 'wallets'],
+      ]);
+
+      store.writes.clear();
+      await txns.delete(saved.id);
+      expect(store.writes, [
+        ['transactions', 'wallets'],
+      ]);
+    });
+
+    test('a transfer and both wallets are one write', () async {
+      store.writes.clear();
+      await wallets.transfer(fromWalletId: cash.id, toWalletId: bank.id, amount: 100);
+      expect(store.writes, [
+        ['transfers', 'wallets', 'wallets'],
+      ]);
+    });
+
+    test('a failed write leaves the transaction and the balance untouched', () async {
+      store.failNext = true;
+      await expectLater(txns.add(tx(walletId: cash.id, amount: 50)), throwsStateError);
+      expect(await txns.list(), isEmpty);
+      expect(await balance(cash.id), 500);
+    });
+
+    test('a failed transfer leaves both wallets untouched', () async {
+      store.failNext = true;
+      await expectLater(
+        wallets.transfer(fromWalletId: cash.id, toWalletId: bank.id, amount: 100),
+        throwsStateError,
+      );
+      expect(await balance(cash.id), 500);
+      expect(await balance(bank.id), 1000);
+    });
   });
 }
