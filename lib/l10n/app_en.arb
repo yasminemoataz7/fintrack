@@ -165,6 +165,7 @@
       }
     }
   },
+  "safeToSpendExplained": "Your allowance minus what you spent and upcoming bills, split over the days left. It isn't your wallet balance.",
   "safeToSpendNoAllowance": "Add your allowance in Profile to see how much you can spend each day.",
   "budgetsAttention": "{count, plural, =1{1 budget needs attention} other{{count} budgets need attention}}",
   "@budgetsAttention": {

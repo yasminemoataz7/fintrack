@@ -310,6 +310,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get safeToSpendExplained =>
+      'Your allowance minus what you spent and upcoming bills, split over the days left. It isn\'t your wallet balance.';
+
+  @override
   String get safeToSpendNoAllowance =>
       'Add your allowance in Profile to see how much you can spend each day.';
 

@@ -40,6 +40,10 @@ class FinTrackApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
+      // Read here because the language may come from the phone's settings.
+      builder: (context, child) => Localizations.localeOf(context).languageCode == 'ar'
+          ? Theme(data: AppTheme.arabic(Theme.of(context).brightness), child: child!)
+          : child!,
     );
   }
 }
