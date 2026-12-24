@@ -32,28 +32,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     super.dispose();
   }
 
-  Future<void> _run(Future<void> Function() action) async {
+  Future<void> _submit() async {
+    if (!_form.currentState!.validate()) return;//b run validation ala email wel password
     setState(() => _busy = true);
     try {
-      await action(); // the router redirects on success
+      await ref.read(authServiceProvider).signInWithEmail(
+        email: _email.text.trim(),
+        password: _password.text,
+      ); // the router redirects on success
     } catch (e) {
-      if (mounted) showErrorSnackBar(context, e);
+      if (mounted) showErrorSnackBar(context, e);//if mounted y3ny lw screen lesa opened
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) setState(() => _busy = false);//mahma hsl f akher b trun spinner off
     }
   }
-
-  void _submit() {
-    if (!_form.currentState!.validate()) return;
-    _run(
-      () => ref.read(authServiceProvider).signInWithEmail(
-            email: _email.text.trim(),
-            password: _password.text,
-          ),
-    );
-  }
-
-  @override
+@override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final text = Theme.of(context).textTheme;
@@ -63,7 +56,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-          child: AutofillGroup(
+
             child: Form(
               key: _form,
               child: Column(
@@ -71,7 +64,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 children: [
                   const SizedBox(height: 16),
                   const Illustration(
-                    asset: 'assets/illustrations/login.png',
                     icons: [
                       Icons.lock_open_rounded,
                       Icons.attach_money,
@@ -97,7 +89,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     hint: t.email,
                     icon: Icons.mail_outline,
                     keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.email],
                     validator: Validators.email,
                   ),
                   gap,
@@ -107,7 +98,6 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     icon: Icons.lock_outline,
                     isPassword: true,
                     textInputAction: TextInputAction.done,
-                    autofillHints: const [AutofillHints.password],
                     validator: Validators.password,
                     onSubmitted: (_) => _submit(),
                   ),
@@ -135,7 +125,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ),
             ),
           ),
-        ),
+
       ),
     );
   }

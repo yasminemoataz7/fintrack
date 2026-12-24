@@ -24,8 +24,8 @@ class ForgotPasswordScreen extends ConsumerStatefulWidget {
 class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   final _form = GlobalKey<FormState>();
   final _email = TextEditingController();
-  bool _busy = false;
-  bool _sent = false;
+  bool _busy = false;//true while the email is being sent y3ny lesa byt3ml
+  bool _sent = false;//it becomes true ama reset email ytb3t
 
   @override
   void dispose() {
@@ -45,7 +45,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       if (mounted) setState(() => _busy = false);
     }
   }
-
+//fe page wra? lw fe close screen.pop and go back if not h route lel login mkhsos
   void _back() => context.canPop() ? context.pop() : context.go(Routes.login);
 
   @override
@@ -67,8 +67,8 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Illustration(
-                  asset: 'assets/illustrations/forgot_password.png',
-                  icons: _sent
+                  icons: _sent   //al reset email atb3t wla laa?
+
                       ? const [Icons.mark_email_read_outlined, Icons.check, Icons.lock_outline]
                       : const [Icons.lock_reset, Icons.mail_outline, Icons.key_outlined],
                   height: 130,
@@ -93,7 +93,6 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                     icon: Icons.mail_outline,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.done,
-                    autofillHints: const [AutofillHints.email],
                     validator: Validators.email,
                     onSubmitted: (_) => _submit(),
                   ),

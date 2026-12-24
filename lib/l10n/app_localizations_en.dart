@@ -69,6 +69,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get allowanceDayHint => 'Day of the month, 1–31';
 
   @override
+  String get allowanceHelp =>
+      'Used to work out how much you can safely spend each day. It isn\'t added to a wallet.';
+
+  @override
   String get finish => 'Finish';
 
   @override

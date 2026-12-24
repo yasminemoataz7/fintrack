@@ -69,6 +69,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get allowanceDayHint => 'يوم من الشهر، من 1 إلى 31';
 
   @override
+  String get allowanceHelp =>
+      'نستخدمه لحساب المبلغ الذي يمكنك صرفه يوميًا بأمان، ولا يُضاف إلى أي محفظة.';
+
+  @override
   String get finish => 'إنهاء';
 
   @override

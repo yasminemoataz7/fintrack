@@ -57,7 +57,6 @@ flutter:
   generate: true
   assets:
     - .env
-    - assets/illustrations/
     # Noto Naskh Arabic (SIL OFL 1.1), used by the Reports PDF export (M5).
     - assets/fonts/NotoNaskhArabic-Regular.ttf
     - assets/fonts/NotoNaskhArabic-Bold.ttf

@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 
-/// Rounded outlined input with a leading icon and, for passwords,
-/// a show/hide eye button.
-class AppTextField extends StatefulWidget {
+
+class AppTextField extends StatefulWidget {//da constructor with named parameters
   const AppTextField({
     super.key,
     required this.controller,
-    required this.hint,
+    required this.hint,//al bta3 al bttktb gwa al textfield
     this.icon,
     this.prefix,
     this.isPassword = false,
@@ -21,8 +20,6 @@ class AppTextField extends StatefulWidget {
   final TextEditingController controller;
   final String hint;
   final IconData? icon;
-
-  /// Custom leading widget (e.g. the 🇪🇬 +20 phone prefix). Overrides [icon].
   final Widget? prefix;
   final bool isPassword;
   final TextInputType? keyboardType;
@@ -37,7 +34,7 @@ class AppTextField extends StatefulWidget {
 }
 
 class _AppTextFieldState extends State<AppTextField> {
-  bool _obscure = true;
+  bool _obscure = true;//password initial state is hidden keda keda
 
   @override
   Widget build(BuildContext context) {
@@ -47,15 +44,14 @@ class _AppTextFieldState extends State<AppTextField> {
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
       textCapitalization: widget.textCapitalization,
-      autofillHints: widget.autofillHints,
       validator: widget.validator,
       onFieldSubmitted: widget.onSubmitted,
       style: const TextStyle(fontSize: 14),
       decoration: InputDecoration(
         hintText: widget.hint,
-        prefixIcon: widget.prefix ??
-            (widget.icon == null ? null : Icon(widget.icon, size: 20)),
-        suffixIcon: widget.isPassword
+        prefixIcon: widget.prefix ??   //prefixicon al btzhr abl text fel awel ?? means use right side instead
+            (widget.icon == null ? null : Icon(widget.icon, size: 20)), //??condition ? a(true):b(false)
+        suffixIcon: widget.isPassword  //sufix al btzhr baad text f akher
             ? IconButton(
                 icon: Icon(
                   _obscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
