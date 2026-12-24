@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/utils/money.dart';
 import '../../../../core/widgets/load_error_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../categories/ui/category_labels.dart';
 import '../../../transactions/logic/transaction_providers.dart';
 import '../../data/anomaly_models.dart';
 import '../../logic/anomaly_detector.dart';
@@ -122,7 +123,10 @@ class _AnomalyTile extends ConsumerWidget {
 
     String categoryName(String? id) => id == null
         ? t.reportUncategorized
-        : categories[id]?.name ?? t.reportUnknownCategory;
+        : switch (categories[id]) {
+            final category? => categoryLabel(t, category),
+            null => t.reportUnknownCategory,
+          };
 
     final breakdown = anomaly.categories
         .take(3)
