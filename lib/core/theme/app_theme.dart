@@ -100,6 +100,11 @@ class AppTheme {
           textStyle: buttonText,
         ),
       ),
+      // The floating "add" buttons are primary actions too: same colours.
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: ink,
+        foregroundColor: background,
+      ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: ink,

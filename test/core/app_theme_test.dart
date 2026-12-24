@@ -8,6 +8,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('every primary button is black, and white in dark mode', () {
+    for (final (theme, color) in [(AppTheme.light, AppColors.ink), (AppTheme.dark, Colors.white)]) {
+      expect(theme.filledButtonTheme.style!.backgroundColor!.resolve({}), color);
+      expect(theme.floatingActionButtonTheme.backgroundColor, color);
+      expect(theme.floatingActionButtonTheme.foregroundColor, theme.scaffoldBackgroundColor);
+    }
+  });
+
   Future<ThemeData> homeTheme(WidgetTester tester, Locale locale, ThemeMode mode) async {
     await tester.pumpWidget(ProviderScope(
       overrides: [
