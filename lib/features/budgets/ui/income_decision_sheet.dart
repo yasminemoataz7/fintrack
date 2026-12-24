@@ -7,6 +7,7 @@ import '../data/income_allocation_models.dart';
 import '../logic/budget_calculator.dart';
 import '../logic/budget_providers.dart';
 import 'budget_icons.dart';
+import 'budget_widgets.dart';
 
 /// Asks what to do with one piece of extra income: count it toward
 /// safe-to-spend, or put it toward a category budget of this month.
@@ -138,7 +139,7 @@ class _IncomeDecisionSheetState extends ConsumerState<IncomeDecisionSheet> {
                         Flexible(
                           child: Text(
                             t.incomeUseBudget(
-                                o.categoriesById[p.budget.categoryId]?.name ?? t.deletedCategory),
+                                budgetCategoryName(t, o.categoriesById[p.budget.categoryId])),
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),

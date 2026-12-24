@@ -109,6 +109,17 @@ void main() {
       expect(service.shown.last.title, 'Food is at 85%');
     });
 
+    test('default categories are translated, own categories stay as typed', () async {
+      locale = const Locale('ar');
+      const groceries =
+          Category(id: 'g', name: 'Groceries', type: EntryType.expense, isDefault: true);
+      await dispatcher().sendBudgetNotices(
+          overview([progress('b', 85, category: 'g'), progress('c', 82, category: 'food')],
+              categories: {'g': groceries, 'food': food}),
+          both);
+      expect(service.shown.map((n) => n.title), ['بقالة وصلت 85٪', 'Food وصلت 82٪']);
+    });
+
     test('a failing notification service never throws', () async {
       final d = NotificationDispatcher(
           service: _ThrowingService(), repository: repo, locale: () => locale);
