@@ -15,8 +15,7 @@ import '../data/auth_models.dart';
 import '../logic/allowance_dates.dart';
 import '../logic/auth_providers.dart';
 
-/// Chip label → full name saved to the profile.
-const _universities = <String, String>{
+const _universities = <String, String>{// de map bta3t gm3at al ntban fel awel
   'Cairo University': 'Cairo University',
   'Ain Shams': 'Ain Shams University',
   'AUC': 'The American University in Cairo',
@@ -27,10 +26,9 @@ const _universities = <String, String>{
   'Helwan': 'Helwan University',
 };
 
-const _quickAmounts = [1500, 2000, 3000, 5000];
+const _quickAmounts = [1500, 2000, 3000, 5000]; //we de arkam al values
 
-/// First-run wizard: university → allowance → allowance day → first wallet.
-/// Safe-to-spend (M3) depends on these answers.
+
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
 
@@ -39,10 +37,10 @@ class OnboardingScreen extends ConsumerStatefulWidget {
 }
 
 class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
-  static const _totalSteps = 4;
+  static const _totalSteps = 4;//ashan a2ol t7t step 1 2 keda
 
-  final _pages = PageController();
-  final _university = TextEditingController();
+  final _pages = PageController();//controller that shows 1 step at a time
+  final _university = TextEditingController(); //text editing controller by hold al text al fel textfield
   final _allowance = TextEditingController();
   final _walletName = TextEditingController();
   final _balance = TextEditingController();
@@ -53,11 +51,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   bool _busy = false;
   bool _walletNameReady = false;
 
-  @override
-  void initState() {
+  @override //ashan lw awel mra aft7 tbaa refreshed
+  void initState() {//run once at initial creation
     super.initState();
     for (final c in [_university, _allowance, _balance]) {
-      c.addListener(_refresh);
+      c.addListener(_refresh);//everytime the field changes h run refreshh
     }
   }
 
@@ -66,7 +64,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     super.didChangeDependencies();
     // The default wallet name needs the translations, which aren't ready in
     // initState. Set it once, before listening, so no setState runs here.
-    if (!_walletNameReady) {
+    if (!_walletNameReady) { //ht run awel mra htbaa b false ashan hybaa not ready fa hyhot default
+      // b3deha hyhot asm al user awzo
       _walletName.text = _defaultWalletName(_walletType);
       _walletName.addListener(_refresh);
       _walletNameReady = true;
@@ -85,7 +84,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   void _refresh() => setState(() {});
 
-  String _defaultWalletName(WalletType type) {
+  String _defaultWalletName(WalletType type) {//de al default asamy lw user m3ndosh wa7ed
     final t = AppLocalizations.of(context);
     return switch (type) {
       WalletType.cash => t.walletCash,
@@ -95,7 +94,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   }
 
   /// Change the wallet type; also update the name unless the user typed one.
-  void _selectWalletType(WalletType type) {
+  void _selectWalletType(WalletType type) {//hena lw user hyktb asm wallet tane we yhot balance
     final current = _walletName.text.trim();
     if (current.isEmpty || current == _defaultWalletName(_walletType)) {
       _walletName.text = _defaultWalletName(type);
@@ -105,19 +104,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   bool get _canContinue => switch (_step) {
         0 => _university.text.trim().isNotEmpty,
-        1 => Validators.amount(_allowance.text) == null,
+        1 => Validators.amount(_allowance.text) == null,//lw b null ybaa hwa kateb haga lw b error ybaa ghlt
         2 => _day != null,
         _ => _walletName.text.trim().isNotEmpty &&
             Validators.nonNegativeAmount(_balance.text) == null,
       };
 
   void _goTo(int step) {
-    FocusScope.of(context).unfocus();
-    setState(() => _step = step);
-    _pages.animateToPage(
+    FocusScope.of(context).unfocus();//bt2fl keyboard ashan mtfdlsh mftoha lel next step
+    setState(() => _step = step);//b reset the new step number
+    _pages.animateToPage(//hroh baa lel steps page with animator
       step,
       duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutCubic,
+      curve: Curves.easeOutCubic,//start fast and end slow make it smooth
     );
   }
 
@@ -127,18 +126,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       ref.read(authServiceProvider).signOut();
       return;
     }
-    _goTo(_step - 1);
+    _goTo(_step - 1);//lw msh 0 hrg3 whda bs
   }
 
   Future<void> _next() async {
-    if (_step < _totalSteps - 1) {
+    if (_step < _totalSteps - 1) {//msh last step fa aady dosy next
       _goTo(_step + 1);
       return;
     }
-    setState(() => _busy = true);
+    setState(() => _busy = true);//hena baa ama akhls yaany step==3
     try {
       await ref.read(profileRepositoryProvider).completeOnboarding(
-            OnboardingAnswers(
+            OnboardingAnswers(  //hena baa hahot kol egbat fel onboarding
               university: _university.text.trim(),
               monthlyAllowance: double.parse(_allowance.text.trim()),
               allowanceDay: _day!,
@@ -168,8 +167,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             ),
             Expanded(
               child: PageView(
-                controller: _pages,
-                physics: const NeverScrollableScrollPhysics(),
+                controller: _pages,//baamel baa function goto al fo2
+                physics: const NeverScrollableScrollPhysics(),//not allowing swippping just click buttons
                 children: [
                   _universityStep(t),
                   _allowanceStep(t),
@@ -181,9 +180,9 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
               child: PrimaryButton(
-                label: _step == _totalSteps - 1 ? t.finishSetup : t.continueLabel,
+                label: _step == _totalSteps - 1 ? t.finishSetup : t.continueLabel,//akher whda wla lesa
                 busy: _busy,
-                onPressed: _canContinue ? _next : null,
+                onPressed: _canContinue ? _next : null,//function al fo2 bashof n2sly eh
               ),
             ),
           ],

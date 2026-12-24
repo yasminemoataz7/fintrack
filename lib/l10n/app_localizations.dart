@@ -218,6 +218,12 @@ abstract class AppLocalizations {
   /// **'Day of the month, 1–31'**
   String get allowanceDayHint;
 
+  /// No description provided for @allowanceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used to work out how much you can safely spend each day. It isn\'t added to a wallet.'**
+  String get allowanceHelp;
+
   /// No description provided for @finish.
   ///
   /// In en, this message translates to:

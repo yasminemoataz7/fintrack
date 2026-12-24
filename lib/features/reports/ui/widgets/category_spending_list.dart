@@ -6,6 +6,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/money.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../categories/ui/category_icons.dart';
+import '../../../categories/ui/category_labels.dart';
 import '../../../transactions/logic/transaction_providers.dart';
 import '../../data/report_models.dart';
 
@@ -60,7 +61,9 @@ class CategorySpendingList extends ConsumerWidget {
 
                               final categoryName = spending.categoryId == null
                                   ? t.reportUncategorized
-                                  : category?.name ?? t.reportUnknownCategory;
+                                  : category == null
+                                      ? t.reportUnknownCategory
+                                      : categoryLabel(t, category);
 
                               final percentage = spending.percentageOf(
                                 report.totalExpensesInPiasters,
