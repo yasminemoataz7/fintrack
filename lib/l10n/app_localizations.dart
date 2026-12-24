@@ -632,6 +632,12 @@ abstract class AppLocalizations {
   /// **'Upcoming bills: {amount}'**
   String safeToSpendUpcomingBills(String amount);
 
+  /// No description provided for @safeToSpendExplained.
+  ///
+  /// In en, this message translates to:
+  /// **'Your allowance minus what you spent and upcoming bills, split over the days left. It isn\'t your wallet balance.'**
+  String get safeToSpendExplained;
+
   /// No description provided for @safeToSpendNoAllowance.
   ///
   /// In en, this message translates to:

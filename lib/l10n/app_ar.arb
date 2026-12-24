@@ -89,6 +89,7 @@
   "safeToSpendDaysLeft": "{days, plural, =1{يوم واحد على المصروف} =2{يومين على المصروف} few{{days} أيام على المصروف} other{{days} يوم على المصروف}}",
   "safeToSpendOver": "صرفت أكتر من مصروفك بـ {amount}",
   "safeToSpendUpcomingBills": "فواتير جاية: {amount}",
+  "safeToSpendExplained": "مصروفك ناقص اللي صرفته والفواتير الجاية، مقسوم على الأيام الباقية. ده مش رصيد محفظتك.",
   "safeToSpendNoAllowance": "ضيف مصروفك الشهري من البروفايل علشان تعرف تقدر تصرف قد إيه كل يوم.",
   "budgetsAttention": "{count, plural, =1{ميزانية واحدة محتاجة انتباه} =2{ميزانيتين محتاجين انتباه} few{{count} ميزانيات محتاجة انتباه} other{{count} ميزانية محتاجة انتباه}}",
   "overallBudget": "الميزانية الكلية",

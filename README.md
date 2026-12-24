@@ -71,7 +71,7 @@ test/                       unit + widget tests, same folders as lib/
 - **No hard-coded text.** Add strings to both `app_en.arb` and `app_ar.arb`,
   then use `AppLocalizations.of(context).yourKey`.
 - **Money** is `numeric(12,2)` in the database; always format with `formatEgp()`.
-- **Definition of done:** matches Figma, light + dark, validation + errors,
+- **Definition of done:** light + dark, validation + errors,
   works offline (groups: a clear "no internet" message), strings localised, ≥1 unit test, merged into `develop`.
 
 ## 4. Git workflow

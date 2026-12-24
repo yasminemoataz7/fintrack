@@ -127,6 +127,19 @@ void main() {
   });
 
   group('normal state', () {
+    testWidgets('the safe-to-spend card explains the number, in both languages', (tester) async {
+      final explained = find.byKey(const Key('safe-to-spend-explained'));
+      await pumpScreen(tester);
+      expect(tester.widget<Text>(explained).data, contains("isn't your wallet balance"));
+      await pumpScreen(tester, locale: const Locale('ar'));
+      expect(tester.widget<Text>(explained).data, contains('مش رصيد محفظتك'));
+    });
+
+    testWidgets('no explanation without an allowance', (tester) async {
+      await pumpScreen(tester, profiles: NoAllowanceProfiles());
+      expect(find.byKey(const Key('safe-to-spend-explained')), findsNothing);
+    });
+
     testWidgets('shows safe-to-spend, alerts and every budget', (tester) async {
       await pumpScreen(tester);
 
