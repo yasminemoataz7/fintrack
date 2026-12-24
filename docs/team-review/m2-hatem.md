@@ -35,6 +35,8 @@ Result: `flutter analyze` clean, 626 tests pass (620 before plus 6 new). Nothing
 
 **D1. Wallet balance conflicts (with M1, who decides the approach).** Derived balance (opening balance plus entries), recompute after sync, or document as a known limit. Your part: agree to the model change and update the wallet model, repositories and seed script. Decision: ____  Reason: ____  Decide by: ____
 
+*Decided 2026-12-24:* known limit for now (M1 proposed, M2 agrees). No code change.
+
 **D2. Transaction details screen.**
 - A. Build a read-only details page (amount, category, wallet, note, receipt, recurring rule).
 - B. Change the plan text: details and editing are one screen.
