@@ -6,6 +6,7 @@ import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/money.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../categories/ui/category_icons.dart';
+import '../../../categories/ui/category_labels.dart';
 import '../../../transactions/logic/transaction_providers.dart';
 import '../../data/report_models.dart';
 import 'financial_stat_card.dart';
@@ -33,7 +34,9 @@ class ReportStatistics extends ConsumerWidget {
         ? t.reportNotAvailable
         : topCategory.categoryId == null
             ? t.reportUncategorized
-            : category?.name ?? t.reportUnknownCategory;
+            : category == null
+                ? t.reportUnknownCategory
+                : categoryLabel(t, category);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

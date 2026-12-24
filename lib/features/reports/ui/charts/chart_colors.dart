@@ -35,12 +35,52 @@ class ReportChartColors {
       return uncategorized;
     }
 
+    return categoryPalette[_paletteIndex(categoryId)];
+  }
+
+  /// Colours for the categories of one chart, all different from each
+  /// other while the palette lasts.
+  ///
+  /// Each category starts from its usual [forCategory] colour. When an
+  /// earlier category in [categoryIds] already has that colour, it takes the
+  /// next free one in the palette. Pass the categories largest first, so the
+  /// biggest slices keep their usual colour.
+  static Map<String?, Color> forCategories(Iterable<String?> categoryIds) {
+    final colors = <String?, Color>{};
+    final used = <int>{};
+
+    for (final id in categoryIds) {
+      if (colors.containsKey(id)) {
+        continue;
+      }
+
+      if (id == null || id.isEmpty) {
+        colors[id] = uncategorized;
+        continue;
+      }
+
+      var index = _paletteIndex(id);
+
+      if (used.length < categoryPalette.length) {
+        while (used.contains(index)) {
+          index = (index + 1) % categoryPalette.length;
+        }
+      }
+
+      used.add(index);
+      colors[id] = categoryPalette[index];
+    }
+
+    return colors;
+  }
+
+  static int _paletteIndex(String categoryId) {
     int hash = 0;
 
     for (final codeUnit in categoryId.codeUnits) {
       hash = (hash * 31 + codeUnit) & 0x7FFFFFFF;
     }
 
-    return categoryPalette[hash % categoryPalette.length];
+    return hash % categoryPalette.length;
   }
 }

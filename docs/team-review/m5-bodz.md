@@ -51,7 +51,19 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 
 The emulator test so far covered Home, Wallets and Budgets, not Reports. Run the app, open Reports on a test account with the seed data, and check: are the numbers readable, do the charts make sense without explanation, is the forecast understandable to a student, does export work and share correctly. Write down anything slow, unclear or inconsistent, in the form: problem, where, proposed fix, your decision.
 
-**M5-U1. Walk-through findings and decisions.** Decision: ____  Reason: ____  Decide by: ____
+**M5-U1. Walk-through findings and decisions.** Done 2026-12-24 on the 90-day demo data (`demoTransactions`), December and November, English and Arabic, light and dark, at 390x844. Numbers are readable, the forecast card says where its estimate comes from ("based on an average of EGP 117.50 a day over the last 14 days") and that it is not a guarantee, and every unusual day explains itself.
+
+| # | Problem | Where | Proposed fix | Decision |
+| --- | --- | --- | --- | --- |
+| U1a | In Arabic, default categories are in English ("Groceries" next to Arabic text) | donut legend, spending breakdown, top category, unusual days, PDF and CSV | use M4's `categoryLabel()` (M4-U5) | **fixed**; test `reports_category_labels_test.dart` |
+| U1b | Two pairs of categories share a colour (Rent & Housing and Transport both pink, Entertainment and Subscriptions both teal), so the donut cannot be read | donut chart | inside one chart, a colour that is already taken moves to the next free one | **fixed**; tests in `chart_colors_test.dart` |
+| U1c | The "Day" axis title sits under the legends, so it looks like part of the legend | daily spending chart | put it right under the day numbers | **fixed** |
+| U1d | The category list appears twice: as the donut legend and again as "Spending breakdown" | Reports, middle | drop one of them | **declined**: the legend is the only colour key for the donut, the breakdown adds icons and bars; removing either loses information, and it is late to redesign before the defense |
+| U1e | Rent on the 2nd is flagged as an unusual day every month | unusual days | skip planned bills (recurring rules) | **declined for now**: already a known limit in `docs/member5-reports.md`; needs M2's recurring rules in the detector |
+| U1f | In Arabic the charts still run left to right (day 1 on the left) | daily and monthly charts | mirror the axis | **declined**: time axes and numbers are read left to right in Arabic too |
+| U1g | Share sheet not tried | export | try PDF and CSV on a real phone | **open**: needs a phone; automated tests cover the files |
+
+Decision: fix U1a, U1b, U1c; decline U1d, U1e, U1f.  Reason: the three fixes are small, local to Reports and tested; the others are either a redesign or need another member's code.  Decided: 2026-12-24
 
 ## Brief for M2-U7: skip adjustments in reports, forecast and export
 
@@ -66,4 +78,4 @@ The emulator test so far covered Home, Wallets and Budgets, not Reports. Run the
 
 **Done when:** a correction changes no report number, forecast or export total.
 
-- Decision: ____  Reason: ____  Decide by: ____
+- Decision: **accept** (M5 will do its part once M1's migration and M2's `isAdjustment` field are merged)  Reason: a balance correction is neither income nor spending, so counting it makes the totals, the forecast and the unusual days wrong. Filtering once in `reportTransactionsProvider` means one line for every Reports feature, and the export reads the same data. Nothing is built yet because the field does not exist on `develop`.  Decided: 2026-12-24

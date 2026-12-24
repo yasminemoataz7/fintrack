@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import '../../../../core/utils/money.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../categories/data/category_models.dart';
+import '../../../categories/ui/category_labels.dart';
 import '../../../transactions/logic/transaction_providers.dart';
 import '../../../wallets/logic/wallet_providers.dart';
 import '../../export/report_export_data.dart';
@@ -176,7 +177,10 @@ ReportPdfLabels reportPdfLabels({
     day: (date) => DateFormat.MMMd(locale).format(date),
     categoryName: (id) => id == null
         ? t.reportUncategorized
-        : categories[id]?.name ?? t.reportUnknownCategory,
+        : switch (categories[id]) {
+            final category? => categoryLabel(t, category),
+            null => t.reportUnknownCategory,
+          },
     walletName: (id) => walletNames[id] ?? t.reportPdfUnknownWallet,
     page: (current, total) => t.reportPdfPage(current, total),
   );
