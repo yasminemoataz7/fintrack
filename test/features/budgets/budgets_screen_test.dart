@@ -266,6 +266,15 @@ void main() {
       expect(find.text('الميزانية الكلية'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets('default category names are Arabic everywhere on the screen', (tester) async {
+      await pumpScreen(tester, locale: const Locale('ar'));
+      expect(find.descendant(of: tile('b-groceries'), matching: find.text('بقالة')), findsOneWidget);
+      expect(find.text('دروس خصوصية'), findsOneWidget); // the extra income
+      for (final english in ['Groceries', 'Transport', 'Mobile & Internet', 'Tutoring']) {
+        expect(find.textContaining(english), findsNothing);
+      }
+    });
   });
 
   group('empty state', () {

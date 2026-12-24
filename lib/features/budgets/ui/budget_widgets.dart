@@ -5,7 +5,20 @@ import '../../../core/utils/money.dart';
 import '../../../core/widgets/confirm_delete.dart';
 import '../../../core/widgets/load_error_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../categories/data/category_models.dart';
+import '../../categories/ui/category_labels.dart';
 import '../logic/budget_calculator.dart';
+
+/// A budget's category in the app language, or "Deleted category".
+String budgetCategoryName(AppLocalizations t, Category? category) =>
+    category == null ? t.deletedCategory : categoryLabel(t, category);
+
+/// What to call an extra income: its category, else its note.
+String extraIncomeName(AppLocalizations t, BudgetOverview overview, ExtraIncome e) {
+  final category = overview.categoriesById[e.transaction.categoryId];
+  if (category != null) return categoryLabel(t, category);
+  return e.transaction.note ?? t.incomeFallbackName;
+}
 
 /// Colour + short label for a budget's status (ok / ≥80% / ≥100%), shared by
 /// the overview tiles and the detail screen.
