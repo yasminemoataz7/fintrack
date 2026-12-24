@@ -18,6 +18,11 @@ test it, and its known limits.
 
 All paths are under `lib/features/reports/`. Everything works in English
 and Arabic (right to left), in light and dark mode, and offline.
+Default categories are shown in the app language with M4's
+`categoryLabel()` (on screen and in the PDF and CSV); a user's own
+categories stay as typed. In the donut, each category keeps its usual
+colour unless another slice already has it, then it takes the next free
+colour (`ReportChartColors.forCategories`), so no two slices look alike.
 
 ## Architecture
 
@@ -191,7 +196,7 @@ flutter test test/features/reports
 flutter test                    # whole project
 ```
 
-Reports tests: 187 in `test/features/reports/` (unit, widget, real SQLite
+Reports tests: 193 in `test/features/reports/` (unit, widget, real SQLite
 integration and performance). They cover totals and precision, month and
 year edges, empty, loading and error states, Arabic and dark mode, the
 forecast and unusual-day formulas with known answers, the PDF in both
@@ -206,6 +211,9 @@ languages, CSV quoting and formula protection, and the export menu.
   second line. `reports_small_screen_test.dart` keeps this checked in
   English and Arabic.
 
+- **Balance corrections count as spending or income** until M2-U7 lands.
+  M5 accepted the `is_adjustment` flag; the filter goes in
+  `reportTransactionsProvider` once the field exists.
 - **Fixed bills look unusual.** Rent on the 2nd of each month is far above
   normal daily spending, so it is flagged. The check does not know which
   costs are planned.

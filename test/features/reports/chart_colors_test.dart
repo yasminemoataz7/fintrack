@@ -45,6 +45,57 @@ void main() {
       );
     });
 
+    group('forCategories (one chart)', () {
+      test('gives every category its own colour while the palette lasts', () {
+        final ids = [
+          for (int i = 0; i < ReportChartColors.categoryPalette.length; i++)
+            'category-$i',
+        ];
+
+        final colors = ReportChartColors.forCategories(ids);
+
+        expect(colors.values.toSet().length, ids.length);
+      });
+
+      test('the mock categories that share a hashed colour get different ones', () {
+        // With the hash alone, Rent & Housing and Transport were both pink,
+        // and Entertainment and Subscriptions both teal.
+        final colors = ReportChartColors.forCategories([
+          'c-rent',
+          'c-food',
+          'c-health',
+          'c-groceries',
+          'c-transport',
+          'c-fun',
+          'c-mobile',
+          'c-subs',
+          'c-education',
+        ]);
+
+        expect(colors.values.toSet().length, 9);
+      });
+
+      test('the first category keeps its usual colour', () {
+        final colors = ReportChartColors.forCategories(
+          ['c-groceries', 'c-food'],
+        );
+
+        expect(
+          colors['c-groceries'],
+          ReportChartColors.forCategory('c-groceries'),
+        );
+      });
+
+      test('uncategorized stays grey and repeats are ignored', () {
+        final colors = ReportChartColors.forCategories(
+          [null, 'c-food', 'c-food'],
+        );
+
+        expect(colors[null], ReportChartColors.uncategorized);
+        expect(colors.length, 2);
+      });
+    });
+
     test('uses different colours for income and expenses', () {
       expect(
         ReportChartColors.income,

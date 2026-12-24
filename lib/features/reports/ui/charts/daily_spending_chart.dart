@@ -300,6 +300,13 @@ class DailySpendingChart extends StatelessWidget {
                   ),
                 ),
               ),
+              // The axis title sits right under the day numbers, before the
+              // legends, so it reads as the label of the axis.
+              Text(
+                t.reportChartDay,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall,
+              ),
               const SizedBox(height: 8),
               // Legends wrap onto a second line on narrow screens or with
               // large text instead of overflowing.
@@ -345,11 +352,6 @@ class DailySpendingChart extends StatelessWidget {
                     ),
                   ],
                 ),
-              Text(
-                t.reportChartDay,
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodySmall,
-              ),
             ],
           ],
         ),

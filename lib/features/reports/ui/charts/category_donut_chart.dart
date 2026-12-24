@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/money.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../categories/ui/category_labels.dart';
 import '../../../transactions/logic/transaction_providers.dart';
 import '../../data/report_models.dart';
 import 'chart_colors.dart';
@@ -56,6 +57,11 @@ class _CategoryDonutChartState extends ConsumerState<CategoryDonutChart> {
         .where((item) => item.amountInPiasters > 0)
         .toList();
 
+    // One distinct colour per slice, so no two categories look the same.
+    final colors = ReportChartColors.forCategories(
+      spending.map((item) => item.categoryId),
+    );
+
     final percentageFormat = NumberFormat.percentPattern(locale)
       ..maximumFractionDigits = 1;
 
@@ -64,7 +70,11 @@ class _CategoryDonutChartState extends ConsumerState<CategoryDonutChart> {
         return t.reportUncategorized;
       }
 
-      return categories[categoryId]?.name ?? t.reportUnknownCategory;
+      final category = categories[categoryId];
+
+      return category == null
+          ? t.reportUnknownCategory
+          : categoryLabel(t, category);
     }
 
     final hasSelection =
@@ -151,9 +161,8 @@ class _CategoryDonutChartState extends ConsumerState<CategoryDonutChart> {
                                 for (int i = 0; i < spending.length; i++)
                                   PieChartSectionData(
                                     value: spending[i].amount,
-                                    color: ReportChartColors.forCategory(
-                                      spending[i].categoryId,
-                                    ).withValues(
+                                    color: colors[spending[i].categoryId]!
+                                        .withValues(
                                       alpha:
                                           !hasSelection || _selectedIndex == i
                                               ? 1.0
@@ -240,9 +249,7 @@ class _CategoryDonutChartState extends ConsumerState<CategoryDonutChart> {
                               width: 12,
                               height: 12,
                               decoration: BoxDecoration(
-                                color: ReportChartColors.forCategory(
-                                  spending[i].categoryId,
-                                ),
+                                color: colors[spending[i].categoryId],
                                 borderRadius: BorderRadius.circular(3),
                               ),
                             ),
