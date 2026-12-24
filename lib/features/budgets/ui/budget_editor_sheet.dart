@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/validation/validators.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../categories/ui/category_labels.dart';
 import '../data/budget_models.dart';
 import '../logic/budget_calculator.dart';
 import '../logic/budget_providers.dart';
@@ -152,7 +153,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
                         child: Row(children: [
                           Icon(budgetIconFor(c.icon), size: 18),
                           const SizedBox(width: 8),
-                          Flexible(child: Text(c.name, overflow: TextOverflow.ellipsis)),
+                          Flexible(child: Text(categoryLabel(t, c), overflow: TextOverflow.ellipsis)),
                         ]),
                       ),
                   ],
@@ -165,7 +166,7 @@ class _BudgetEditorSheetState extends ConsumerState<BudgetEditorSheet> {
                       : budgetIconFor(overview.categoriesById[existing.categoryId]?.icon)),
                   title: Text(existing.isOverall
                       ? t.overallBudget
-                      : overview.categoriesById[existing.categoryId]?.name ?? t.deletedCategory),
+                      : budgetCategoryName(t, overview.categoriesById[existing.categoryId])),
                 ),
               const SizedBox(height: 12),
               AppTextField(
