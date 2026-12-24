@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Brand colours. M3 can fine-tune these to match the Figma design system.
+/// Brand colours.
 class AppColors {
   AppColors._();
 
