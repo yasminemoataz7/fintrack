@@ -33,7 +33,8 @@ class MockAuthService implements AuthService {
   }
 
   @override
-  Future<void> signInWithEmail({required String email, required String password}) async {
+  Future<void> signInWithEmail(
+      {required String email, required String password}) async {
     if (password.length < 8) throw const AuthFailure('Wrong email or password');
     _set(AppUser(id: demoUser.id, email: email, fullName: demoUser.fullName));
   }
@@ -50,7 +51,6 @@ class MockAuthService implements AuthService {
   }
 
 
-
   @override
   Future<void> sendPasswordReset(String email) async {}
 
@@ -61,7 +61,7 @@ class MockAuthService implements AuthService {
   Future<void> updatePassword(String newPassword) async {}
 
   @override
-  Future<void> signOut() async => _set(null);git add lib/features/auth/data/mock_auth_service.dart
+  Future<void> signOut() async => _set(null);
 
 }
 
