@@ -6,7 +6,7 @@ Format: **Q**, **A**, and where to point.
 ## 1. Choice of tools
 
 **Q. The lectures use Firebase. Why Supabase?**
-A. Our data is relational (wallets, transactions, categories, group splits) and money must be exact. Postgres gives joins, `numeric(12,2)` and SQL functions that save an expense and its splits together. Firestore has no joins (L7 s5). We still get what Firebase offers: email and Google sign-in, realtime, storage. Point to: `supabase/schema.sql`, `008_groups.sql`.
+A. Our data is relational (wallets, transactions, categories, group splits) and money must be exact. Postgres gives joins, `numeric(12,2)` and SQL functions that save an expense and its splits together. Firestore has no joins (L7 s5). We still get what Firebase offers: email sign-in, realtime, storage. Point to: `supabase/schema.sql`, `008_groups.sql`.
 
 **Q. What if we remove Supabase and use Firebase?**
 A. Only the `data/` classes change; screens call providers and repositories, never the backend. Policies become Firebase Security Rules. The offline sync layer gets smaller because Firestore caches by itself. Group saves that are now one SQL function would become client batches. Point to: the README rule "screens never call Supabase".
@@ -27,7 +27,7 @@ A. `setState` cannot update another screen (L6 s16: AddTransaction must update H
 A. We are on Riverpod 2.6.1 where both are current. `StateProvider` is used three times for single values (theme, language, selected month). On 3.0 they move to `legacy.dart` or become `Notifier`. A one-hour change.
 
 **Q. Why go_router instead of Navigator?**
-A. Named paths in one file, an automatic redirect to login when signed out, bottom tabs that keep their state, and a deep link for the Google sign-in callback. `Navigator.pop` is still used to close dialogs.
+A. Named paths in one file, an automatic redirect to login when signed out, bottom tabs that keep their state, and a deep link for the sign-up and password-reset emails. `Navigator.pop` is still used to close dialogs.
 
 **Q. Why does the receipt scanner run on the phone, not an AI API like in Lecture 5?**
 A. Privacy (a receipt shows spending), offline use, no cost, no key to protect. L5 s55 itself warns that a key in `.env` can be extracted from the app. Cost: it reads Latin text only, so Arabic words are missed, and the user confirms every field anyway.
@@ -89,7 +89,7 @@ A. It matters for lists that grow: home feed, search, goals, groups. Forms and t
 ## 5. Process and testing
 
 **Q. How do you know it works?**
-A. `flutter analyze` clean and 732 tests: repositories, parsers, sync, widget tests of the screens, and a small-screen check. CI runs both on every pull request.
+A. `flutter analyze` clean and 746 tests: repositories, parsers, sync, widget tests of the screens, and a small-screen check. CI runs both on every pull request.
 
 **Q. What is not tested?**
 A. A real device with a live Supabase project end to end, iOS builds, and Arabic receipts with real photos.

@@ -146,6 +146,9 @@ never a raw error.
   balances into the fewest "who pays whom" payments (at most n − 1).
 - Mock mode: add members with `omar@`, `nour@`, `youssef@`, `mariam@` or
   `salma@fintrack.app`.
+- Settle-up reminders: every Saturday at 18:00 while you owe money in a group,
+  if the switch in Notifications is on (`groupDebtsProvider`,
+  `settleUpReminderSyncProvider`).
 - Theme and language are saved on the phone (`settings_providers.dart`,
   loaded in `main.dart`). Profile → Settings / Categories / Edit profile.
 
@@ -156,6 +159,8 @@ never a raw error.
 | `drift`, `drift_flutter`, `build_runner`, `drift_dev` | M1 | Week 4 ✅ |
 | `fl_chart` | M5 | Week 3 |
 | `google_mlkit_text_recognition`, `image_picker` | M2 | Week 5 |
+| `http` | M2 | December 2026 (currency converter) |
+| `uuid` | M1 | December 2026 (row ids) |
 | `flutter_local_notifications` | M3 | Week 5 |
 | `pdf`, `share_plus` | M5 | Week 6 (CSV is built by hand, no package) |
 
@@ -163,8 +168,17 @@ never a raw error.
 
 1. Create the project, then run in **SQL Editor**, in this order:
    `supabase/schema.sql`, then every file in `supabase/migrations/` (002, 003, 004…).
-2. **Authentication → Providers → Google**: enable and add the OAuth client.
-3. **Authentication → URL Configuration → Redirect URLs**: add
-   `io.fintrack.app://login-callback`.
-4. GitHub → Settings → Secrets → Actions: add `SUPABASE_URL` and
+2. **Authentication → URL Configuration → Redirect URLs**: add
+   `io.fintrack.app://login-callback` (used by the sign-up and password-reset
+   emails).
+3. GitHub → Settings → Secrets → Actions: add `SUPABASE_URL` and
    `SUPABASE_ANON_KEY` (used by the release APK build).
+
+## 10. Currency converter and landscape Home (M2)
+
+- **Currency converter**: Add transaction → "Convert from another currency"
+  turns an amount in another currency into pounds. Rates come from the free
+  `open.er-api.com` REST API (no key), so it needs the internet. Code in
+  `lib/features/currency/`; mock mode uses fixed rates.
+- **Landscape Home**: `home_screen.dart` uses `MediaQuery.orientationOf` to put
+  the summary card beside the transaction list when the phone is sideways.
