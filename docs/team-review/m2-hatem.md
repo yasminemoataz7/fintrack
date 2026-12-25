@@ -28,12 +28,14 @@ Result: `flutter analyze` clean, 626 tests pass (620 before plus 6 new). Nothing
 - **Local-first repositories over `SyncedTable`**, with checks before writes, because the README requires offline use and `LocalStore` keeps tests fast.
 - **Recurring rules**: deterministic transaction id from rule id and date, so a second run or second phone cannot duplicate a bill; catch-up runs oldest first; insufficient funds leaves the rule "Overdue" without stopping the others.
 - **Receipts**: on-device OCR, parsing rules for total, date and merchant, a confirm sheet, photos kept per user on the phone and uploaded to a private bucket when online. Why not a cloud API: see `02-defense-qa.md`, section 1.
-- **Categories**: chips instead of a dropdown, with the suggestion chip from M1's `CategorySuggester`; `recordChoice` is called on save so the model learns.
+- **Categories**: chips instead of a dropdown. Category suggestions were removed on 2026-12-24, so the user picks the category.
 - **Validation** lives in `core/validation/validators.dart` (amount greater than 0 with at most 2 decimals, no future date, different wallets for a transfer).
 
 ## Decisions you must make (fill in and send back)
 
 **D1. Wallet balance conflicts (with M1, who decides the approach).** Derived balance (opening balance plus entries), recompute after sync, or document as a known limit. Your part: agree to the model change and update the wallet model, repositories and seed script. Decision: ____  Reason: ____  Decide by: ____
+
+*Decided 2026-12-24:* known limit for now (M1 proposed, M2 agrees). No code change.
 
 **D2. Transaction details screen.**
 - A. Build a read-only details page (amount, category, wallet, note, receipt, recurring rule).
