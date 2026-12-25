@@ -528,6 +528,7 @@
   "addWallet": "Add wallet",
   "editWallet": "Edit wallet",
   "openingBalance": "Opening balance (EGP)",
+  "openingBalanceEntry": "Opening balance",
   "allowNegativeBalance": "Allow negative balance",
   "deleteWalletConfirm": "Delete this wallet?",
   "walletInUse": "This wallet has transactions, so it can't be deleted",

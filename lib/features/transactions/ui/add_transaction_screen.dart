@@ -154,6 +154,8 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     setState(() => _amount.text = egp == egp.roundToDouble() ? egp.toStringAsFixed(0) : egp.toStringAsFixed(2));
   }
 
+  bool get _isAdjustment => _original?.isAdjustment ?? false;
+
   double? _confidenceToSave() {
     if (_categoryId == _original?.categoryId) return _original?.aiConfidence;
     return null;
@@ -164,7 +166,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final problem = _walletId == null
         ? t.chooseWallet
-        : _categoryId == null
+        : _categoryId == null && !_isAdjustment
             ? t.pickCategory
             : Validators.notInFuture(_date);
     if (problem != null) {
@@ -186,6 +188,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       receiptUrl: _original?.receiptUrl,
       aiConfidence: _confidenceToSave(),
       recurringRuleId: _original?.recurringRuleId,
+      isAdjustment: _isAdjustment,
     );
 
     setState(() => _saving = true);
@@ -320,26 +323,28 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                         ),
                       ],
                       const SizedBox(height: 20),
-                      SegmentedButton<EntryType>(
-                        segments: [
-                          ButtonSegment(
-                            value: EntryType.expense,
-                            label: Text(t.expense),
-                            icon: const Icon(Icons.arrow_upward),
-                          ),
-                          ButtonSegment(
-                            value: EntryType.income,
-                            label: Text(t.income),
-                            icon: const Icon(Icons.arrow_downward),
-                          ),
-                        ],
-                        selected: {_type},
-                        onSelectionChanged: (v) => setState(() {
-                          _type = v.first;
-                          _categoryId = null; // categories differ per type
-                        }),
-                      ),
-                      const SizedBox(height: 20),
+                      if (!_isAdjustment) ...[
+                        SegmentedButton<EntryType>(
+                          segments: [
+                            ButtonSegment(
+                              value: EntryType.expense,
+                              label: Text(t.expense),
+                              icon: const Icon(Icons.arrow_upward),
+                            ),
+                            ButtonSegment(
+                              value: EntryType.income,
+                              label: Text(t.income),
+                              icon: const Icon(Icons.arrow_downward),
+                            ),
+                          ],
+                          selected: {_type},
+                          onSelectionChanged: (v) => setState(() {
+                            _type = v.first;
+                            _categoryId = null; // categories differ per type
+                          }),
+                        ),
+                        const SizedBox(height: 20),
+                      ],
                       TextFormField(
                         key: const Key('tx-amount'),
                         controller: _amount,
@@ -374,21 +379,23 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      _SectionLabel(t.category),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: [
-                          for (final c in categories)
-                            ChoiceChip(
-                              avatar: Icon(categoryIcon(c.icon), size: 18),
-                              label: Text(c.name),
-                              selected: c.id == _categoryId,
-                              onSelected: (_) => setState(() => _categoryId = c.id),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 20),
+                      if (!_isAdjustment) ...[
+                        _SectionLabel(t.category),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final c in categories)
+                              ChoiceChip(
+                                avatar: Icon(categoryIcon(c.icon), size: 18),
+                                label: Text(c.name),
+                                selected: c.id == _categoryId,
+                                onSelected: (_) => setState(() => _categoryId = c.id),
+                              ),
+                          ],
+                        ),
+                        const SizedBox(height: 20),
+                      ],
                       _SectionLabel(t.wallet),
                       if (wallets.isEmpty)
                         Text(t.noWalletsYet, style: const TextStyle(color: AppColors.grey)),

@@ -135,6 +135,20 @@ void main() {
           throwsA(isA<InsufficientFundsException>()));
     });
 
+    test('adjustment rows do not stop a wallet from being deleted', () async {
+      final row = await txns.add(AppTransaction(
+        id: '',
+        walletId: cash.id,
+        type: EntryType.income,
+        amount: 10,
+        occurredAt: DateTime.now(),
+        isAdjustment: true,
+      ));
+      expect((await txns.getById(row.id))!.isAdjustment, isTrue);
+      await wallets.deleteWallet(cash.id);
+      expect(await txns.getById(row.id), isNull);
+    });
+
     test('a wallet with transactions cannot be deleted', () async {
       await txns.add(tx(walletId: cash.id, amount: 10));
       await expectLater(wallets.deleteWallet(cash.id), throwsA(isA<WalletInUseException>()));

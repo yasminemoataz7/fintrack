@@ -1460,6 +1460,12 @@ abstract class AppLocalizations {
   /// **'Opening balance (EGP)'**
   String get openingBalance;
 
+  /// No description provided for @openingBalanceEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get openingBalanceEntry;
+
   /// No description provided for @allowNegativeBalance.
   ///
   /// In en, this message translates to:

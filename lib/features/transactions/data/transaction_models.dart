@@ -16,6 +16,7 @@ class AppTransaction {
     this.receiptUrl,
     this.aiConfidence,
     this.recurringRuleId,
+    this.isAdjustment = false,
   });
 
   final String id;
@@ -29,6 +30,10 @@ class AppTransaction {
   final String? receiptUrl;
   final double? aiConfidence;
   final String? recurringRuleId;
+
+  /// A balance correction: it moves the wallet balance but is neither income
+  /// nor spending, so totals leave it out.
+  final bool isAdjustment;
 
   /// The same transaction with a receipt photo attached.
   AppTransaction withReceipt(String url) =>
@@ -49,6 +54,7 @@ class AppTransaction {
         receiptUrl: j['receipt_url'] as String?,
         aiConfidence: (j['ai_confidence'] as num?)?.toDouble(),
         recurringRuleId: j['recurring_rule_id'] as String?,
+        isAdjustment: j['is_adjustment'] as bool? ?? false,
       );
 
   Map<String, dynamic> toJson() => {
@@ -63,6 +69,7 @@ class AppTransaction {
         'receipt_url': receiptUrl,
         'ai_confidence': aiConfidence,
         'recurring_rule_id': recurringRuleId,
+        'is_adjustment': isAdjustment,
       };
 }
 

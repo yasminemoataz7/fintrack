@@ -106,6 +106,13 @@ void main() {
       expect(find.text('Savings'), findsOneWidget);
       expect(find.text(money(4000)), findsOneWidget);
 
+      // The starting money shows in the feed.
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text(t.openingBalanceEntry), findsOneWidget);
+      GoRouter.of(tester.element(find.byType(HomeScreen))).push(Routes.wallets);
+      await tester.pumpAndSettle();
+
       await tap(tester, find.text('Savings'));
       await tap(tester, find.text(t.delete));
       await tap(
@@ -132,6 +139,35 @@ void main() {
       await tap(tester, find.widgetWithText(TextButton, t.save));
       expect(find.text(money(800)), findsOneWidget);
       expect(find.text(money(3500)), findsOneWidget);
+    });
+
+    testWidgets('a correction is left out of the totals and can be edited', (tester) async {
+      await open(tester);
+      // Income and expense on the balance card, before the correction.
+      List<String?> card() => tester
+          .widgetList<Text>(find.descendant(of: find.byType(Card).first, matching: find.byType(Text)))
+          .map((w) => w.data)
+          .toList();
+      final before = card();
+
+      GoRouter.of(tester.element(find.byType(HomeScreen))).push(Routes.wallets);
+      await tester.pumpAndSettle();
+      await tap(tester, find.widgetWithText(ListTile, 'Cash').first);
+      await tap(tester, find.byKey(const Key('adjust-balance')));
+      await tester.enterText(find.byKey(const Key('adjust-balance-field')), '900');
+      await tap(tester, find.widgetWithText(TextButton, t.save));
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      expect(total(tester), money(3600));
+      expect(card(), [for (final s in before) s == money(3550) ? money(3600) : s]);
+
+      // Saving it again needs no category and keeps it a correction.
+      await tap(tester, find.text(t.balanceCorrection));
+      expect(find.byType(ChoiceChip), findsNWidgets(3)); // the wallets only
+      await tap(tester, find.byKey(const Key('tx-save')));
+      expect(find.text(t.balanceCorrection), findsOneWidget);
+      expect(card(), [for (final s in before) s == money(3550) ? money(3600) : s]);
     });
 
     testWidgets('adjust balance needs a number', (tester) async {

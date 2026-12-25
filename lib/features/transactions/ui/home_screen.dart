@@ -63,6 +63,7 @@ class HomeScreen extends ConsumerWidget {
           var income = 0.0;
           var spent = 0.0;
           for (final tx in items) {
+            if (tx.isAdjustment) continue;
             if (tx.type == EntryType.income) {
               income += tx.amount;
             } else {

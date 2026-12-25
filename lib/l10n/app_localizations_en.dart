@@ -816,6 +816,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openingBalance => 'Opening balance (EGP)';
 
   @override
+  String get openingBalanceEntry => 'Opening balance';
+
+  @override
   String get allowNegativeBalance => 'Allow negative balance';
 
   @override
