@@ -35,14 +35,11 @@ A. Privacy (a receipt shows spending), offline use, no cost, no key to protect. 
 **Q. What if we used a cloud vision API instead?**
 A. It would read Arabic, but we would need internet, a per-call fee, user consent for sending photos, and the key would have to live in an Edge Function, not the app.
 
-**Q. Why your own Naive Bayes and not an LLM?**
-A. It learns from each user's own corrections, runs offline, is free, explainable, and no text leaves the account. Order: exact history, then Naive Bayes (after 5 or more choices and 50% confidence), then same merchant, then keyword rules.
+**Q. Where do row ids come from?**
+A. From the `uuid` package, as in Lecture 4 (version 4 ids). The phone creates the id, so a row can be saved offline before it reaches Supabase. Point to: `core/utils/uuid.dart`.
 
-**Q. Why not the `uuid` package from Lecture 4?**
-A. `uuidV4()` produces the same v4 ids with `Random.secure()`. Rows need an id while offline. Swapping to the package is a one-file change.
-
-**Q. Why not the `http` package?**
-A. `supabase_flutter` makes the REST calls; the Edge Function is called through the same client, so errors come back typed.
+**Q. Do you use the `http` package from Lecture 5?**
+A. Yes, for exchange rates in the currency converter, with `jsonDecode` and handling for no connection, a timeout and a bad answer. For our own backend, `supabase_flutter` makes the REST calls, so errors come back typed. Point to: `exchange_rate_service.dart`.
 
 ## 2. Data and money
 
@@ -53,7 +50,7 @@ A. `numeric(12,2)` in Postgres, `roundMoney()` in Dart, `formatEgp()` for displa
 A. Validate, check the wallet would not go below zero (`InsufficientFundsException` unless the wallet allows negative), save the transaction, save the new wallet balance, both locally first; the sync queue uploads them later. Point to: `local_transaction_repository.dart`.
 
 **Q. Is that atomic?**
-A. Honest answer: the two local writes are separate database transactions. A crash exactly between them would leave the balance one entry behind. The fix is one atomic multi-row write in `LocalStore` (brief for M1). Until then the checks run first so normal failures write nothing.
+A. Yes. The transaction and the wallet balance are saved together with `SyncedTable.saveMany`, in one all-or-nothing database transaction (L8 s21-22). A transfer and its two wallets work the same way, so a crash cannot leave a balance out of step. Point to: `synced_table.dart`, `local_transaction_repository.dart`.
 
 **Q. What if two phones add an expense offline?**
 A. Conflicts are last-write-wins on `updated_at` per row. The transactions both survive (different ids), but the wallet balance row is overwritten by the later one, so one amount is missing from the balance. Fix: derive the balance from opening balance plus all entries, so it can never conflict.
@@ -75,19 +72,16 @@ A. `.env` is the real, ignored file. `.env.example` is the committed template yo
 **Q. Can one user read another user's receipt?**
 A. No. The bucket is private and the policies allow read, upload and delete only where the first folder name equals the user's id. (L7 s53's rule, `request.auth != null`, would allow it.)
 
-**Q. The Edge Function was deployed with `--no-verify-jwt`.**
-A. The function checks the caller itself with `auth.getUser()` on the incoming `Authorization` header, then trains only that user's rows.
-
 ## 4. UI
 
 **Q. Do you handle landscape (L7)?**
-A. The layouts flex and showed no overflow on 18 screens at 800x360; we did not build a separate Row layout. It would be a `LayoutBuilder` on home and wallets.
+A. Yes, where it helps. Home uses `MediaQuery.orientationOf` and puts the summary card beside the list; Budgets uses `LayoutBuilder` to go side by side when it is wide. The other screens keep one layout and showed no overflow at 800x360. Point to: `home_screen.dart`, `budgets_screen.dart`.
 
 **Q. Dark mode and language?**
 A. Light and dark themes, `ThemeMode.system` by default, saved with `shared_preferences`; English and Egyptian Arabic with right-to-left through ARB files.
 
 **Q. Why ChoiceChips for categories instead of the lecture's `DropdownButton`?**
-A. Fewer taps: every option is visible at once, and the suggested category is a chip right under the note. A dropdown hides the options. `DropdownButton` is still used where the list is long (budget editor, income decision sheet, shared-expense form).
+A. Fewer taps: every option is visible at once. A dropdown hides the options. `DropdownButton` is still used where the list is long (budget editor, income decision sheet, shared-expense form).
 
 **Q. Why `ListView.builder` only on some lists?**
 A. It matters for lists that grow: home feed, search, goals, groups. Forms and tiny lists use `ListView(children)`.
@@ -95,7 +89,7 @@ A. It matters for lists that grow: home feed, search, goals, groups. Forms and t
 ## 5. Process and testing
 
 **Q. How do you know it works?**
-A. `flutter analyze` clean and 626 tests: repositories, parsers, sync, widget tests of the screens, and a small-screen check. CI runs both on every pull request.
+A. `flutter analyze` clean and 732 tests: repositories, parsers, sync, widget tests of the screens, and a small-screen check. CI runs both on every pull request.
 
 **Q. What is not tested?**
 A. A real device with a live Supabase project end to end, iOS builds, and Arabic receipts with real photos.
