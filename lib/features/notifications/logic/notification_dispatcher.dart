@@ -7,6 +7,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../budgets/logic/budget_calculator.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/ui/category_labels.dart';
+import '../../groups/logic/group_providers.dart';
 import '../../recurring/data/recurring_models.dart';
 import '../data/notification_service.dart';
 import '../data/notification_settings.dart';
@@ -35,6 +36,9 @@ class NotificationDispatcher {
   /// The bill reminder sync in progress; the next one waits for it, so two
   /// syncs never mix their cancels and schedules.
   Future<void> _billSync = Future.value();
+
+  /// The same for settle-up reminders.
+  Future<void> _settleUpSync = Future.value();
 
   AppLocalizations get _t {
     final l = locale();
@@ -154,6 +158,48 @@ class NotificationDispatcher {
       }
     } catch (e) {
       debugPrint('Bill reminder failed: $e');
+    }
+  }
+
+  /// Makes the scheduled settle-up reminders match [settings] and [debts], the
+  /// groups the student owes money in: none when the switch is off or nothing
+  /// is owed, otherwise one a week.
+  Future<void> syncSettleUpReminders(
+    NotificationSettings settings,
+    List<GroupSummary> debts,
+    DateTime now,
+  ) =>
+      _settleUpSync = _settleUpSync.then((_) => _syncSettleUp(settings, debts, now));
+
+  Future<void> _syncSettleUp(
+    NotificationSettings settings,
+    List<GroupSummary> debts,
+    DateTime now,
+  ) async {
+    try {
+      for (var i = 0; i < settleUpRemindersAhead; i++) {
+        await service.cancel(settleUpReminderIdBase + i);
+      }
+      if (!settings.settleUpReminders || debts.isEmpty) return;
+
+      final t = _t;
+      final owed = roundMoney(debts.fold<double>(0, (sum, d) => sum - d.myBalance));
+      final amount = formatEgp(owed, locale: locale().toLanguageTag());
+      final body = debts.length == 1
+          ? t.notifSettleUpBodyOne(amount, debts.single.group.name)
+          : t.notifSettleUpBodyMany(amount);
+      final times = settleUpReminderTimes(now: now);
+      for (var i = 0; i < times.length; i++) {
+        await service.schedule(
+          id: settleUpReminderIdBase + i,
+          channel: NotificationChannel.reminders,
+          title: t.notifSettleUpTitle,
+          body: body,
+          at: times[i],
+        );
+      }
+    } catch (e) {
+      debugPrint('Settle-up reminder failed: $e');
     }
   }
 

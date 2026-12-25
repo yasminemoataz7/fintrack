@@ -24,6 +24,7 @@ class LocalNotificationSettingsRepository implements NotificationSettingsReposit
   static const _kBudget100 = 'notif.budget100';
   static const _kAllowance = 'notif.allowance';
   static const _kBills = 'notif.bills';
+  static const _kSettleUp = 'notif.settleUp';
   static const _kSent = 'notif.sentAlerts';
 
   @override
@@ -32,6 +33,7 @@ class LocalNotificationSettingsRepository implements NotificationSettingsReposit
         budgetAlert100: _prefs.getBool(_kBudget100) ?? false,
         allowanceReminder: _prefs.getBool(_kAllowance) ?? false,
         billReminders: _prefs.getBool(_kBills) ?? false,
+        settleUpReminders: _prefs.getBool(_kSettleUp) ?? false,
       );
 
   @override
@@ -41,6 +43,7 @@ class LocalNotificationSettingsRepository implements NotificationSettingsReposit
       _prefs.setBool(_kBudget100, s.budgetAlert100),
       _prefs.setBool(_kAllowance, s.allowanceReminder),
       _prefs.setBool(_kBills, s.billReminders),
+      _prefs.setBool(_kSettleUp, s.settleUpReminders),
     ]);
     if (ok.contains(false)) throw StateError('Could not save notification settings');
   }

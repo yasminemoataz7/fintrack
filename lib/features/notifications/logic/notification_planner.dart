@@ -25,11 +25,21 @@ const billReminderHorizon = Duration(days: 60);
 /// pending notifications per app; the allowance reminders need some too).
 const billRemindersMax = 30;
 
+/// Settle-up reminders arrive once a week, on this day at this hour (device
+/// time). A fixed day, not "a week from now", because they are re-planned every
+/// time the app opens and would otherwise keep moving away.
+const settleUpReminderWeekday = DateTime.saturday;
+const settleUpReminderHour = 18;
+
+/// How many weekly settle-up reminders are scheduled ahead.
+const settleUpRemindersAhead = 4;
+
 /// Notification ids: allowance reminders use 1000…1005; bill reminders use
-/// 2000…2029; budget alerts get a number from [budgetNoticeId] (always ≥
+/// 2000…2029; settle-up reminders use 3000…3003; budget alerts get a number from [budgetNoticeId] (always ≥
 /// [_budgetIdBase]), so they never clash.
 const allowanceReminderIdBase = 1000;
 const billReminderIdBase = 2000;
+const settleUpReminderIdBase = 3000;
 const _budgetIdBase = 100000;
 
 enum BudgetAlertLevel { warning, exceeded }
@@ -96,6 +106,22 @@ List<DateTime> allowanceReminderTimes({
     from = DateTime(d.year, d.month, d.day);
   }
   return times;
+}
+
+/// The next [count] settle-up reminder times still ahead of [now].
+List<DateTime> settleUpReminderTimes({
+  required DateTime now,
+  int count = settleUpRemindersAhead,
+}) {
+  final daysUntil = (settleUpReminderWeekday - now.weekday) % 7;
+  var first = DateTime(now.year, now.month, now.day + daysUntil, settleUpReminderHour);
+  if (!first.isAfter(now)) {
+    first = DateTime(first.year, first.month, first.day + 7, settleUpReminderHour);
+  }
+  return [
+    for (var i = 0; i < count; i++)
+      DateTime(first.year, first.month, first.day + 7 * i, settleUpReminderHour),
+  ];
 }
 
 /// One bill reminder that should be scheduled.

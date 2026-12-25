@@ -15,7 +15,11 @@ void contractTests(String name, Future<NotificationSettingsRepository> Function(
     test('saves and loads every switch', () async {
       final repo = await create();
       const s = NotificationSettings(
-          budgetAlert80: true, budgetAlert100: false, allowanceReminder: true, billReminders: true);
+          budgetAlert80: true,
+          budgetAlert100: false,
+          allowanceReminder: true,
+          billReminders: true,
+          settleUpReminders: true);
       await repo.save(s);
       expect(await repo.load(), s);
     });
@@ -57,9 +61,12 @@ void main() {
     });
 
     test('reads values stored under the documented keys', () async {
-      SharedPreferences.setMockInitialValues({'notif.budget80': true, 'notif.bills': true});
+      SharedPreferences.setMockInitialValues({'notif.budget80': true, 'notif.bills': true, 'notif.settleUp': true});
       final repo = LocalNotificationSettingsRepository(await SharedPreferences.getInstance());
-      expect(await repo.load(), const NotificationSettings(budgetAlert80: true, billReminders: true));
+      expect(
+          await repo.load(),
+          const NotificationSettings(
+              budgetAlert80: true, billReminders: true, settleUpReminders: true));
     });
   });
 }

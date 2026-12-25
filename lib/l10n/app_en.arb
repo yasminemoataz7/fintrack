@@ -451,6 +451,22 @@
   "notifAllowanceNoDay": "Add your allowance day in your profile to use this.",
   "notifBills": "Bill reminders",
   "notifBillsSub": "A day before a recurring bill is due.",
+  "notifSettleUp": "Settle-up reminders",
+  "notifSettleUpSub": "Every Saturday evening while you owe money in a group.",
+  "notifSettleUpTitle": "Time to settle up",
+  "notifSettleUpBodyOne": "You owe {amount} in {group}.",
+  "@notifSettleUpBodyOne": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "group": {"type": "String"}
+    }
+  },
+  "notifSettleUpBodyMany": "You owe {amount} in your groups.",
+  "@notifSettleUpBodyMany": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
   "notifPermissionDenied": "Notifications are turned off for FinTrack. Turn them on in your phone's settings.",
   "notifSaveError": "Couldn't save that. Please try again.",
   "notifLoadError": "Couldn't load your notification settings.",
