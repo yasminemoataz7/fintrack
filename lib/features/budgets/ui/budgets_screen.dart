@@ -10,6 +10,7 @@ import '../data/budget_models.dart';
 import '../logic/budget_calculator.dart';
 import '../logic/budget_providers.dart';
 import 'budget_editor_sheet.dart';
+import 'budget_forecast_card.dart';
 import 'budget_icons.dart';
 import 'budget_widgets.dart';
 import 'income_decision_sheet.dart';
@@ -162,6 +163,8 @@ class _OverviewList extends StatelessWidget {
       if (o.isCurrentMonth) ...[
         _SafeToSpendCard(safe: o.safeToSpend),
         const SizedBox(height: 12),
+        BudgetForecastCard(overview: o),
+        if (o.isCurrentMonth) const SizedBox(height: 12),
       ],
       if (o.extraIncome.isNotEmpty) ...[
         _ExtraIncomeSection(overview: o),

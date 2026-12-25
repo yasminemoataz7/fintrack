@@ -511,6 +511,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'At this pace you\'ll go over by the end of the month.';
 
   @override
+  String get budgetForecastTitle => 'Month-end forecast';
+
+  @override
   String get budgetTransactions => 'Transactions';
 
   @override
