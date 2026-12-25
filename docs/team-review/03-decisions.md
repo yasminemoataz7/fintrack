@@ -4,7 +4,7 @@ One row per decision. The owner fills in the last two columns and sends the file
 
 | ID | Decision | Owner | Options | Recommended | Chosen | Reason |
 | --- | --- | --- | --- | --- | --- | --- |
-| M1-D1 | Wallet balance conflicts | M1 (with M2) | derive / recompute after sync / document | derive | | |
+| M1-D1 | Wallet balance conflicts | M1 (with M2) | derive / recompute after sync / document | derive | document as a known limit (M1 proposed, M2 confirmed 2026-12-24) | Two phones editing one wallet offline is rare for one student; a derived balance would change the wallet model right before the demo. |
 | M1-D2 | Local database shape | M1 | keep JSON table / typed transactions table | keep | | |
 | M1-D3 | `USE_MOCKS` default in `.env.example` | M1 | true / false | true | | |
 | M1-D4 | Flutter version | M1 | keep 3.38.7 / upgrade | keep | | |

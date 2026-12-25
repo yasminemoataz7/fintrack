@@ -44,10 +44,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   String? _categoryId;
   DateTime _date = DateTime.now();
 
-  /// From the suggestion chip; saved only if the user kept that category.
-  String? _suggestedId;
-  double? _aiConfidence;
-
   AppTransaction? _original;
   bool _loading = false;
   bool _saving = false;
@@ -131,15 +127,13 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       if (_type != EntryType.expense) {
         _type = EntryType.expense; // a receipt is something that was paid
         _categoryId = null;
-        _suggestedId = null;
-        _aiConfidence = null;
       }
       _amount.text = picked.total! == picked.total!.roundToDouble()
           ? picked.total!.toStringAsFixed(0)
           : picked.total!.toStringAsFixed(2);
       if (picked.merchant != null) {
         _merchant.text = picked.merchant!;
-        // The note drives the category suggestion, so it starts as the shop name.
+        // An empty note starts as the shop name, so the feed shows it.
         if (_note.text.trim().isEmpty) _note.text = picked.merchant!;
       }
       final d = picked.date;
@@ -152,7 +146,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   }
 
   double? _confidenceToSave() {
-    if (_categoryId != null && _categoryId == _suggestedId) return _aiConfidence;
     if (_categoryId == _original?.categoryId) return _original?.aiConfidence;
     return null;
   }
@@ -196,7 +189,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         id = (await repo.add(tx)).id;
       }
       await _keepReceipt(id);
-      await _learnFromChoice(note.isNotEmpty ? note : merchant);
       if (mounted) context.pop();
     } on InsufficientFundsException {
       if (mounted) showErrorSnackBar(context, t.notEnoughMoney);
@@ -223,20 +215,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       unawaited(ref.read(receiptUploaderProvider).run());
     } catch (_) {
       if (mounted) showErrorSnackBar(context, AppLocalizations.of(context).receiptNotSaved);
-    }
-  }
-
-  /// Teaches auto-categorisation (README section 7). Never blocks saving.
-  Future<void> _learnFromChoice(String text) async {
-    if (text.isEmpty || _categoryId == null) return;
-    try {
-     (
-            text: text,
-            chosenCategoryId: _categoryId!,
-            suggestedCategoryId: _suggestedId,
-          );
-    } catch (_) {
-      // Learning is a bonus; the transaction is already saved.
     }
   }
 
@@ -348,8 +326,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                         onSelectionChanged: (v) => setState(() {
                           _type = v.first;
                           _categoryId = null; // categories differ per type
-                          _suggestedId = null;
-                          _aiConfidence = null;
                         }),
                       ),
                       const SizedBox(height: 20),
@@ -377,9 +353,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                           prefixIcon: const Icon(Icons.edit_note),
                         ),
                       ),
-
-
-
                       const SizedBox(height: 20),
                       _SectionLabel(t.category),
                       Wrap(
