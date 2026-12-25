@@ -39,6 +39,24 @@ final receiptUploaderProvider = Provider<ReceiptUploader>(
   ),
 );
 
+/// Where to read a saved receipt from: a file still on the phone, or a link.
+typedef SavedReceipt = ({String? localPath, String? url});
+
+/// Null when the transaction has no receipt.
+final savedReceiptProvider = FutureProvider.autoDispose
+    .family<SavedReceipt?, ({String transactionId, String? remotePath})>((ref, key) async {
+  final userId = ref.watch(authServiceProvider).currentUser?.id;
+  if (userId != null) {
+    final waiting = await ref.watch(pendingReceiptsProvider).list(userId);
+    for (final r in waiting.reversed) {
+      if (r.transactionId == key.transactionId) return (localPath: r.localPath, url: null);
+    }
+  }
+  final path = key.remotePath;
+  if (path == null) return null;
+  return (localPath: null, url: await ref.watch(receiptStorageProvider).viewUrl(path));
+});
+
 /// Retries waiting uploads after sign-in, when the app comes back to the
 /// foreground, and whenever a sync succeeds (so the phone is online).
 /// Watched once by FinTrackApp.

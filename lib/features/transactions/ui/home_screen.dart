@@ -3,6 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/routes.dart';
+import '../../../core/sync/sync_models.dart';
+import '../../../core/sync/sync_providers.dart';
+import '../../../core/widgets/error_snackbar.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../../../l10n/app_localizations.dart';
@@ -70,31 +73,34 @@ class HomeScreen extends ConsumerWidget {
           // month with hundreds of transactions stays smooth. Row 0 is the
           // summary card, row 1 the "This month" header, the rest are the
           // transactions (or one "nothing yet" message).
-          const headerRows = 2;
-          return ListView.builder(
+          // In landscape the summary card moves to its own column, so the list
+          // keeps the full height of the short screen.
+          final isLandscape = MediaQuery.orientationOf(context) == Orientation.landscape;
+          final allowance = profile?.monthlyAllowance;
+          final day = profile?.allowanceDay;
+          String? allowanceLine;
+          if (allowance != null && allowance > 0 && day != null) {
+            allowanceLine = t.allowanceLine(
+              formatEgp(allowance, locale: locale),
+              daysUntil(now, nextAllowanceDate(now, day)),
+            );
+          }
+          final summary = _SummaryCard(
+            allowanceLine: allowanceLine,
+            total: formatEgp(total, locale: locale),
+            income: formatEgp(roundMoney(income), locale: locale),
+            spent: formatEgp(roundMoney(spent), locale: locale),
+            onWallets: () => context.push(Routes.wallets),
+          );
+          final headerRows = isLandscape ? 1 : 2;
+          final list = ListView.builder(
             padding: const EdgeInsets.only(bottom: 96),
+            // So a short month can still be pulled down to refresh.
+            physics: const AlwaysScrollableScrollPhysics(),
             itemCount: headerRows + (items.isEmpty ? 1 : items.length),
             itemBuilder: (context, index) {
-              if (index == 0) {
-                final allowance = profile?.monthlyAllowance;
-                final day = profile?.allowanceDay;
-                String? allowanceLine;
-                if (allowance != null && allowance > 0 && day != null) {
-                  final today = DateTime.now();
-                  allowanceLine = t.allowanceLine(
-                    formatEgp(allowance, locale: locale),
-                    daysUntil(today, nextAllowanceDate(today, day)),
-                  );
-                }
-                return _SummaryCard(
-                  allowanceLine: allowanceLine,
-                  total: formatEgp(total, locale: locale),
-                  income: formatEgp(roundMoney(income), locale: locale),
-                  spent: formatEgp(roundMoney(spent), locale: locale),
-                  onWallets: () => context.push(Routes.wallets),
-                );
-              }
-              if (index == 1) {
+              if (!isLandscape && index == 0) return summary;
+              if (index == headerRows - 1) {
                 return Padding(
                   padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 8, 0),
                   child: Row(
@@ -130,6 +136,26 @@ class HomeScreen extends ConsumerWidget {
                 onTap: () => context.push(Routes.editTransaction(tx.id)),
               );
             },
+          );
+          final refreshable = RefreshIndicator(
+            onRefresh: () async {
+              final status = await ref.read(syncServiceProvider).syncNow();
+              if (status.state != SyncState.idle && context.mounted) {
+                showErrorSnackBar(context, t.syncFailed);
+              }
+            },
+            child: list,
+          );
+          if (!isLandscape) return refreshable;
+          return SafeArea(
+            top: false,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 2, child: SingleChildScrollView(child: summary)),
+                Expanded(flex: 3, child: refreshable),
+              ],
+            ),
           );
         },
       ),
