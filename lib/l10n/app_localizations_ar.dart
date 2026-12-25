@@ -811,6 +811,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openingBalance => 'الرصيد الأول (ج.م.)';
 
   @override
+  String get openingBalanceEntry => 'الرصيد الأول';
+
+  @override
   String get allowNegativeBalance => 'السماح برصيد بالسالب';
 
   @override

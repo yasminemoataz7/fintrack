@@ -227,6 +227,7 @@
   "addWallet": "إضافة محفظة",
   "editWallet": "تعديل المحفظة",
   "openingBalance": "الرصيد الأول (ج.م.)",
+  "openingBalanceEntry": "الرصيد الأول",
   "allowNegativeBalance": "السماح برصيد بالسالب",
   "deleteWalletConfirm": "تمسح المحفظة دي؟",
   "walletInUse": "المحفظة دي عليها معاملات، مينفعش تتمسح",

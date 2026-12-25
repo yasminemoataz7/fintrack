@@ -109,6 +109,7 @@ class MockTransactionRepository implements TransactionRepository {
         receiptUrl: t.receiptUrl,
         aiConfidence: t.aiConfidence,
         recurringRuleId: t.recurringRuleId,
+        isAdjustment: t.isAdjustment,
       );
 
   @override
