@@ -49,8 +49,7 @@ class MockAuthService implements AuthService {
     return SignUpResult.signedIn;
   }
 
-  @override
-  Future<void> signInWithGoogle() async => _set(demoUser);
+
 
   @override
   Future<void> sendPasswordReset(String email) async {}
@@ -62,7 +61,8 @@ class MockAuthService implements AuthService {
   Future<void> updatePassword(String newPassword) async {}
 
   @override
-  Future<void> signOut() async => _set(null);
+  Future<void> signOut() async => _set(null);git add lib/features/auth/data/mock_auth_service.dart
+
 }
 
 class MockProfileRepository implements ProfileRepository {
