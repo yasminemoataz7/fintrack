@@ -38,6 +38,7 @@ dependencies:
   # Used by pdf. image 4.11.0 calls archive APIs newer than the archive
   # versions pdf allows (<4.1.0) and fails to compile, so stay below it.
   image: ">=4.5.0 <4.11.0"
+  uuid: ^4.7.0
 
   # Added later by their owners (see README):
   #   drift / sqlite3_flutter_libs  – M1, week 4 (offline DB)

@@ -5,6 +5,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_models.dart';
 import 'auth_service.dart';
 
+
+
+//da 3ndo al implementation bta3 al functions al fel auth_service
 class SupabaseAuthService implements AuthService {
   SupabaseAuthService(this._client);
 
@@ -70,13 +73,6 @@ class SupabaseAuthService implements AuthService {
     }
   }
 
-  @override
-  Future<void> signInWithGoogle() => _guard(
-        () => _client.auth.signInWithOAuth(
-          OAuthProvider.google,
-          redirectTo: redirectUrl,
-        ),
-      );
 
   @override
   Future<void> sendPasswordReset(String email) => _guard(

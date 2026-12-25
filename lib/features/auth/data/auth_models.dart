@@ -1,5 +1,5 @@
 import '../../wallets/data/wallet_models.dart';
-
+//this whole file to convert from db to dart object wel 3ks fel auth
 /// The signed-in user, independent of Supabase types.
 class AppUser {
   const AppUser({required this.id, required this.email, this.fullName});
@@ -35,6 +35,8 @@ class Profile {
   final String currency;
   final bool onboardingDone;
 
+
+  //read row from profile table and turn it into profile
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
         id: j['id'] as String,
         fullName: j['full_name'] as String?,
@@ -46,6 +48,8 @@ class Profile {
         onboardingDone: (j['onboarding_done'] as bool?) ?? false,
       );
 
+
+  //turn the profile iinto a map to put in supabase
   Map<String, dynamic> toJson() => {
         'id': id,
         'full_name': fullName,
@@ -56,6 +60,7 @@ class Profile {
         'onboarding_done': onboardingDone,
       };
 
+  //mofeda in editing profile to change on thing while other factors are saved
   Profile copyWith({
     String? fullName,
     String? university,

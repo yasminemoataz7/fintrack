@@ -2,10 +2,10 @@ import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 /// Reads settings from the `.env` file (see `.env.example`).
 class Env {
-  Env._();
+  Env._();  //_ ashan ybaa priv we mfesh hd bra file yaarf yaamel mno object
 
   static Future<void> load() => dotenv.load(fileName: '.env');
-
+//ashan supabase key and url mynf3sh anhom yb20 knwon fa da bynadehom mn .env we
   static String get supabaseUrl => dotenv.get('SUPABASE_URL');
   static String get supabaseAnonKey => dotenv.get('SUPABASE_ANON_KEY');
 
