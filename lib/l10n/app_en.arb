@@ -1119,5 +1119,17 @@
       "amount": {"type": "String"},
       "days": {"type": "int"}
     }
-  }
+  },
+  "viewReceipt": "Receipt photo",
+  "receiptViewFailed": "Couldn't load the receipt photo",
+  "syncFailed": "Couldn't sync. Your changes are saved on this phone.",
+  "convertCurrency": "Convert from another currency",
+  "currency": "Currency",
+  "foreignAmount": "Amount in that currency",
+  "convert": "Convert",
+  "useAmount": "Use this amount",
+  "rateNoConnection": "No connection. Check your internet, or type the amount in pounds.",
+  "rateBadAnswer": "The rate service didn't answer properly. Try again later.",
+  "rateUpdated": "Rate from {date}",
+  "@rateUpdated": {"placeholders": {"date": {"type": "String"}}}
 }

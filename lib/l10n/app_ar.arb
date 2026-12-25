@@ -466,5 +466,16 @@
   "realBalance": "الرصيد الفعلي (جنيه)",
   "balanceCorrection": "تصحيح الرصيد",
   "balanceAdjusted": "الرصيد اتعدّل",
-  "allowanceLine": "المصروف الشهري {amount} · بعد {days} يوم"
+  "allowanceLine": "المصروف الشهري {amount} · بعد {days} يوم",
+  "viewReceipt": "صورة الإيصال",
+  "receiptViewFailed": "معرفناش نحمّل صورة الإيصال",
+  "syncFailed": "المزامنة منفعتش. التغييرات محفوظة على الموبايل.",
+  "convertCurrency": "حوّل من عملة تانية",
+  "currency": "العملة",
+  "foreignAmount": "المبلغ بالعملة دي",
+  "convert": "حوّل",
+  "useAmount": "استخدم المبلغ ده",
+  "rateNoConnection": "مفيش اتصال. اتأكد من النت، أو اكتب المبلغ بالجنيه.",
+  "rateBadAnswer": "خدمة أسعار العملات مردتش صح. جرّب تاني بعدين.",
+  "rateUpdated": "سعر يوم {date}"
 }

@@ -1719,4 +1719,42 @@ class AppLocalizationsEn extends AppLocalizations {
   String allowanceLine(String amount, int days) {
     return 'Monthly allowance $amount · in $days days';
   }
+
+  @override
+  String get viewReceipt => 'Receipt photo';
+
+  @override
+  String get receiptViewFailed => 'Couldn\'t load the receipt photo';
+
+  @override
+  String get syncFailed =>
+      'Couldn\'t sync. Your changes are saved on this phone.';
+
+  @override
+  String get convertCurrency => 'Convert from another currency';
+
+  @override
+  String get currency => 'Currency';
+
+  @override
+  String get foreignAmount => 'Amount in that currency';
+
+  @override
+  String get convert => 'Convert';
+
+  @override
+  String get useAmount => 'Use this amount';
+
+  @override
+  String get rateNoConnection =>
+      'No connection. Check your internet, or type the amount in pounds.';
+
+  @override
+  String get rateBadAnswer =>
+      'The rate service didn\'t answer properly. Try again later.';
+
+  @override
+  String rateUpdated(String date) {
+    return 'Rate from $date';
+  }
 }
