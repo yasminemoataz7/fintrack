@@ -938,6 +938,12 @@ abstract class AppLocalizations {
   /// **'At this pace you\'ll go over by the end of the month.'**
   String get budgetPaceWillExceed;
 
+  /// No description provided for @budgetForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Month-end forecast'**
+  String get budgetForecastTitle;
+
   /// No description provided for @budgetTransactions.
   ///
   /// In en, this message translates to:

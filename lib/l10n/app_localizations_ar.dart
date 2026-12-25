@@ -513,6 +513,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'لو كملت بنفس المعدل هتعدي الميزانية قبل آخر الشهر.';
 
   @override
+  String get budgetForecastTitle => 'توقع آخر الشهر';
+
+  @override
   String get budgetTransactions => 'المعاملات';
 
   @override

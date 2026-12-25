@@ -140,6 +140,7 @@
   "budgetPacePerDay": "{amount} في اليوم {days, plural, =1{النهارده بس} =2{لمدة يومين} few{لمدة {days} أيام} other{لمدة {days} يوم}}",
   "budgetPaceNone": "مفيش فلوس فاضلة هنا الشهر ده.",
   "budgetPaceWillExceed": "لو كملت بنفس المعدل هتعدي الميزانية قبل آخر الشهر.",
+  "budgetForecastTitle": "توقع آخر الشهر",
   "budgetTransactions": "المعاملات",
   "budgetNoTransactions": "مفيش مصاريف في الميزانية دي لسه.",
   "budgetNotFound": "الميزانية دي مبقتش موجودة.",

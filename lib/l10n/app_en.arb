@@ -330,6 +330,7 @@
   },
   "budgetPaceNone": "Nothing left to spend here this month.",
   "budgetPaceWillExceed": "At this pace you'll go over by the end of the month.",
+  "budgetForecastTitle": "Month-end forecast",
   "budgetTransactions": "Transactions",
   "budgetNoTransactions": "No spending in this budget yet.",
   "budgetNotFound": "This budget doesn't exist anymore.",

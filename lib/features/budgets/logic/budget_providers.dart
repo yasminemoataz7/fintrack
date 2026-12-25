@@ -7,6 +7,9 @@ import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
 import '../../recurring/data/recurring_models.dart';
 import '../../recurring/logic/recurring_providers.dart';
+import '../../reports/data/forecast_models.dart';
+import '../../reports/logic/report_providers.dart';
+import '../../reports/logic/spending_forecast.dart';
 import '../../transactions/data/transaction_models.dart';
 import '../../transactions/logic/transaction_providers.dart';
 import '../data/budget_models.dart';
@@ -127,6 +130,27 @@ final budgetDetailProvider = Provider.family<AsyncValue<BudgetDetail?>, String>(
   ));
 });
 
+/// What to forecast: a month, optionally one category, optionally a limit to
+/// compare with (EGP). A record, so equal requests share one provider.
+typedef BudgetForecastRequest = ({DateTime month, String? categoryId, double? limit});
+
+/// How [request]'s month is expected to end, from M5's
+/// SpendingForecast.forMonth() (no formula of our own). Uses the same
+/// transaction stream as Reports and M3's clock, so tests can pin "today".
+final budgetForecastProvider = Provider.autoDispose
+    .family<AsyncValue<SpendingForecastResult>, BudgetForecastRequest>((ref, request) {
+  final now = ref.watch(budgetClockProvider)();
+  return ref.watch(reportTransactionsProvider).whenData(
+        (transactions) => SpendingForecast.forMonth(
+          month: request.month,
+          transactions: transactions,
+          asOf: now,
+          budgetLimit: request.limit,
+          categoryId: request.categoryId,
+        ),
+      );
+});
+
 /// Reloads the screen's data after an error. The profile is not reloaded on
 /// purpose: that would send the router back to the splash screen.
 void retryBudgetOverview(WidgetRef ref) {
@@ -136,4 +160,5 @@ void retryBudgetOverview(WidgetRef ref) {
   ref.invalidate(incomeAllocationsProvider);
   ref.invalidate(recurringRulesProvider);
   ref.invalidate(budgetProvider);
+  ref.invalidate(reportTransactionsProvider);
 }
