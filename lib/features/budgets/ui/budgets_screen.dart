@@ -183,7 +183,7 @@ class _OverviewList extends StatelessWidget {
       for (final p in o.categoryBudgets) ...[
         _BudgetTile(
           progress: p,
-          title: o.categoriesById[p.budget.categoryId]?.name ?? t.deletedCategory,
+          title: budgetCategoryName(t, o.categoriesById[p.budget.categoryId]),
           icon: budgetIconFor(o.categoriesById[p.budget.categoryId]?.icon),
           onTap: () => context.push(Routes.budgetDetail(p.budget.id)),
         ),
@@ -260,6 +260,10 @@ class _SafeToSpendCard extends StatelessWidget {
                   Text(t.safeToSpendPendingIncome(formatEgp(s.pendingIncome, locale: locale)),
                       key: const Key('safe-to-spend-pending'),
                       style: const TextStyle(fontWeight: FontWeight.w600)),
+                const SizedBox(height: 8),
+                Text(t.safeToSpendExplained,
+                    key: const Key('safe-to-spend-explained'),
+                    style: const TextStyle(fontSize: 12)),
               ],
             ],
           ),
@@ -303,16 +307,14 @@ class _ExtraIncomeSection extends StatelessWidget {
               onTap: () => showIncomeDecision(context, overview: o, income: e),
               leading: Icon(budgetIconFor(o.categoriesById[e.transaction.categoryId]?.icon)),
               title: Text(
-                o.categoriesById[e.transaction.categoryId]?.name ??
-                    e.transaction.note ??
-                    t.incomeFallbackName,
+                extraIncomeName(t, o, e),
                 overflow: TextOverflow.ellipsis,
               ),
               subtitle: Text(
                 switch (e) {
                   ExtraIncome(isPending: true) => t.extraIncomePending,
                   ExtraIncome(countsTowardSafeToSpend: true) => t.extraIncomeCounted,
-                  _ => t.extraIncomeToBudget(o.categoriesById[e.categoryId]?.name ?? t.deletedCategory),
+                  _ => t.extraIncomeToBudget(budgetCategoryName(t, o.categoriesById[e.categoryId])),
                 },
                 style: e.isPending ? const TextStyle(color: AppColors.amber) : null,
               ),

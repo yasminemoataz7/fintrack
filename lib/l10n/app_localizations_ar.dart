@@ -308,6 +308,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get safeToSpendExplained =>
+      'مصروفك ناقص اللي صرفته والفواتير الجاية، مقسوم على الأيام الباقية. ده مش رصيد محفظتك.';
+
+  @override
   String get safeToSpendNoAllowance =>
       'ضيف مصروفك الشهري من البروفايل علشان تعرف تقدر تصرف قد إيه كل يوم.';
 

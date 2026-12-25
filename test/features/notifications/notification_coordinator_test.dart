@@ -43,8 +43,13 @@ void main() {
     addTearDown(container.dispose);
   });
 
-  /// Lets the providers load and the notifications go out.
-  Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 50));
+  /// Lets the providers load and the notifications go out. Counts event-loop
+  /// turns instead of waiting a fixed time, so a slow computer can't end it early.
+  Future<void> settle() async {
+    for (var i = 0; i < 100; i++) {
+      await Future<void>.delayed(Duration.zero);
+    }
+  }
 
   Future<void> start() async {
     container.listen(notificationCoordinatorProvider, (_, __) {});
@@ -61,8 +66,10 @@ void main() {
   test('turning budget alerts on shows an alert for each budget at 80%+ (once)', () async {
     await start();
     final c = container.read(notificationSettingsProvider.notifier);
-    await c.toggle(NotificationToggle.budgetAlert80, true);
+    // 100% first: with only 80% on, the exceeded budget is announced as a
+    // warning, and again as exceeded once 100% is on.
     await c.toggle(NotificationToggle.budgetAlert100, true);
+    await c.toggle(NotificationToggle.budgetAlert80, true);
     await settle();
 
     // Mobile 125% exceeded; Overall 94% and Groceries 91% warnings.

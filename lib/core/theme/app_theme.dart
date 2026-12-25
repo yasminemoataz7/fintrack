@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Brand colours. M3 can fine-tune these to match the Figma design system.
+/// Brand colours.
 class AppColors {
   AppColors._();
 
@@ -22,15 +22,20 @@ class AppColors {
 class AppTheme {
   AppTheme._();
 
-  /// Latin text uses the platform font; Arabic falls back to this one
-  /// (declared under `fonts:` in pubspec.yaml).
+  /// The font for Arabic (declared under `fonts:` in pubspec.yaml). It also
+  /// has its own digits and punctuation, so it is only used when the app is in
+  /// Arabic. Everything else uses the platform font.
   static const fontFamilyFallback = ['NotoNaskhArabic'];
   static const radius = 12.0;
 
   static ThemeData get light => _build(Brightness.light);
   static ThemeData get dark => _build(Brightness.dark);
 
-  static ThemeData _build(Brightness brightness) {
+  /// The same theme with the Arabic font.
+  static ThemeData arabic(Brightness brightness) =>
+      _build(brightness, fontFallback: fontFamilyFallback);
+
+  static ThemeData _build(Brightness brightness, {List<String>? fontFallback}) {
     final isDark = brightness == Brightness.dark;
     final ink = isDark ? Colors.white : AppColors.ink;
     final background = isDark ? AppColors.darkBg : Colors.white;
@@ -53,8 +58,8 @@ class AppTheme {
           borderSide: BorderSide(color: color, width: width),
         );
 
-    const buttonText = TextStyle(
-      fontFamilyFallback: fontFamilyFallback,
+    final buttonText = TextStyle(
+      fontFamilyFallback: fontFallback,
       fontSize: 14,
       fontWeight: FontWeight.w500,
     );
@@ -63,7 +68,7 @@ class AppTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: scheme,
-      fontFamilyFallback: fontFamilyFallback,
+      fontFamilyFallback: fontFallback,
       scaffoldBackgroundColor: background,
       appBarTheme: AppBarTheme(
         backgroundColor: background,
@@ -94,6 +99,11 @@ class AppTheme {
           shape: shape,
           textStyle: buttonText,
         ),
+      ),
+      // The floating "add" buttons are primary actions too: same colours.
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: ink,
+        foregroundColor: background,
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(

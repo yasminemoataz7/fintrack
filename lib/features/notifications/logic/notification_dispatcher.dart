@@ -6,6 +6,7 @@ import '../../../core/utils/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../budgets/logic/budget_calculator.dart';
 import '../../categories/data/category_models.dart';
+import '../../categories/ui/category_labels.dart';
 import '../../recurring/data/recurring_models.dart';
 import '../data/notification_service.dart';
 import '../data/notification_settings.dart';
@@ -62,7 +63,10 @@ class NotificationDispatcher {
         final p = n.progress;
         final name = p.budget.isOverall
             ? t.overallBudget
-            : overview.categoriesById[p.budget.categoryId]?.name ?? t.deletedCategory;
+            : switch (overview.categoriesById[p.budget.categoryId]) {
+                final category? => categoryLabel(t, category),
+                null => t.deletedCategory,
+              };
         final exceeded = n.level == BudgetAlertLevel.exceeded;
         await service.show(
           id: budgetNoticeId(n.key),
@@ -139,7 +143,7 @@ class NotificationDispatcher {
       final reminders = billReminderTimes(now: now, rules: rules);
       for (var i = 0; i < reminders.length; i++) {
         final r = reminders[i];
-        final name = _billName(r.rule, categoriesById) ?? t.notifBillFallbackName;
+        final name = _billName(t, r.rule, categoriesById) ?? t.notifBillFallbackName;
         await service.schedule(
           id: billReminderIdBase + i,
           channel: NotificationChannel.reminders,
@@ -153,8 +157,9 @@ class NotificationDispatcher {
     }
   }
 
-  static String? _billName(RecurringRule r, Map<String, Category> categoriesById) {
-    for (final s in [r.note, r.merchant, categoriesById[r.categoryId]?.name]) {
+  static String? _billName(AppLocalizations t, RecurringRule r, Map<String, Category> categoriesById) {
+    final category = categoriesById[r.categoryId];
+    for (final s in [r.note, r.merchant, if (category != null) categoryLabel(t, category)]) {
       if (s != null && s.trim().isNotEmpty) return s.trim();
     }
     return null;

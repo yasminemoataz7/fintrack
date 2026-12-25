@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/error_snackbar.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../categories/ui/category_labels.dart';
 import '../../transactions/data/transaction_models.dart';
 import '../logic/budget_calculator.dart';
 import '../logic/budget_providers.dart';
@@ -49,7 +50,7 @@ class BudgetDetailScreen extends ConsumerWidget {
             ? t.budgets
             : d.budget.isOverall
                 ? t.overallBudget
-                : d.category?.name ?? t.deletedCategory),
+                : budgetCategoryName(t, d.category)),
         actions: [
           if (d != null) ...[
             IconButton(
@@ -112,9 +113,7 @@ class _DetailBody extends StatelessWidget {
             key: Key('budget-detail-income-${e.transaction.id}'),
             contentPadding: EdgeInsets.zero,
             leading: Icon(budgetIconFor(d.overview.categoriesById[e.transaction.categoryId]?.icon)),
-            title: Text(d.overview.categoriesById[e.transaction.categoryId]?.name ??
-                e.transaction.note ??
-                t.incomeFallbackName),
+            title: Text(extraIncomeName(t, d.overview, e)),
             subtitle: Text(MaterialLocalizations.of(context)
                 .formatShortMonthDay(e.transaction.occurredAt)),
             trailing: Text('+${formatEgp(e.amount, locale: locale)}',
@@ -314,10 +313,10 @@ class _TransactionTile extends StatelessWidget {
       key: Key('budget-txn-${tx.id}'),
       contentPadding: EdgeInsets.zero,
       leading: Icon(budgetIconFor(category?.icon)),
-      title: Text(tx.note ?? tx.merchant ?? category?.name ?? t.deletedCategory,
+      title: Text(tx.note ?? tx.merchant ?? budgetCategoryName(t, category),
           overflow: TextOverflow.ellipsis),
       // The overall budget mixes categories, so name the category there.
-      subtitle: Text(detail.budget.isOverall && category != null ? '$date · ${category.name}' : date),
+      subtitle: Text(detail.budget.isOverall && category != null ? '$date · ${categoryLabel(t, category)}' : date),
       trailing: Text('−${formatEgp(tx.amount, locale: locale)}',
           style: const TextStyle(fontWeight: FontWeight.w600)),
     );

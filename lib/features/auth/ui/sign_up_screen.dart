@@ -20,14 +20,14 @@ class SignUpScreen extends ConsumerStatefulWidget {
   ConsumerState<SignUpScreen> createState() => _SignUpScreenState();
 }
 
-class _SignUpScreenState extends ConsumerState<SignUpScreen> {
+class _SignUpScreenState extends ConsumerState<SignUpScreen> {//_ashan tbaa priv to this file only
   final _form = GlobalKey<FormState>();
-  final _name = TextEditingController();
+  final _name = TextEditingController(); //da object by hold al value al hdkhlha
   final _email = TextEditingController();
   final _phone = TextEditingController();
   final _password = TextEditingController();
   final _confirm = TextEditingController();
-  bool _busy = false;
+  bool _busy = false;//b3ml sigin wla no
 
   @override
   void dispose() {
@@ -39,31 +39,31 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
     super.dispose();
   }
 
-  Future<void> _submit() async {
+  Future<void> _submit() async {  //function de btt3ml ama bdos create account
     if (!_form.currentState!.validate()) return;
-    setState(() => _busy = true);
+    setState(() => _busy = true); //lw fe ay haga ghlt baad ama dost create account
+
     try {
-      final phone = _phone.text.trim();
+      final phone = _phone.text.trim(); //trim ashan ashel start and end spaces
       final result = await ref.read(authServiceProvider).signUpWithEmail(
             email: _email.text.trim(),
             password: _password.text,
             fullName: _name.text.trim(),
-            phone: phone.isEmpty ? null : Validators.toEgyptE164(phone),
+            phone: phone.isEmpty ? null : Validators.toEgyptE164(phone), //make all phones the same format
           );
-      // Signed in → the router moves on by itself.
-      // Confirmation needed → tell the user, then send them to Login.
-      if (result == SignUpResult.confirmEmail && mounted) {
-        await _showCheckEmail(_email.text.trim());
+
+      if (result == SignUpResult.confirmEmail && mounted) { //mounted bshof screen mfto7a wla la
+        await _showCheckEmail(_email.text.trim()); //bbt3t
       }
     } catch (e) {
       if (mounted) showErrorSnackBar(context, e);
-    } finally {
+    } finally {//akher haga btrun
       if (mounted) setState(() => _busy = false);
     }
   }
 
-  Future<void> _showCheckEmail(String email) async {
-    final t = AppLocalizations.of(context);
+  Future<void> _showCheckEmail(String email) async { //function de bbtt3ml ama bytl3 chck your email fel confirm email
+    final t = AppLocalizations.of(context); //ashan ashof anhe lang to use in the buttons
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -72,13 +72,13 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
         content: Text(t.checkEmailBody(email), textAlign: TextAlign.center),
         actions: [
           FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () => Navigator.of(context).pop(),//ama bdos ala go to login b2fl al alertdialog
             child: Text(t.goToLogin),
           ),
         ],
       ),
     );
-    if (mounted) context.go(Routes.login);
+    if (mounted) context.go(Routes.login);//ama await tkhls wel dialog y2fl return to login
   }
 
   @override
@@ -91,14 +91,12 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
-          child: AutofillGroup(
-            child: Form(
-              key: _form,
+          child: Form(
+            key: _form,
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                crossAxisAlignment: CrossAxisAlignment.stretch,//make everychild as wide as column
                 children: [
                   const Illustration(
-                    asset: 'assets/illustrations/sign_up.png',
                     icons: [
                       Icons.rocket_launch_outlined,
                       Icons.attach_money,
@@ -122,10 +120,9 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                   AppTextField(
                     controller: _name,
                     hint: t.fullName,
-                    icon: Icons.person_outline,
+                    icon: Icons.person_outline,//hena baa bn2y al icon al hyabn
                     textCapitalization: TextCapitalization.words,
-                    autofillHints: const [AutofillHints.name],
-                    validator: (v) => Validators.required(v, field: t.fullName),
+                    validator: (v) => Validators.required(v, field: t.fullName),//v da al input
                   ),
                   gap,
                   AppTextField(
@@ -133,7 +130,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     hint: t.email,
                     icon: Icons.mail_outline,
                     keyboardType: TextInputType.emailAddress,
-                    autofillHints: const [AutofillHints.email],
                     validator: Validators.email,
                   ),
                   gap,
@@ -142,7 +138,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     hint: t.phoneNumber,
                     prefix: const _EgyptPrefix(),
                     keyboardType: TextInputType.phone,
-                    autofillHints: const [AutofillHints.telephoneNumberNational],
                     validator: Validators.egyptianPhone,
                   ),
                   gap,
@@ -151,7 +146,6 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     hint: t.createStrongPassword,
                     icon: Icons.lock_outline,
                     isPassword: true,
-                    autofillHints: const [AutofillHints.newPassword],
                     validator: Validators.password,
                   ),
                   gap,
@@ -160,14 +154,14 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
                     hint: t.confirmPassword,
                     icon: Icons.lock_outline,
                     isPassword: true,
-                    textInputAction: TextInputAction.done,
+                    textInputAction: TextInputAction.done,//when finished by2ol done
                     validator: (v) => v != _password.text ? t.passwordsDontMatch : null,
                     onSubmitted: (_) => _submit(),
                   ),
                   const SizedBox(height: 24),
                   PrimaryButton(label: t.createAccount, busy: _busy, onPressed: _submit),
                   gap,
-                  SecondaryButton(
+                  SecondaryButton(//bta3t already have an account
                     icon: Icons.person_outline,
                     label: t.haveAccount,
                     onPressed: () => context.go(Routes.login),
@@ -176,7 +170,7 @@ class _SignUpScreenState extends ConsumerState<SignUpScreen> {
               ),
             ),
           ),
-        ),
+
       ),
     );
   }
@@ -198,7 +192,7 @@ class _EgyptPrefix extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             '+20',
-            textDirection: TextDirection.ltr,
+            textDirection: TextDirection.ltr,//left to right
             style: TextStyle(fontSize: 13, color: theme.colorScheme.onSurface),
           ),
           const SizedBox(width: 10),

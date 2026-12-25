@@ -13,7 +13,6 @@ import '../../auth/logic/auth_providers.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
 import '../../categories/ui/category_icons.dart';
-import '../../categories/ui/category_suggestion_chip.dart';
 import '../../receipts/data/receipt_scanner.dart';
 import '../../receipts/logic/receipt_parser.dart';
 import '../../receipts/logic/receipt_providers.dart';
@@ -231,7 +230,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   Future<void> _learnFromChoice(String text) async {
     if (text.isEmpty || _categoryId == null) return;
     try {
-      await ref.read(categorySuggesterProvider).recordChoice(
+     (
             text: text,
             chosenCategoryId: _categoryId!,
             suggestedCategoryId: _suggestedId,
@@ -378,17 +377,9 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                           prefixIcon: const Icon(Icons.edit_note),
                         ),
                       ),
-                      CategorySuggestionChip(
-                        textController: _note,
-                        type: _type,
-                        categories: categories,
-                        selectedCategoryId: _categoryId,
-                        onUse: (s) => setState(() {
-                          _categoryId = s.categoryId;
-                          _suggestedId = s.categoryId;
-                          _aiConfidence = s.confidence;
-                        }),
-                      ),
+
+
+
                       const SizedBox(height: 20),
                       _SectionLabel(t.category),
                       Wrap(

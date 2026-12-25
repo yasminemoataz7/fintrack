@@ -39,18 +39,18 @@ Each decision has an owner (you) and a deadline. Write the choice and the reason
 **D1. Theme font.**
 - A. Add the Poppins files to `assets/fonts/` and uncomment the `fonts:` block (check Arabic still renders).
 - B. Remove `fontFamily` and use the platform font, with Noto Naskh for Arabic.
-- Recommendation: B (no new files, Arabic already handled). Decision: ____  Reason: ____  Decide by: ____
+- Recommendation: B (no new files, Arabic already handled). Decision: remove (B)  Reason: Poppins was never in the repo. The app uses the platform font, with Noto Naskh for Arabic. Already done in the code.  Decided: 2026-12-24
 
 **D2. Notifications: local or push.**
 - A. Keep local notifications and change the plan and report wording.
 - B. Add server push (needs a server, tokens and Firebase Messaging; large change).
-- Recommendation: A. Decision: ____  Reason: ____  Decide by: ____
+- Recommendation: A. Decision: local (A)  Reason: Works offline and needs no server, tokens or Firebase Messaging. Push would only be needed for messages sent by a server.  Decided: 2026-12-24
 
-**D3. Figma claim.** Link the Figma file in the README as the source of truth, or delete "matches Figma" from the Definition of Done. Decision: ____  Reason: ____  Decide by: ____
+**D3. Figma claim.** Link the Figma file in the README as the source of truth, or delete "matches Figma" from the Definition of Done. Decision: delete  Reason: There is no Figma link to share, so the claim is removed from the README.  Decided: 2026-12-24
 
-**D4. Landscape for budgets and goals.** Build a two-column layout in landscape (Lecture 7 slide 15) or record that portrait-only use is intended (no overflow was found at 800x360). Recommendation: record it, unless time remains. Decision: ____  Reason: ____  Decide by: ____
+**D4. Landscape for budgets and goals.** Build a two-column layout in landscape (Lecture 7 slide 15) or record that portrait-only use is intended (no overflow was found at 800x360). Recommendation: record it, unless time remains. Decision: record  Reason: Portrait use is intended. Nothing overflows at 800x360, in English or Arabic (tested).  Decided: 2026-12-24
 
-**D5. Which recurring rules count as "upcoming" in safe-to-spend.** Decide and write down how paused rules and overdue rules are treated, so the formula and M2's rules agree. Decision: ____  Reason: ____  Decide by: ____
+**D5. Which recurring rules count as "upcoming" in safe-to-spend.** Decide and write down how paused rules and overdue rules are treated, so the formula and M2's rules agree. Decision: paused: not counted; overdue: counted once per missed date  Reason: A paused bill will not be paid; a missed one still has to be. The code already did this; explained in `docs/m3-planning.md`.  Decided: 2026-12-24
 
 ## UI/UX findings from the emulator test (2026-12-23): decide what to do
 
@@ -61,15 +61,15 @@ Found while running the real app on the Android emulator. Each item needs your d
 - To confirm: remove `fontFamilyFallback` from `app_theme.dart` (lines 57 and 66) and re-run; the digits should turn sans-serif.
 - Options: (A) apply the Arabic fallback only when the app language is Arabic; (B) set an explicit Latin font first, then the Arabic one; (C) leave it and call it a design choice.
 - Recommendation: A. Check Arabic mode afterwards.
-- Decision: ____  Reason: ____  Decide by: ____
+- Decision: Arabic font only in Arabic (A)  Reason: Cause confirmed: the Arabic font has digits but no Latin letters, so digits came from it. Test: `app_theme_test.dart`.  Decided: 2026-12-24
 
 **M3-U2. Button styles are not consistent.** Budgets shows a black "Set a budget" button while the rest of the app uses mint buttons and a mint floating button. Pick one primary button style and use it everywhere, or document why this one differs.
-- Decision: ____  Reason: ____  Decide by: ____
+- Decision: one style: black, white in dark mode  Reason: Black was already the theme default. The floating buttons now use it too, on every screen.  Decided: 2026-12-24
 
 **M3-U3. Safe-to-spend is not explained, and may clash with the allowance idea.** The card says "Safe to spend today EGP 327.78 · 9 days until your allowance". That is (3000 allowance - 50 spent) / 9 days, but the user's wallet shows 450, so two different amounts of money look unrelated. Decide with M1 (M1-U2) and M2 (M2-U6): if the allowance becomes real income in a wallet, confirm that safe-to-spend does not count it twice. Add one line of explanation or an info button on the card.
-- Decision: ____  Reason: ____  Decide by: ____
+- Decision: explain on the card  Reason: One line says what the number is and that it is not the wallet balance. No double counting: income in the default "Allowance" category is never added.  Decided: 2026-12-24
 
-**Also noticed.** The test `turning budget alerts on shows an alert for each budget at 80%+ (once)` failed once in a full run and passed when run alone. It looks timing-dependent; check for a real-clock dependency.
+**Also noticed.** The test `turning budget alerts on shows an alert for each budget at 80%+ (once)` failed once in a full run and passed when run alone. It looks timing-dependent; check for a real-clock dependency. Fixed: the test waited a fixed 50 ms and depended on the order of the two switches. It now counts event-loop turns.
 
 ## Brief for M2-U7: skip adjustments in budgets and safe-to-spend
 
@@ -84,4 +84,4 @@ Found while running the real app on the Android emulator. Each item needs your d
 
 **Done when:** adding a correction of any size changes no budget figure, spent amount or alert.
 
-- Decision: ____  Reason: ____  Decide by: ____
+- Decision: accept, and accept M2-U8 (opening-balance row with the same flag)  Reason: a correction or an opening balance is neither income nor spending. Built after M1's migration and M2's model field land.  Decided: 2026-12-24

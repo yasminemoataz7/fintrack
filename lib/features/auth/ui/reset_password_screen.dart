@@ -35,14 +35,15 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;
     final t = AppLocalizations.of(context);
-    final messenger = ScaffoldMessenger.of(context);
+    final messenger = ScaffoldMessenger.of(context);//ashan snack bar tban fel akher
     setState(() => _busy = true);
     try {
       await ref.read(authServiceProvider).updatePassword(_password.text);
       messenger.showSnackBar(
-        SnackBar(content: Text(t.passwordUpdated), backgroundColor: AppColors.mint),
+        SnackBar(content: Text(t.passwordUpdated), backgroundColor: AppColors.mint),//lw tmam
       );
       // The router now takes the user on to Home (or onboarding).
+      //true while he is reseting pass .finish btrg3o false ama ykhls
       ref.read(passwordRecoveryProvider.notifier).finish();
     } catch (e) {
       if (mounted) showErrorSnackBar(context, e);
@@ -66,7 +67,6 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Illustration(
-                  asset: 'assets/illustrations/reset_password.png',
                   icons: [Icons.lock_reset, Icons.key_outlined, Icons.check],
                   height: 130,
                 ),
@@ -83,12 +83,11 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                   style: text.bodyMedium?.copyWith(color: AppColors.grey, fontSize: 13),
                 ),
                 const SizedBox(height: 28),
-                AppTextField(
+                AppTextField( //hena baaa al 2 text fields bto3 al new passwords
                   controller: _password,
                   hint: t.newPassword,
                   icon: Icons.lock_outline,
                   isPassword: true,
-                  autofillHints: const [AutofillHints.newPassword],
                   validator: Validators.password,
                 ),
                 const SizedBox(height: 12),
@@ -97,7 +96,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                   hint: t.confirmPassword,
                   icon: Icons.lock_outline,
                   isPassword: true,
-                  textInputAction: TextInputAction.done,
+                  textInputAction: TextInputAction.done,// baamel sa7 ama ykhls
                   validator: (v) => v != _password.text ? t.passwordsDontMatch : null,
                   onSubmitted: (_) => _submit(),
                 ),
