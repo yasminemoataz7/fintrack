@@ -14,11 +14,13 @@ import 'budget_icons.dart';
 import 'budget_widgets.dart';
 import 'income_decision_sheet.dart';
 
-/// Budgets tab (M3): safe-to-spend, overall budget and category budgets for
-/// one month, with 80% / 100% warnings.
+/// btwryny safe-to-spend, overall budget and category budgets for
+/// one month, with 80% / 100% warnings. we mbt3mlsh ay math aw logic 
+/// hya bts2l el logic layer for data 
 ///
 /// The selected month is ephemeral UI state: only this screen uses it, so it
 /// lives here with setState instead of in a global provider (Lecture 6).
+/// we hna mstkhdmyn statefull hna el data bttghyr 3ady
 class BudgetsScreen extends ConsumerStatefulWidget {
   const BudgetsScreen({super.key});
 
@@ -29,22 +31,26 @@ class BudgetsScreen extends ConsumerStatefulWidget {
 class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
   late DateTime _month;
 
+ // btshtghl mra whda bs lma el screen btft7
   @override
   void initState() {
     super.initState();
-    _month = monthOf(ref.read(budgetClockProvider)());
+    _month = monthOf(ref.read(budgetClockProvider)()); //data for today
   }
 
+ // btghyr el tarekh lma el user y3ml click 3la arrow left/right
   void _changeMonth(int delta) =>
       setState(() => _month = DateTime(_month.year, _month.month + delta));
 
+  // bgyb el data we ahotha ala el screen 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final month = _month;
-    final overview = ref.watch(budgetOverviewProvider(month));
-    final data = overview.valueOrNull;
+    final overview = ref.watch(budgetOverviewProvider(month)); 
+    final data = overview.valueOrNull; // null if loading or error
 
+  // screen skeleton: appbar, month header, list of budgets, add budget
     return Scaffold(
       appBar: AppBar(
         title: Text(t.budgets),
@@ -78,8 +84,9 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
             onPrevious: () => _changeMonth(-1),
             onNext: () => _changeMonth(1),
           ),
+          // fill ba2y el screen 
           Expanded(
-            child: overview.when(
+            child: overview.when( // when ashan el data async fa lazm at3mel ma3 el loading, error, data ashan mykonsh fe crash aw screen fdya
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (e, _) => BudgetsErrorView(onRetry: () => retryBudgetOverview(ref)),
               data: (o) => _OverviewList(overview: o),
@@ -91,6 +98,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
   }
 }
 
+//stateless ashan mesh bykhzn ay haga 
 class _MonthHeader extends StatelessWidget {
   const _MonthHeader({required this.label, required this.onPrevious, required this.onNext});
 
@@ -101,7 +109,7 @@ class _MonthHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    // chevron_left/right are mirrored automatically in Arabic (RTL).
+    // el ashom bttghyr automatically in Arabic (RTL).
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: Row(
@@ -132,8 +140,11 @@ class _MonthHeader extends StatelessWidget {
   }
 }
 
+/// ashan lw albt el screen tkon responsive ala kol haga
 /// One scrolling column on phones; on wide screens (tablet or landscape,
-/// width > 600, Lecture 7) the summary and the category list sit side by side.
+/// width > 600, Lecture 7)
+///page content 
+///we bystkhdm two columns on wide screens: summary and category list side by side.
 class _OverviewList extends StatelessWidget {
   const _OverviewList({required this.overview});
 
@@ -191,6 +202,8 @@ class _OverviewList extends StatelessWidget {
       ],
     ];
 
+
+  /// astkhdmna layout el screen tkon responsive ala kol haga
     return LayoutBuilder(
       builder: (context, constraints) {
         if (constraints.maxWidth <= wideBreakpoint || o.isEmpty) {
@@ -209,10 +222,13 @@ class _OverviewList extends StatelessWidget {
   }
 }
 
+//// Green card: by2oly a2dr asrf ad ehh per day until my allowance
+///el card mesh byhsb haga hwa by3rd bs 
+///we el logic byhsl fe budget_calculator.dart  
 class _SafeToSpendCard extends StatelessWidget {
   const _SafeToSpendCard({required this.safe});
 
-  final SafeToSpend? safe;
+  final SafeToSpend? safe; // mmkn ykon null lw lma el data btgeb mn el logic layer msh ready lsa
 
   @override
   Widget build(BuildContext context) {
@@ -235,11 +251,11 @@ class _SafeToSpendCard extends StatelessWidget {
             children: [
               Text(t.safeToSpendTitle, style: const TextStyle(fontWeight: FontWeight.w500)),
               const SizedBox(height: 6),
-              if (s == null)
+              if (s == null) // mfesh allowance data yet, so show a placeholder
                 Text(t.safeToSpendNoAllowance)
               else ...[
                 Text(
-                  formatEgp(s.perDay, locale: locale),
+                  formatEgp(s.perDay, locale: locale), // el amount el user a2dr yst3mlh per day
                   key: const Key('safe-to-spend-amount'),
                   style: textTheme.headlineMedium?.copyWith(
                     color: Colors.white,
@@ -250,13 +266,13 @@ class _SafeToSpendCard extends StatelessWidget {
                 Text(s.isOverAllowance
                     ? t.safeToSpendOver(formatEgp(-s.available, locale: locale))
                     : t.safeToSpendDaysLeft(s.daysLeft)),
-                if (s.upcomingBills > 0)
+                if (s.upcomingBills > 0) 
                   Text(t.safeToSpendUpcomingBills(formatEgp(s.upcomingBills, locale: locale)),
                       key: const Key('safe-to-spend-bills')),
-                if (s.extraIncome > 0)
+                if (s.extraIncome > 0) //dkhl zyada kkrt h3ml fe ehh 3shan el user y3rf el extra income elly 3ndo
                   Text(t.safeToSpendIncludesExtra(formatEgp(s.extraIncome, locale: locale)),
                       key: const Key('safe-to-spend-extra')),
-                if (s.pendingIncome > 0)
+                if (s.pendingIncome > 0) //dkhl zyada lsa mkrrtsh h3ml fe ehh
                   Text(t.safeToSpendPendingIncome(formatEgp(s.pendingIncome, locale: locale)),
                       key: const Key('safe-to-spend-pending'),
                       style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -271,6 +287,7 @@ class _SafeToSpendCard extends StatelessWidget {
 
 /// Income that isn't the allowance. Undecided items come first and are
 /// highlighted; tapping any item asks (again) how to use it.
+/// ashan el user hwa ely y7dd ythsb fe el msrof wla yhoto fe buget tanya 
 class _ExtraIncomeSection extends StatelessWidget {
   const _ExtraIncomeSection({required this.overview});
 
@@ -289,7 +306,7 @@ class _ExtraIncomeSection extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(t.extraIncomeTitle, style: Theme.of(context).textTheme.titleSmall),
         ),
-        for (final e in o.extraIncome)
+        for (final e in o.extraIncome) // el extra income elly msh 3ndo ay decision lsa
           Card(
             key: Key('extra-income-${e.transaction.id}'),
             elevation: 0,
@@ -308,7 +325,7 @@ class _ExtraIncomeSection extends StatelessWidget {
                     t.incomeFallbackName,
                 overflow: TextOverflow.ellipsis,
               ),
-              subtitle: Text(
+              subtitle: Text( //what is the status of the extra income 
                 switch (e) {
                   ExtraIncome(isPending: true) => t.extraIncomePending,
                   ExtraIncome(countsTowardSafeToSpend: true) => t.extraIncomeCounted,
@@ -316,7 +333,7 @@ class _ExtraIncomeSection extends StatelessWidget {
                 },
                 style: e.isPending ? const TextStyle(color: AppColors.amber) : null,
               ),
-              trailing: Text('+${formatEgp(e.amount, locale: locale)}',
+              trailing: Text('+${formatEgp(e.amount, locale: locale)}', // el mblgh bl 3omla 
                   style: const TextStyle(fontWeight: FontWeight.w600)),
             ),
           ),
@@ -325,6 +342,8 @@ class _ExtraIncomeSection extends StatelessWidget {
   }
 }
 
+///lma b3dy 80% mn el budget elly 3ndo el user by3ml warning
+///we el 80% btthsb f el logic layer w el screen by3rdha bs
 class _AlertBanner extends StatelessWidget {
   const _AlertBanner({required this.count});
 
@@ -348,6 +367,7 @@ class _AlertBanner extends StatelessWidget {
       );
 }
 
+//da el card ely lma bcreate budget byzhr
 class _BudgetTile extends StatelessWidget {
   const _BudgetTile({
     required this.progress,
@@ -368,7 +388,7 @@ class _BudgetTile extends StatelessWidget {
     final p = progress;
     String egp(num v) => formatEgp(v, locale: locale);
 
-    final (color, status) = budgetStatusLook(context, p);
+    final (color, status) = budgetStatusLook(context, p); //byrg3 el color w el status elly byzhr f el card based on the budget progress
 
     return Card(
       key: Key('budget-tile-${p.budget.id}'),
@@ -378,7 +398,7 @@ class _BudgetTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppTheme.radius),
         side: BorderSide(color: Theme.of(context).dividerTheme.color ?? AppColors.border),
       ),
-      child: InkWell(
+      child: InkWell( //bkhly el card clickable
         borderRadius: BorderRadius.circular(AppTheme.radius),
         onTap: onTap,
         child: Padding(
@@ -399,16 +419,17 @@ class _BudgetTile extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               LinearProgressIndicator(
-                value: p.ratio.clamp(0.0, 1.0),
+                value: p.ratio.clamp(0.0, 1.0), //clamp de bt5ly el value bt3 el progress bar ma tkonsh akbr mn 1 wla asghar mn 0 we el ratio bt3ml el masrof/limit ashan ashof el line hykon wa2f fen 
                 minHeight: 8,
                 color: color,
                 backgroundColor: color.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(4),
               ),
               const SizedBox(height: 6),
-              // Wrap, not Row: on narrow phones the amount moves to the next
-              // line instead of overflowing.
-              Wrap(
+              ///ashan el narrow phones screen fa bkhly el klam ynzl el str ely thto ashan myhslsh overflow
+              ///we 3mltha wrap mesh row ashan ala el smmall screens mmkn t3ml overflow 
+              ///lakn el wrap btnzl str gded
+              Wrap( 
                 alignment: WrapAlignment.spaceBetween,
                 spacing: 12,
                 runSpacing: 2,
@@ -429,6 +450,8 @@ class _BudgetTile extends StatelessWidget {
   }
 }
 
+///byzhr lma mykonsh fe budget khals 
+///ashan msbsh el shash fdya lw el user m3mlsh budget y3rf y3ml ehh
 class _EmptyState extends StatelessWidget {
   const _EmptyState({required this.onAdd});
 
