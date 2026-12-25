@@ -1,7 +1,7 @@
 # Review brief for M4 (Rawan): groups, split expenses, profile, settings, localisation, documents
 
 Scope reviewed: `features/groups`, `features/profile`, `core/settings`,
-`lib/l10n`, `supabase/migrations/008_groups.sql`, README sections 7a and 7b.
+`lib/l10n`, `supabase/migrations/008_groups.sql`, README sections 7 and 8.
 
 ## What is good (keep it)
 
@@ -12,7 +12,7 @@ Scope reviewed: `features/groups`, `features/profile`, `core/settings`,
 
 ## Findings
 
-1. **Offline claim (medium, wording).** The Definition of Done says "works offline", but groups are online-only by design. The README says so in 7a; the final report and user manual must say it too, and the app should show a clear message when a group action fails offline (check `group_dialogs.dart` and the add-expense screen).
+1. **Offline claim (medium, wording).** The Definition of Done says "works offline", but groups are online-only by design. The README says so in section 7; the final report and user manual must say it too, and the app should show a clear message when a group action fails offline (check `group_dialogs.dart` and the add-expense screen).
 2. **Profile and settings tests are thin (low).** `test/features/profile` has 7 test cases for profile edit, settings, categories manager and persistence. Add cases for: saved theme and language restored on start, the categories manager actions (including delete with confirmation), and edit-profile validation (Egyptian phone format).
 3. **Generated l10n files (low).** `lib/l10n/app_localizations*.dart` are tracked, so every `pub get` on Windows shows them modified. Agree with M1 on `.gitattributes` (`eol=lf`) or untracking.
 4. **ARB hygiene (low).** Both ARB files should have exactly the same keys; check with a short script or a test that loads both files and compares key sets, so a missing Arabic key fails CI instead of showing English in Arabic mode.
