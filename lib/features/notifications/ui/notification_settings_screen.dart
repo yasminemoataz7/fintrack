@@ -80,6 +80,8 @@ class NotificationSettingsScreen extends ConsumerWidget {
                 ),
                 tile(NotificationToggle.billReminders, 'notif-bills', t.notifBills,
                     t.notifBillsSub, s),
+                tile(NotificationToggle.settleUpReminders, 'notif-settle-up', t.notifSettleUp,
+                    t.notifSettleUpSub, s),
               ],
             ),
           ),
