@@ -106,12 +106,17 @@ Every switch is off until the student turns it on.
 | Budget alert | As soon as a budget reaches 80% or 100% |
 | Allowance reminder | 9:00 on the allowance day, next 6 allowance days |
 | Bill reminder | 9:00 the day before the bill, for the next 60 days, at most 30 |
+| Settle-up reminder | Every Saturday at 18:00 while you owe money in a group, next 4 weeks |
 
 - An allowance day of 31 becomes the last day of a shorter month.
 - If 9:00 on the day before has passed, the bill reminder comes at 9:00 on the
   due day. Dates that are already overdue get no reminder.
 - Daily rules, paused rules and recurring income get no bill reminder.
+- The settle-up reminder adds up every group where you owe money. Groups where
+  you are owed money do not count, because only the person who owes can pay.
 - The schedule is planned again when the app opens or a recurring rule changes.
+  Groups need the internet, so a payment a friend records on their own phone
+  reaches the reminder the next time the app is opened online.
 
 **Example.** It is 25 December, 12:00, and rent is due on 5 January. The
 reminder comes on **4 January at 9:00**. If rent were due on 26 December, 9:00

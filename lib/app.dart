@@ -17,7 +17,7 @@ class FinTrackApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(syncLifecycleProvider); // offline sync runs while signed in
-    ref.watch(notificationCoordinatorProvider); // budget alerts + allowance reminder (M3)
+    ref.watch(notificationCoordinatorProvider); // budget alerts + reminders (M3)
     ref.watch(recurringLifecycleProvider); // adds due recurring transactions
     ref.watch(receiptUploadLifecycleProvider); // uploads waiting receipt photos
     ref.watch(settingsPersistenceProvider); // saves theme + language (M4)

@@ -690,6 +690,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get notifBillsSub => 'قبل ميعاد الفاتورة المتكررة بيوم.';
 
   @override
+  String get notifSettleUp => 'تذكير تسوية الديون';
+
+  @override
+  String get notifSettleUpSub =>
+      'كل يوم سبت بالليل طول ما عليك فلوس في مجموعة.';
+
+  @override
+  String get notifSettleUpTitle => 'وقت تسوية الديون';
+
+  @override
+  String notifSettleUpBodyOne(String amount, String group) {
+    return 'عليك $amount في $group.';
+  }
+
+  @override
+  String notifSettleUpBodyMany(String amount) {
+    return 'عليك $amount في مجموعاتك.';
+  }
+
+  @override
   String get notifPermissionDenied =>
       'الإشعارات مقفولة لـ FinTrack. افتحها من إعدادات تليفونك.';
 

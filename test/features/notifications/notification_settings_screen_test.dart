@@ -17,11 +17,12 @@ const switches = [
   ('notif-budget-100', NotificationToggle.budgetAlert100),
   ('notif-allowance', NotificationToggle.allowanceReminder),
   ('notif-bills', NotificationToggle.billReminders),
+  ('notif-settle-up', NotificationToggle.settleUpReminders),
 ];
 
 void main() {
   group('normal state', () {
-    testWidgets('shows the four switches, all off to begin with', (tester) async {
+    testWidgets('shows every switch, all off to begin with', (tester) async {
       await pumpSettings(tester);
       expect(find.text('Notifications'), findsOneWidget);
       expect(find.text('Budget alerts'), findsOneWidget);
@@ -30,6 +31,7 @@ void main() {
       expect(find.text('When a budget is used up'), findsOneWidget);
       expect(find.text('Allowance day'), findsOneWidget);
       expect(find.text('Bill reminders'), findsOneWidget);
+      expect(find.text('Settle-up reminders'), findsOneWidget);
       for (final (key, _) in switches) {
         expect(isOn(tester, key), isFalse, reason: key);
       }

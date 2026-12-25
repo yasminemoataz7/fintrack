@@ -694,6 +694,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notifBillsSub => 'A day before a recurring bill is due.';
 
   @override
+  String get notifSettleUp => 'Settle-up reminders';
+
+  @override
+  String get notifSettleUpSub =>
+      'Every Saturday evening while you owe money in a group.';
+
+  @override
+  String get notifSettleUpTitle => 'Time to settle up';
+
+  @override
+  String notifSettleUpBodyOne(String amount, String group) {
+    return 'You owe $amount in $group.';
+  }
+
+  @override
+  String notifSettleUpBodyMany(String amount) {
+    return 'You owe $amount in your groups.';
+  }
+
+  @override
   String get notifPermissionDenied =>
       'Notifications are turned off for FinTrack. Turn them on in your phone\'s settings.';
 

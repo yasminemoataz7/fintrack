@@ -11,6 +11,7 @@ import '../../budgets/data/budget_models.dart';
 import '../../budgets/logic/budget_providers.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
+import '../../groups/logic/group_providers.dart';
 import '../../recurring/logic/recurring_providers.dart';
 import '../data/notification_service.dart';
 import '../data/notification_settings.dart';
@@ -48,7 +49,7 @@ final notificationDispatcherProvider = Provider<NotificationDispatcher?>((ref) {
 /// What happened when a switch was flipped.
 enum ToggleResult { saved, permissionDenied, failed }
 
-/// The four switches, saved as soon as they change.
+/// The switches, saved as soon as they change.
 class NotificationSettingsController extends AsyncNotifier<NotificationSettings> {
   @override
   Future<NotificationSettings> build() async =>
@@ -128,9 +129,29 @@ final billReminderSyncProvider = Provider<void>((ref) {
   ));
 });
 
+/// Keeps the scheduled settle-up reminders in step with the switch and what the
+/// student owes in their groups (M4).
+final settleUpReminderSyncProvider = Provider.autoDispose<void>((ref) {
+  final settings = ref.watch(notificationSettingsProvider).valueOrNull;
+  final dispatcher = ref.watch(notificationDispatcherProvider);
+  final auth = ref.watch(authStateProvider);
+  if (settings == null || dispatcher == null || !auth.hasValue) return;
+  final now = ref.watch(budgetClockProvider)();
+  if (!settings.settleUpReminders || auth.value == null) {
+    // Switch off or signed out: no groups to read, just clear the schedule.
+    unawaited(dispatcher.syncSettleUpReminders(settings, const [], now));
+    return;
+  }
+  final debts = ref.watch(groupDebtsProvider);
+  // Groups are online-only. Without internet, keep what's already scheduled.
+  if (debts.isLoading || debts.hasError) return;
+  unawaited(dispatcher.syncSettleUpReminders(settings, debts.requireValue, now));
+});
+
 /// Watched once by the app so the jobs above keep running.
-final notificationCoordinatorProvider = Provider<void>((ref) {
+final notificationCoordinatorProvider = Provider.autoDispose<void>((ref) {
   ref.watch(allowanceReminderSyncProvider);
   ref.watch(billReminderSyncProvider);
+  ref.watch(settleUpReminderSyncProvider);
   ref.watch(budgetAlertWatcherProvider);
 });

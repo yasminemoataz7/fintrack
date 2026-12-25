@@ -1250,6 +1250,36 @@ abstract class AppLocalizations {
   /// **'A day before a recurring bill is due.'**
   String get notifBillsSub;
 
+  /// No description provided for @notifSettleUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle-up reminders'**
+  String get notifSettleUp;
+
+  /// No description provided for @notifSettleUpSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Every Saturday evening while you owe money in a group.'**
+  String get notifSettleUpSub;
+
+  /// No description provided for @notifSettleUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to settle up'**
+  String get notifSettleUpTitle;
+
+  /// No description provided for @notifSettleUpBodyOne.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount} in {group}.'**
+  String notifSettleUpBodyOne(String amount, String group);
+
+  /// No description provided for @notifSettleUpBodyMany.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe {amount} in your groups.'**
+  String notifSettleUpBodyMany(String amount);
+
   /// No description provided for @notifPermissionDenied.
   ///
   /// In en, this message translates to:
