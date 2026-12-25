@@ -27,6 +27,7 @@ L7 Firebase, dark mode and responsive UI, L8 sqflite.
 | Model classes with `toMap/fromMap` or `toJson/fromJson` | L5 (s12), L8 (s10-12) | Same idea: every model has `fromJson` / `toJson` using the Supabase column names. | `*_models.dart` |
 | Delete asks for confirmation | L8 (s41-42) | Shared `confirmDelete` dialog. No swipe-to-delete (`Dismissible`) on purpose. | `core/widgets/confirm_delete.dart` |
 | Check `mounted` after `await` | L8 (s32, s44) | Used before `context.pop()` and snackbars after awaits. | add/edit screens |
+| Unique IDs with the `uuid` package | L4 (s20-23) | Same package, version 4 ids. Rows get their id on the phone, so they can be saved offline. | `core/utils/uuid.dart` |
 
 ### 1.2 Different from the lectures
 
@@ -38,10 +39,8 @@ L7 Firebase, dark mode and responsive UI, L8 sqflite.
 | **State: legacy classes** | `StateNotifier` in L6 s21-22, then marked legacy in Riverpod 3.0 (L6 s23) | `flutter_riverpod 2.6.1`: `StateProvider` (3), `Notifier` (2), `AsyncNotifier` (1), `StreamProvider` (12) | The pinned stack (go_router 14, drift) was built against 2.x. `StateProvider` is the lecture's "legacy" class in 3.0 but is correct in 2.6.1. | On 3.0, import `flutter_riverpod/legacy.dart` or rewrite those 3 providers as `Notifier`. |
 | **Navigation** | `Navigator.push` / `pop` (L4 s30-33) | `go_router`: path routes, `StatefulShellRoute` bottom tabs, login redirect, deep link for Google sign-in | Declarative routes, one place for all paths (`routes.dart`), auth redirect, and the OAuth callback `io.fintrack.app://login-callback` is a deep link. `Navigator.pop` is still used to close dialogs (16 files). | Plain `Navigator` would need manual guards on every screen and cannot receive the OAuth deep link cleanly. |
 | **Receipt reading (OCR)** | Cloud AI over HTTP: OpenAI API key, `http`, JSON (L5 s13-28, s61 "image captioning") | `google_mlkit_text_recognition`, on the phone, plus our own parser | The receipt shows what the student spends, so it stays on the device; works offline (the app is offline-first); free; no API key to leak (L5 s55 warns the `.env` ships in the app). Trade-off: Latin script only, so Arabic words are not read (digits and dates still are), and the user always confirms. | A cloud vision API reads Arabic but needs internet, costs per call, and the key must sit behind an Edge Function (L5 s55 note), plus user consent for sending photos. |
-| **Auto-categorisation** | Calling an LLM API (L5) | Own Naive Bayes, trained per user in a Supabase Edge Function, scored on the phone, with keyword rules as fallback | Tiny, explainable, learns from the user's own corrections, works offline, free, and no text leaves the account. | An LLM would handle new words better but costs money per call, needs internet and a hidden key. |
-| **Unique IDs** | `uuid` package (L4 s20-23) | 12-line `uuidV4()` using `Random.secure()` | Same v4 standard. Rows must get an id on the phone while offline; this avoids one dependency. | Swap in the `uuid` package: change one file (`core/utils/uuid.dart`). |
-| **HTTP and JSON** | `http` + `jsonDecode` (L5 s8-12) | No direct `http` use: `supabase_flutter` does the REST calls; the Edge Function is called through the Supabase client | Fewer places to forget error codes (401, 429, 500, L5 s61). | Use `http` plus `jsonEncode` for calls to the Edge Function. |
-| **Responsive layout** | `MediaQuery.orientationOf` and `LayoutBuilder`: Column in portrait, Row in landscape (L7 s12-15) | `LayoutBuilder` in budgets and the donut chart, `MediaQuery.viewInsetsOf` for the keyboard; no separate landscape layouts | Phone app used in portrait. Probe result: 18 screens show no overflow at 800x360 landscape; one overflow at 320 px / 160% text (home card) was fixed. | A landscape Row layout for home and wallets would match L7 s15 exactly. Not built. |
+| **HTTP and JSON** | `http` + `jsonDecode` (L5 s8-12) | The same `http` + `jsonDecode` for exchange rates in the currency converter (`currency/data/exchange_rate_service.dart`). For our own backend, `supabase_flutter` does the REST calls. | Fewer places to forget error codes (401, 429, 500, L5 s61). The converter handles no connection, a timeout and a bad answer itself. | Call the Supabase REST API with `http` plus `jsonEncode`, and add the login token and error handling by hand. |
+| **Responsive layout** | `MediaQuery.orientationOf` and `LayoutBuilder`: Column in portrait, Row in landscape (L7 s12-15) | Home uses `MediaQuery.orientationOf`: in landscape the summary card sits beside the list. Budgets and the donut chart use `LayoutBuilder`; `MediaQuery.viewInsetsOf` handles the keyboard. The other screens keep one layout. | FinTrack is meant for portrait use, so only the screens that gain from the width change. Probe result: 18 screens show no overflow at 800x360 landscape; one overflow at 320 px / 160% text (home card) was fixed. | Give the remaining screens, such as wallets, the same Row layout. |
 | **Beyond the lectures** | none | `fl_chart` (charts), `pdf` + `share_plus` (export), `flutter_local_notifications` + `timezone` (reminders), `shared_preferences` (saved settings), `intl` + ARB files (Arabic RTL and English) | Each is the standard pub.dev package for its job and is wrapped behind our own class, so a swap touches one file. | One wrapper class per package. |
 
 ### 1.3 Lecture topics we did not use
@@ -51,7 +50,7 @@ L7 Firebase, dark mode and responsive UI, L8 sqflite.
 | Google Maps, location, geocoding, geofencing | L6 (s35-47) | No place-based feature in a finance app. Camera and gallery from the same lecture are used. |
 | Text to speech, chat UI, image generation | L5 | Not part of the feature list. |
 | Firebase Analytics | L7 (s17) | Privacy of financial data; not needed. |
-| Stack, GridView, Drawer, InkWell | L1, L4 | Not needed by the screens; the shell uses a bottom `NavigationBar`. |
+| GridView, Drawer | L1, L4 | Not needed by the screens; the shell uses a bottom `NavigationBar`. |
 
 ## Chapter 2. Known limits
 
@@ -61,7 +60,7 @@ L7 Firebase, dark mode and responsive UI, L8 sqflite.
 | **One JSON table on the phone** | All eight synced tables are stored in one local table as JSON. There are no per-table columns, SQL filters or indexes; filtering runs in Dart. The local schema is version 1 with no migration path yet. | One sync engine serves every module. It suits hundreds to a few thousand rows. Next step: a typed table for transactions, with a migration (L8 s24). |
 | **Balance conflicts** | The wallet balance is stored, and the latest change wins. If two phones add an expense offline, both expenses are kept but the balance misses one of them. | Next step: calculate the balance from an opening balance plus all entries, so it cannot conflict. |
 | **Arabic receipts** | The scanner reads Latin letters only. Arabic words are missed; the user confirms every field before saving. | Reading happens on the phone for privacy, offline use and no cost. A cloud service could read Arabic but needs internet, consent and a protected key. |
-| **Portrait use** | There is no separate landscape layout. | FinTrack is meant for portrait use. It was checked for overflow at 800x360 and at 320 px with 160% text. |
+| **Portrait use** | Only Home and Budgets rearrange for a wide screen. The other screens keep their portrait layout. | FinTrack is meant for portrait use. It was checked for overflow at 800x360 and at 320 px with 160% text. |
 
 Solved since the review: a transaction or transfer and its wallet balances are
 now saved in one all-or-nothing write (`SyncedTable.saveMany`, L8 s21-22), so a
