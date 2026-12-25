@@ -10,6 +10,9 @@ abstract class ReceiptStorage {
   /// Throws [RemoteUnavailable] with no connection and [RemoteRejected] when
   /// the server refuses the file.
   Future<void> upload({required String remotePath, required String localPath});
+
+  /// A link that shows the uploaded file for a limited time.
+  Future<String> viewUrl(String remotePath);
 }
 
 /// The private `receipts` bucket. Files are stored as `<user id>/<file name>`,
@@ -39,6 +42,10 @@ class SupabaseReceiptStorage implements ReceiptStorage {
       throw RemoteUnavailable(e.toString());
     }
   }
+
+  @override
+  Future<String> viewUrl(String remotePath) =>
+      _client.storage.from(bucket).createSignedUrl(remotePath, 60 * 60);
 }
 
 /// Mock mode and tests: records what would have been uploaded.
@@ -52,5 +59,11 @@ class MockReceiptStorage implements ReceiptStorage {
   Future<void> upload({required String remotePath, required String localPath}) async {
     if (failWith != null) throw failWith!;
     uploaded.add(remotePath);
+  }
+
+  @override
+  Future<String> viewUrl(String remotePath) async {
+    if (failWith != null) throw failWith!;
+    return 'https://receipts.test/$remotePath';
   }
 }

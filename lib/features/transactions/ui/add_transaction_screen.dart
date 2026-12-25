@@ -13,9 +13,11 @@ import '../../auth/logic/auth_providers.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
 import '../../categories/ui/category_icons.dart';
+import '../../currency/ui/currency_converter_sheet.dart';
 import '../../receipts/data/receipt_scanner.dart';
 import '../../receipts/logic/receipt_parser.dart';
 import '../../receipts/logic/receipt_providers.dart';
+import '../../receipts/ui/receipt_preview.dart';
 import '../../receipts/ui/receipt_sheets.dart';
 import '../../wallets/data/wallet_models.dart';
 import '../../wallets/logic/wallet_providers.dart';
@@ -143,6 +145,13 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
         _date = isToday ? now : DateTime(d.year, d.month, d.day, 12);
       }
     });
+  }
+
+  /// An amount in another currency (freelance pay, for example) → pounds.
+  Future<void> _convertCurrency() async {
+    final egp = await showCurrencyConverter(context);
+    if (egp == null || !mounted) return;
+    setState(() => _amount.text = egp == egp.roundToDouble() ? egp.toStringAsFixed(0) : egp.toStringAsFixed(2));
   }
 
   double? _confidenceToSave() {
@@ -291,7 +300,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                             : const Icon(Icons.document_scanner_outlined),
                         label: Text(t.scanReceipt),
                       ),
-                      if (_receiptPhoto != null)
+                      if (_receiptPhoto != null) ...[
                         Align(
                           alignment: AlignmentDirectional.centerStart,
                           child: InputChip(
@@ -301,13 +310,15 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                             deleteButtonTooltipMessage: t.removeReceiptPhoto,
                             onDeleted: () => setState(() => _receiptPhoto = null),
                           ),
-                        )
-                      else if (_original?.receiptUrl != null)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: const Icon(Icons.receipt_long),
-                          title: Text(t.receiptSaved),
                         ),
+                        PickedReceiptThumbnail(path: _receiptPhoto!),
+                      ] else if (_original != null) ...[
+                        const SizedBox(height: 8),
+                        SavedReceiptThumbnail(
+                          transactionId: _original!.id,
+                          remotePath: _original!.receiptUrl,
+                        ),
+                      ],
                       const SizedBox(height: 20),
                       SegmentedButton<EntryType>(
                         segments: [
@@ -342,7 +353,16 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                           prefixIcon: const Icon(Icons.payments_outlined),
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: TextButton.icon(
+                          key: const Key('tx-convert'),
+                          onPressed: _convertCurrency,
+                          icon: const Icon(Icons.currency_exchange),
+                          label: Text(t.convertCurrency),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
                       TextFormField(
                         key: const Key('tx-note'),
                         controller: _note,

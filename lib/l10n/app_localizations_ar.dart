@@ -1715,4 +1715,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String allowanceLine(String amount, int days) {
     return 'المصروف الشهري $amount · بعد $days يوم';
   }
+
+  @override
+  String get viewReceipt => 'صورة الإيصال';
+
+  @override
+  String get receiptViewFailed => 'معرفناش نحمّل صورة الإيصال';
+
+  @override
+  String get syncFailed => 'المزامنة منفعتش. التغييرات محفوظة على الموبايل.';
+
+  @override
+  String get convertCurrency => 'حوّل من عملة تانية';
+
+  @override
+  String get currency => 'العملة';
+
+  @override
+  String get foreignAmount => 'المبلغ بالعملة دي';
+
+  @override
+  String get convert => 'حوّل';
+
+  @override
+  String get useAmount => 'استخدم المبلغ ده';
+
+  @override
+  String get rateNoConnection =>
+      'مفيش اتصال. اتأكد من النت، أو اكتب المبلغ بالجنيه.';
+
+  @override
+  String get rateBadAnswer => 'خدمة أسعار العملات مردتش صح. جرّب تاني بعدين.';
+
+  @override
+  String rateUpdated(String date) {
+    return 'سعر يوم $date';
+  }
 }

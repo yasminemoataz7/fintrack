@@ -2881,6 +2881,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Monthly allowance {amount} · in {days} days'**
   String allowanceLine(String amount, int days);
+
+  /// No description provided for @viewReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt photo'**
+  String get viewReceipt;
+
+  /// No description provided for @receiptViewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load the receipt photo'**
+  String get receiptViewFailed;
+
+  /// No description provided for @syncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t sync. Your changes are saved on this phone.'**
+  String get syncFailed;
+
+  /// No description provided for @convertCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert from another currency'**
+  String get convertCurrency;
+
+  /// No description provided for @currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get currency;
+
+  /// No description provided for @foreignAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount in that currency'**
+  String get foreignAmount;
+
+  /// No description provided for @convert.
+  ///
+  /// In en, this message translates to:
+  /// **'Convert'**
+  String get convert;
+
+  /// No description provided for @useAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this amount'**
+  String get useAmount;
+
+  /// No description provided for @rateNoConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Check your internet, or type the amount in pounds.'**
+  String get rateNoConnection;
+
+  /// No description provided for @rateBadAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'The rate service didn\'t answer properly. Try again later.'**
+  String get rateBadAnswer;
+
+  /// No description provided for @rateUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate from {date}'**
+  String rateUpdated(String date);
 }
 
 class _AppLocalizationsDelegate
