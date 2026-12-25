@@ -2,7 +2,7 @@
 
 ## Automated tests
 
-732 tests on 25 December 2026, run with `flutter test`. CI runs
+746 tests on 25 December 2026, run with `flutter test`. CI runs
 `flutter analyze` and all tests on every pull request into `develop` or `main`.
 All of them pass.
 
@@ -14,12 +14,12 @@ All of them pass.
 | Currency converter | M2 | 7 | `currency_converter_test.dart` |
 | Budgets and income allocation | M3 | 135 | `budgets/` |
 | Goals | M3 | 89 | `goals/` |
-| Notifications and allowance dates | M3 | 80 | `notifications/`, `allowance_dates_test.dart` |
+| Notifications, settle-up reminders and allowance dates | M3 / M4 | 94 | `notifications/`, `allowance_dates_test.dart` |
 | Groups and split expenses | M4 | 67 | `groups/`: splits, debt simplifier, screens, wording, undoing payments, every group action without internet |
 | Profile, settings, categories manager | M4 | 32 | `profile/`: saved theme and language, categories, edit profile, phone format, sign-out warning |
 | Localisation | M4 | 1 | `l10n_keys_test.dart`: English and Arabic have the same keys |
 | Reports, forecast, unusual days, export | M5 | 193 | `reports/` |
-| **Total** | | **732** | |
+| **Total** | | **746** | |
 
 Automated tests use fake data or a local database. They do not reach the real
 Supabase project.
@@ -31,7 +31,7 @@ Fill in the result, device and date when each case is run.
 | # | Case | Expected | Result |
 | --- | --- | --- | --- |
 | 1 | Real Android phone, `USE_MOCKS=false`: sign up, confirm the email, finish onboarding | Home opens with the first wallet | |
-| 2 | Google sign-in on a real phone | Returns to the app, signed in | |
+| 2 | Currency converter: convert 100 USD online, then try again in airplane mode | The amount in pounds with the date of the rate, then the "No connection" message | |
 | 3 | Airplane mode: add a transaction, then reconnect | Saved at once, then appears in Supabase | |
 | 4 | Two accounts in one group: A adds an expense, B pulls to refresh | B sees the expense and the right balance | |
 | 5 | Airplane mode: create a group, add a member, add an expense, settle up, delete an expense | The offline message each time, never a raw error; nothing is saved | |
@@ -43,3 +43,4 @@ Fill in the result, device and date when each case is run.
 | 11 | Reminders on a real phone, with the app closed | The notification arrives on time | |
 | 12 | Export PDF and CSV, share to another app | Files open and Arabic is readable | |
 | 13 | iPhone: build, sign in, camera permission, notifications | Same behaviour as Android | |
+| 14 | Turn the phone sideways on Home | The summary card sits beside the list, nothing is cut off | |
