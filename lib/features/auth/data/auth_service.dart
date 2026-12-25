@@ -1,51 +1,38 @@
 import 'auth_models.dart';
 
-/// CONTRACT (M1 → everyone). Agree in week 1; don't rename without telling
-/// the team. Screens use this through `authServiceProvider`.
+
 abstract class AuthService {
-  /// Emits the current user (or null) now and on every sign-in / sign-out.
   Stream<AppUser?> authStateChanges();
 
   AppUser? get currentUser;
 
-  Future<void> signInWithEmail({required String email, required String password});
+  Future<void> signInWithEmail({required String email, required String password});//login y3ny
 
-  /// Returns [SignUpResult.confirmEmail] when Supabase requires the user to
-  /// click the link in their email before they can log in.
-  Future<SignUpResult> signUpWithEmail({
+
+  Future<SignUpResult> signUpWithEmail({//signup mnawel we gded
     required String email,
     required String password,
     required String fullName,
     String? phone,
   });
 
-  Future<void> signInWithGoogle();
+  Future<void> sendPasswordReset(String email);//bahot email al awza ytb3t aaleh link
 
-  Future<void> sendPasswordReset(String email);
+  Stream<void> passwordRecoveryEvents();  //stream something that can be sent many times notify me ama hd ygelo resetlink
 
-  /// Emits when the user opens the password-reset link from their email.
-  Stream<void> passwordRecoveryEvents();
-
-  /// Sets a new password for the signed-in user (used after the reset link).
   Future<void> updatePassword(String newPassword);
 
   Future<void> signOut();
 }
 
-/// CONTRACT: the current user's row in `profiles` (used by onboarding,
-/// safe-to-spend and settings).
 abstract class ProfileRepository {
-  Future<Profile?> getMyProfile();
-  Future<void> updateMyProfile(Profile profile);
+  Future<Profile?> getMyProfile();//return the profile
+  Future<void> updateMyProfile(Profile profile); //lw awza aghyr f profile
 
-  /// Saves the onboarding answers and creates the first wallet in one step
-  /// (Supabase function `complete_onboarding`, migration 003).
-  Future<void> completeOnboarding(OnboardingAnswers answers);
+  Future<void> completeOnboarding(OnboardingAnswers answers);//b save the onboarding result to the profile
 }
 
 enum SignUpResult { signedIn, confirmEmail }
-
-/// Friendly error the UI can show directly.
 class AuthFailure implements Exception {
   const AuthFailure(this.message);
   final String message;
