@@ -12,7 +12,10 @@ import '../../../l10n/app_localizations.dart';
 import '../../auth/logic/allowance_dates.dart';
 import '../../auth/logic/auth_providers.dart';
 import '../../categories/data/category_models.dart';
+import '../../wallets/data/wallet_models.dart';
 import '../../wallets/logic/wallet_providers.dart';
+import '../../wallets/ui/transfer_tile.dart';
+import '../data/transaction_models.dart';
 import '../logic/transaction_providers.dart';
 import 'transaction_tile.dart';
 
@@ -31,6 +34,13 @@ class HomeScreen extends ConsumerWidget {
     final total = ref.watch(totalBalanceProvider).valueOrNull ?? 0;
 
     final categories = ref.watch(categoriesByIdProvider);
+    final walletNames = {
+      for (final w in ref.watch(walletsProvider).valueOrNull ?? const <Wallet>[]) w.id: w.name,
+    };
+    final transfers = [
+      for (final tr in ref.watch(transfersProvider).valueOrNull ?? const <Transfer>[])
+        if (tr.occurredAt.year == now.year && tr.occurredAt.month == now.month) tr,
+    ];
 
     return Scaffold(
       appBar: AppBar(
@@ -70,10 +80,15 @@ class HomeScreen extends ConsumerWidget {
               spent += tx.amount;
             }
           }
+          // Transactions and transfers in one list, newest first.
+          DateTime dateOf(Object row) =>
+              row is Transfer ? row.occurredAt : (row as AppTransaction).occurredAt;
+          final rows = <Object>[...items, ...transfers]
+            ..sort((a, b) => dateOf(b).compareTo(dateOf(a)));
           // ListView.builder only builds the rows that are on screen, so a
           // month with hundreds of transactions stays smooth. Row 0 is the
           // summary card, row 1 the "This month" header, the rest are the
-          // transactions (or one "nothing yet" message).
+          // transactions and transfers (or one "nothing yet" message).
           // In landscape the summary card moves to its own column, so the list
           // keeps the full height of the short screen.
           final isLandscape = MediaQuery.orientationOf(context) == Orientation.landscape;
@@ -98,7 +113,7 @@ class HomeScreen extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 96),
             // So a short month can still be pulled down to refresh.
             physics: const AlwaysScrollableScrollPhysics(),
-            itemCount: headerRows + (items.isEmpty ? 1 : items.length),
+            itemCount: headerRows + (rows.isEmpty ? 1 : rows.length),
             itemBuilder: (context, index) {
               if (!isLandscape && index == 0) return summary;
               if (index == headerRows - 1) {
@@ -117,7 +132,7 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 );
               }
-              if (items.isEmpty) {
+              if (rows.isEmpty) {
                 return Padding(
                   padding: const EdgeInsets.all(32),
                   child: Center(
@@ -129,7 +144,16 @@ class HomeScreen extends ConsumerWidget {
                   ),
                 );
               }
-              final tx = items[index - headerRows];
+              final row = rows[index - headerRows];
+              if (row is Transfer) {
+                return TransferTile(
+                  transfer: row,
+                  from: walletNames[row.fromWalletId] ?? '',
+                  to: walletNames[row.toWalletId] ?? '',
+                  amount: formatEgp(row.amount, locale: locale),
+                );
+              }
+              final tx = row as AppTransaction;
               return TransactionTile(
                 tx: tx,
                 category: categories[tx.categoryId],

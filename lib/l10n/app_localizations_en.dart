@@ -850,6 +850,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transferSaved => 'Transfer saved';
 
   @override
+  String transferBetween(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
   String get seeAll => 'See all';
 
   @override

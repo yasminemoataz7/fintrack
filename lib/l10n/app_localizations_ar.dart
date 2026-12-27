@@ -844,6 +844,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get transferSaved => 'تم حفظ التحويل';
 
   @override
+  String transferBetween(String from, String to) {
+    return 'من $from إلى $to';
+  }
+
+  @override
   String get seeAll => 'عرض الكل';
 
   @override

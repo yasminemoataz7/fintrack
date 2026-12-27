@@ -222,6 +222,25 @@ void main() {
       await tap(tester, find.text(t.save));
     }
 
+    testWidgets('a transfer shows on Home without counting as money in or out', (tester) async {
+      List<String?> card() => tester
+          .widgetList<Text>(find.descendant(of: find.byType(Card).first, matching: find.byType(Text)))
+          .map((w) => w.data)
+          .toList();
+      await open(tester);
+      final before = card();
+
+      GoRouter.of(tester.element(find.byType(HomeScreen))).push(Routes.transfer);
+      await tester.pumpAndSettle();
+      await tap(tester, chip('CIB Card').first);
+      await tap(tester, chip('Cash').last);
+      await tester.enterText(field(t.amountEgp), '400');
+      await tap(tester, find.text(t.save));
+
+      expect(find.text(t.transferBetween('CIB Card', 'Cash')), findsOneWidget);
+      expect(card(), before); // total, income and expense are unchanged
+    });
+
     testWidgets('moves money between two wallets', (tester) async {
       await transfer(tester, 'CIB Card', 'Cash', '400');
       expect(find.text(t.transferSaved), findsOneWidget);

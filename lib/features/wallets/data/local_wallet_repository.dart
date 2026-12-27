@@ -29,6 +29,10 @@ class LocalWalletRepository implements WalletRepository {
   Future<List<Wallet>> getWallets() async => _toWallets(await _wallets.getAll());
 
   @override
+  Stream<List<Transfer>> watchTransfers() =>
+      _transfers.watchAll().map((rows) => rows.map(Transfer.fromJson).toList());
+
+  @override
   Future<Wallet> addWallet({
     required String name,
     required WalletType type,

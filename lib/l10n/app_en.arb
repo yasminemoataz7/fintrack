@@ -539,6 +539,8 @@
   "toWallet": "To",
   "sameWalletError": "Choose two different wallets",
   "transferSaved": "Transfer saved",
+  "transferBetween": "{from} → {to}",
+  "@transferBetween": {"placeholders": {"from": {"type": "String"}, "to": {"type": "String"}}},
   "seeAll": "See all",
   "searchTransactions": "Search transactions",
   "searchHint": "Search notes and merchants",

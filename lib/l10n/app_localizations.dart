@@ -1526,6 +1526,12 @@ abstract class AppLocalizations {
   /// **'Transfer saved'**
   String get transferSaved;
 
+  /// No description provided for @transferBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String transferBetween(String from, String to);
+
   /// No description provided for @seeAll.
   ///
   /// In en, this message translates to:

@@ -42,6 +42,34 @@ class Wallet {
       );
 }
 
+/// Mirrors the `transfers` table: money moved between two of your wallets.
+class Transfer {
+  const Transfer({
+    required this.id,
+    required this.fromWalletId,
+    required this.toWalletId,
+    required this.amount,
+    required this.occurredAt,
+    this.note,
+  });
+
+  final String id;
+  final String fromWalletId;
+  final String toWalletId;
+  final double amount;
+  final String? note;
+  final DateTime occurredAt;
+
+  factory Transfer.fromJson(Map<String, dynamic> j) => Transfer(
+        id: j['id'] as String,
+        fromWalletId: j['from_wallet_id'] as String,
+        toWalletId: j['to_wallet_id'] as String,
+        amount: (j['amount'] as num).toDouble(),
+        note: j['note'] as String?,
+        occurredAt: DateTime.parse(j['occurred_at'] as String).toLocal(),
+      );
+}
+
 /// Thrown when a transaction, transfer or delete would push a wallet below
 /// zero and the wallet does not allow a negative balance.
 /// Extends [ArgumentError] so existing `throwsArgumentError` checks still pass.
