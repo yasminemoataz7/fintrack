@@ -1788,4 +1788,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String rateUpdated(String date) {
     return 'Rate from $date';
   }
+
+  @override
+  String get errAmountEmpty => 'Enter an amount';
+
+  @override
+  String get errAmountFormat => 'Use a number with up to 2 decimals';
+
+  @override
+  String get errAmountZero => 'Amount must be more than 0';
+
+  @override
+  String get errPhoneEmpty => 'Enter your phone number';
+
+  @override
+  String get errPhoneInvalid => 'Enter a valid Egyptian mobile number';
+
+  @override
+  String errRequired(String field) {
+    return '$field is required';
+  }
+
+  @override
+  String get errEmailEmpty => 'Enter your email';
+
+  @override
+  String get errPasswordShort => 'Password must be at least 8 characters';
+
+  @override
+  String get errDateEmpty => 'Pick a date';
+
+  @override
+  String get errDateFuture => 'Date cannot be in the future';
 }

@@ -1151,5 +1151,16 @@
   "rateNoConnection": "No connection. Check your internet, or type the amount in pounds.",
   "rateBadAnswer": "The rate service didn't answer properly. Try again later.",
   "rateUpdated": "Rate from {date}",
-  "@rateUpdated": {"placeholders": {"date": {"type": "String"}}}
+  "@rateUpdated": {"placeholders": {"date": {"type": "String"}}},
+  "errAmountEmpty": "Enter an amount",
+  "errAmountFormat": "Use a number with up to 2 decimals",
+  "errAmountZero": "Amount must be more than 0",
+  "errPhoneEmpty": "Enter your phone number",
+  "errPhoneInvalid": "Enter a valid Egyptian mobile number",
+  "errRequired": "{field} is required",
+  "@errRequired": {"placeholders": {"field": {"type": "String"}}},
+  "errEmailEmpty": "Enter your email",
+  "errPasswordShort": "Password must be at least 8 characters",
+  "errDateEmpty": "Pick a date",
+  "errDateFuture": "Date cannot be in the future"
 }

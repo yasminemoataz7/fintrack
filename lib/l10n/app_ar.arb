@@ -485,5 +485,15 @@
   "useAmount": "استخدم المبلغ ده",
   "rateNoConnection": "مفيش اتصال. اتأكد من النت، أو اكتب المبلغ بالجنيه.",
   "rateBadAnswer": "خدمة أسعار العملات مردتش صح. جرّب تاني بعدين.",
-  "rateUpdated": "سعر يوم {date}"
+  "rateUpdated": "سعر يوم {date}",
+  "errAmountEmpty": "اكتب المبلغ",
+  "errAmountFormat": "اكتب رقم بحد أقصى خانتين عشريتين",
+  "errAmountZero": "المبلغ لازم يكون أكبر من صفر",
+  "errPhoneEmpty": "اكتب رقم موبايلك",
+  "errPhoneInvalid": "اكتب رقم موبايل مصري صحيح",
+  "errRequired": "{field} مطلوب",
+  "errEmailEmpty": "اكتب بريدك الإلكتروني",
+  "errPasswordShort": "كلمة السر لازم تكون 8 حروف على الأقل",
+  "errDateEmpty": "اختار التاريخ",
+  "errDateFuture": "التاريخ مينفعش يكون في المستقبل"
 }
