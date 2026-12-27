@@ -1,10 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/routes.dart';
+import '../../../core/sync/local_store.dart';
 import '../../../core/sync/sync_models.dart';
 import '../../../core/sync/sync_providers.dart';
+import '../../../core/sync/sync_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/error_snackbar.dart';
@@ -15,6 +19,9 @@ import '../../auth/logic/auth_providers.dart';
 /// Settings (theme + language), Categories, Notifications and sync.
 class ProfileScreen extends ConsumerWidget {
   const ProfileScreen({super.key});
+
+  /// The longest that signing out waits for changes to upload.
+  static const signOutSyncLimit = Duration(seconds: 10);
 
   Future<void> _signOut(BuildContext context, WidgetRef ref) async {
     final t = AppLocalizations.of(context);
@@ -32,24 +39,66 @@ class ProfileScreen extends ConsumerWidget {
         ],
       ),
     );
-    if (ok != true) return;
+    if (ok != true || !context.mounted) return;
     // Upload any offline changes: signing out wipes the phone's copy.
     final sync = ref.read(syncServiceProvider);
     final store = ref.read(localStoreProvider);
-    final status = await sync.syncNow();
-    var waiting = await store.watchPendingCount().first;
-    if (waiting > 0 && status.state == SyncState.idle) {
-      // That sync may have started before the newest change: try once more.
-      await sync.syncNow();
-      waiting = await store.watchPendingCount().first;
+    final auth = ref.read(authServiceProvider);
+    final closeSpinner = _showSpinner(context, t.syncSyncing);
+    final upload = _upload(sync, store);
+    var timedOut = false;
+    try {
+      await upload.timeout(signOutSyncLimit, onTimeout: () => timedOut = true);
+    } finally {
+      closeSpinner();
     }
+    final waiting = await store.watchPendingCount().first;
     if (!context.mounted) return;
     if (waiting > 0 && !await _confirmLosing(context, waiting)) return;
+    if (timedOut) {
+      // The slow sync is still running and could save rows after signing out
+      // has wiped the phone. Wipe again when it ends, unless someone signed in.
+      unawaited(upload.then((_) async {
+        if (auth.currentUser == null) await store.clear();
+      }));
+    }
     try {
-      await ref.read(authServiceProvider).signOut();
+      await auth.signOut();
     } catch (_) {
       if (context.mounted) showErrorSnackBar(context, t.errGeneric);
     }
+  }
+
+  Future<void> _upload(SyncService sync, LocalStore store) async {
+    final status = await sync.syncNow();
+    if (status.state == SyncState.idle && await store.watchPendingCount().first > 0) {
+      // That sync may have started before the newest change: try once more.
+      await sync.syncNow();
+    }
+  }
+
+  /// Shows a spinner that the user can't dismiss. Call the result to close it.
+  VoidCallback _showSpinner(BuildContext context, String text) {
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final route = DialogRoute<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => PopScope(
+        canPop: false,
+        child: AlertDialog(
+          key: const Key('sign-out-progress'),
+          content: Row(children: [
+            const CircularProgressIndicator(),
+            const SizedBox(width: 20),
+            Expanded(child: Text(text)),
+          ]),
+        ),
+      ),
+    );
+    navigator.push(route);
+    return () {
+      if (route.isActive) navigator.removeRoute(route);
+    };
   }
 
   /// Some changes couldn't be uploaded (no internet, or the server refused
