@@ -45,8 +45,10 @@ class BudgetProgress {
 }
 
 /// Sum of expense amounts, rounded to piastres to avoid 0.1 + 0.2 issues.
-double sumExpenses(Iterable<AppTransaction> txns) =>
-    _cents(txns.where((t) => t.type == EntryType.expense).fold(0.0, (s, t) => s + t.amount));
+/// Balance corrections and opening balances ([AppTransaction.isAdjustment])
+/// are not spending, so they are skipped.
+double sumExpenses(Iterable<AppTransaction> txns) => _cents(
+    txns.where((t) => t.type == EntryType.expense && !t.isAdjustment).fold(0.0, (s, t) => s + t.amount));
 
 double _cents(double v) => (v * 100).roundToDouble() / 100;
 
@@ -94,7 +96,9 @@ class ExtraIncome {
 }
 
 /// Income transactions in [from]..[to] that aren't the allowance, joined with
-/// their decision. Undecided first, then newest first.
+/// their decision. Undecided first, then newest first. Balance corrections
+/// and opening balances ([AppTransaction.isAdjustment]) are not income, so
+/// they are skipped.
 List<ExtraIncome> extraIncomeIn(
   Iterable<AppTransaction> txns, {
   required DateTime from,
@@ -106,6 +110,7 @@ List<ExtraIncome> extraIncomeIn(
   final list = [
     for (final t in txns)
       if (t.type == EntryType.income &&
+          !t.isAdjustment &&
           !allowanceCategoryIds.contains(t.categoryId) &&
           !t.occurredAt.isBefore(from) &&
           !t.occurredAt.isAfter(to))
@@ -466,6 +471,7 @@ BudgetDetail buildBudgetDetail({
   final txns = monthTxns
       .where((t) =>
           t.type == EntryType.expense &&
+          !t.isAdjustment &&
           !t.occurredAt.isBefore(start) &&
           t.occurredAt.isBefore(end) &&
           (budget.isOverall || t.categoryId == budget.categoryId))
