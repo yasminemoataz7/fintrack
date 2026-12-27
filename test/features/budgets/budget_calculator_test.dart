@@ -10,7 +10,7 @@ import 'package:fintrack/features/transactions/data/transaction_models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 AppTransaction tx(String id, DateTime at, double amount,
-        {String? category, EntryType type = EntryType.expense}) =>
+        {String? category, EntryType type = EntryType.expense, bool isAdjustment = false}) =>
     AppTransaction(
       id: id,
       walletId: 'w',
@@ -18,6 +18,7 @@ AppTransaction tx(String id, DateTime at, double amount,
       type: type,
       amount: amount,
       occurredAt: at,
+      isAdjustment: isAdjustment,
     );
 
 IncomeAllocation toSafe(String txnId) =>
@@ -581,6 +582,109 @@ void main() {
       expect(d.progress.spent, 0);
       expect(d.transactions, isEmpty);
       expect(d.pace!.perDay, 4.55); // 100 / 22 days (Dec 10..31)
+    });
+  });
+
+  // Balance corrections and opening balances (isAdjustment) change a wallet's
+  // balance but are neither spending nor income, so budgets must ignore them.
+  group('adjustments are ignored', () {
+    final day = DateTime(2026, 12, 5);
+    // +200: the real balance was higher than the stored one (an income row).
+    final plus200 = tx('adj+', day, 200, type: EntryType.income, isAdjustment: true);
+    // −200: the real balance was lower (an expense row).
+    final minus200 = tx('adj-', day, 200, isAdjustment: true);
+    final allowanceIds = {
+      for (final c in defaultCategories)
+        if (c.type == EntryType.income && isAllowanceCategory(c)) c.id,
+    };
+
+    test('sumExpenses skips a -200 adjustment (and a +200 one)', () {
+      final real = tx('real', day, 100, category: 'c-food');
+      expect(sumExpenses([real, minus200]), 100);
+      expect(sumExpenses([real, plus200]), 100);
+      expect(sumExpenses([minus200]), 0);
+    });
+
+    test('a -200 adjustment does not count against a budget', () {
+      final inFood = tx('adj-food', day, 200, category: 'c-food', isAdjustment: true);
+      final real = tx('real', day, 100, category: 'c-food');
+      expect(progressFor(budget('b', 'c-food', 300), [real, inFood]).spent, 100);
+      expect(progressFor(budget('all', null, 300), [real, minus200, inFood]).spent, 100);
+    });
+
+    test('extraIncomeIn skips a +200 adjustment (and a -200 one)', () {
+      final real = income('tutor', day, 50);
+      final list = extraIncomeIn([real, plus200, minus200],
+          from: DateTime(2026, 12, 1),
+          to: DateTime(2026, 12, 8),
+          allowanceCategoryIds: allowanceIds,
+          allocations: const []);
+      expect(list.map((e) => e.transaction.id), ['tutor']);
+    });
+
+    group('in a whole overview and detail', () {
+      final expense = defaultCategories.where((c) => c.type == EntryType.expense).toList();
+      final incomeCats = defaultCategories.where((c) => c.type == EntryType.income).toList();
+      final now = DateTime(2026, 12, 10);
+      final foodAdjustment = tx('adj-food', day, 200, category: 'c-food', isAdjustment: true);
+      final real = [
+        tx('food', DateTime(2026, 12, 2), 100, category: 'c-food'),
+        income('tutor', DateTime(2026, 12, 3), 50),
+      ];
+      final food = budget('food', 'c-food', 300);
+      final overall = budget('overall', null, 1000);
+
+      BudgetOverview overview(List<AppTransaction> txns) => buildOverview(
+            month: DateTime(2026, 12),
+            now: now,
+            budgets: [overall, food],
+            monthTxns: txns,
+            periodTxns: txns,
+            expenseCategories: expense,
+            incomeCategories: incomeCats,
+            allocations: const [],
+            monthlyAllowance: 3000,
+            allowanceDay: 1,
+          );
+
+      test('safe-to-spend: a -200 adjustment takes nothing away', () {
+        final without = overview(real).safeToSpend!;
+        final withAdj = overview([...real, minus200, foodAdjustment]).safeToSpend!;
+        expect(withAdj.spent, without.spent);
+        expect(withAdj.spent, 100);
+        expect(withAdj.available, without.available);
+        expect(withAdj.perDay, without.perDay);
+      });
+
+      test('safe-to-spend: a +200 adjustment is not extra income', () {
+        final without = overview(real).safeToSpend!;
+        final withAdj = overview([...real, plus200]);
+        expect(withAdj.extraIncome.map((e) => e.transaction.id), ['tutor']);
+        expect(withAdj.safeToSpend!.pendingIncome, without.pendingIncome);
+        expect(withAdj.safeToSpend!.pendingIncome, 50); // only the tutoring
+        expect(withAdj.safeToSpend!.available, without.available);
+      });
+
+      test('budgets: adjustments change no spent amount', () {
+        final o = overview([...real, minus200, plus200, foodAdjustment]);
+        expect(o.overall!.spent, 100);
+        expect(o.categoryBudgets.single.spent, 100);
+      });
+
+      test('detail list leaves out -200 and +200 adjustments', () {
+        final txns = [...real, minus200, plus200, foodAdjustment];
+        final o = overview(txns);
+        final categoryDetail =
+            buildBudgetDetail(overview: o, budget: food, monthTxns: txns, now: now);
+        expect(categoryDetail.transactions.map((t) => t.id), ['food']);
+        expect(categoryDetail.progress.spent, 100);
+
+        final overallDetail =
+            buildBudgetDetail(overview: o, budget: overall, monthTxns: txns, now: now);
+        expect(overallDetail.transactions.map((t) => t.id), ['food']); // list matches the total
+        expect(overallDetail.progress.spent, 100);
+        expect(overallDetail.extraIncome.map((e) => e.transaction.id), isEmpty);
+      });
     });
   });
 }
