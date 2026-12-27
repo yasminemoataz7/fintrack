@@ -12,6 +12,9 @@ abstract class WalletRepository {
   Future<void> updateWallet(Wallet wallet);
   Future<void> deleteWallet(String id);
 
+  /// Every transfer, in no particular order; updates live.
+  Stream<List<Transfer>> watchTransfers();
+
   /// Moves money between two wallets; both balances change together or not
   /// at all. Throws [ArgumentError] if from == to or amount <= 0.
   Future<void> transfer({

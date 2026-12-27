@@ -21,6 +21,10 @@ final walletsProvider = StreamProvider<List<Wallet>>(
   (ref) => ref.watch(walletRepositoryProvider).watchWallets(),
 );
 
+final transfersProvider = StreamProvider<List<Transfer>>(
+  (ref) => ref.watch(walletRepositoryProvider).watchTransfers(),
+);
+
 /// Sum of all wallet balances, for the Home summary card.
 final totalBalanceProvider = Provider<AsyncValue<double>>(
   (ref) => ref

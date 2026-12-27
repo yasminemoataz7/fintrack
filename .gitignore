@@ -35,3 +35,7 @@ ios/Runner/GeneratedPluginRegistrant.*
 .env.*
 !.env.example
 hs_err_pid*.log
+
+# JVM crash logs
+hs_err_pid*.log
+replay_pid*.log

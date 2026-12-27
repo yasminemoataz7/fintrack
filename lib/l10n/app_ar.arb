@@ -238,6 +238,7 @@
   "toWallet": "إلى",
   "sameWalletError": "اختار محفظتين مختلفين",
   "transferSaved": "تم حفظ التحويل",
+  "transferBetween": "من {from} إلى {to}",
   "seeAll": "عرض الكل",
   "searchTransactions": "البحث في المعاملات",
   "searchHint": "دوّر في الملاحظات والأماكن",
