@@ -29,6 +29,10 @@ class LocalWalletRepository implements WalletRepository {
   Future<List<Wallet>> getWallets() async => _toWallets(await _wallets.getAll());
 
   @override
+  Stream<List<Transfer>> watchTransfers() =>
+      _transfers.watchAll().map((rows) => rows.map(Transfer.fromJson).toList());
+
+  @override
   Future<Wallet> addWallet({
     required String name,
     required WalletType type,
@@ -59,10 +63,16 @@ class LocalWalletRepository implements WalletRepository {
 
   @override
   Future<void> deleteWallet(String id) async {
-    final usedByTransaction = (await _transactions.getAll()).any((t) => t['wallet_id'] == id);
+    final rows = (await _transactions.getAll()).where((t) => t['wallet_id'] == id).toList();
+    // Opening balance and correction rows are not history worth keeping the
+    // wallet for; they are removed together with it.
+    final usedByTransaction = rows.any((t) => t['is_adjustment'] != true);
     final usedByTransfer = (await _transfers.getAll())
         .any((t) => t['from_wallet_id'] == id || t['to_wallet_id'] == id);
     if (usedByTransaction || usedByTransfer) throw const WalletInUseException();
+    for (final row in rows) {
+      await _transactions.delete(row['id'] as String);
+    }
     await _wallets.delete(id);
   }
 

@@ -10,6 +10,8 @@ class MockWalletRepository implements WalletRepository {
     const Wallet(id: 'w-voda', name: 'Vodafone Cash', type: WalletType.mobile, balance: 300),
   ]);
 
+  final _transfers = InMemoryTable<Transfer>();
+
   /// Mock-only: lets MockTransactionRepository keep balances in step.
   void adjustBalance(String walletId, double delta) {
     final w = _table.rows.firstWhere((w) => w.id == walletId);
@@ -23,6 +25,9 @@ class MockWalletRepository implements WalletRepository {
 
   @override
   Future<List<Wallet>> getWallets() async => _table.rows;
+
+  @override
+  Stream<List<Transfer>> watchTransfers() => _transfers.watch();
 
   @override
   Future<Wallet> addWallet({
@@ -61,5 +66,13 @@ class MockWalletRepository implements WalletRepository {
     }
     _table.replaceWhere((w) => w.id == from.id, from.copyWith(balance: from.balance - amount));
     _table.replaceWhere((w) => w.id == to.id, to.copyWith(balance: to.balance + amount));
+    _transfers.insert(Transfer(
+      id: mockId('tr'),
+      fromWalletId: from.id,
+      toWalletId: to.id,
+      amount: amount,
+      note: note,
+      occurredAt: occurredAt ?? DateTime.now(),
+    ));
   }
 }

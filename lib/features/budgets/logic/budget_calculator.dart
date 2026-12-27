@@ -6,6 +6,7 @@ import '../../auth/logic/allowance_dates.dart';
 import '../../categories/data/category_models.dart';
 import '../../recurring/data/recurring_models.dart';
 import '../../recurring/logic/recurring_schedule.dart';
+import '../../reports/data/forecast_models.dart';
 import '../../transactions/data/transaction_models.dart';
 import '../data/budget_models.dart';
 import '../data/income_allocation_models.dart';
@@ -387,44 +388,39 @@ BudgetOverview buildOverview({
   );
 }
 
-/// How fast a budget is being used up this month.
+/// What can still be spent per day in this budget this month.
 class BudgetPace {
-  const BudgetPace({
-    required this.perDay,
-    required this.daysLeft,
-    required this.projected,
-    required this.willGoOver,
-  });
+  const BudgetPace({required this.perDay, required this.daysLeft});
 
   /// What can still be spent per day without going over (0 when nothing is left).
   final double perDay;
 
   /// Days left in the month, today included.
   final int daysLeft;
-
-  /// Spending by the end of the month if the student keeps the same daily pace.
-  final double projected;
-
-  /// Not over yet, but on track to be.
-  final bool willGoOver;
 }
 
-/// perDay    = max(remaining, 0) / days left in the month (today included)
-/// projected = spent so far / days so far × days in the month
+/// perDay = max(remaining, 0) / days left in the month (today included)
 /// Only for the current month; null otherwise.
 BudgetPace? paceFor(BudgetProgress p, DateTime now) {
   final month = monthOf(p.budget.month);
   if (monthOf(now) != month) return null;
   final daysInMonth = DateTime(month.year, month.month + 1, 0).day;
   final daysLeft = daysInMonth - now.day + 1;
-  final projected = _cents(p.spent / now.day * daysInMonth);
   return BudgetPace(
     perDay: _cents(max(p.remaining, 0) / daysLeft),
     daysLeft: daysLeft,
-    projected: projected,
-    willGoOver: p.status != BudgetStatus.exceeded && projected > p.limit,
   );
 }
+
+/// "At this pace you'll go over": M5's forecast (SpendingForecast.forMonth,
+/// asked with this budget's category and limit) says the month will end above
+/// the limit. Not over yet, and only when the forecast has enough data:
+/// without a forecast there is no warning.
+bool willGoOverBudget(BudgetProgress p, SpendingForecastResult? forecast) =>
+    forecast != null &&
+    forecast.status == ForecastStatus.inProgress &&
+    forecast.isOverBudget &&
+    p.status != BudgetStatus.exceeded;
 
 /// Everything the budget detail screen shows.
 class BudgetDetail {

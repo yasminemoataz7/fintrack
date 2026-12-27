@@ -513,6 +513,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'لو كملت بنفس المعدل هتعدي الميزانية قبل آخر الشهر.';
 
   @override
+  String get budgetForecastTitle => 'توقع آخر الشهر';
+
+  @override
   String get budgetTransactions => 'المعاملات';
 
   @override
@@ -811,6 +814,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get openingBalance => 'الرصيد الأول (ج.م.)';
 
   @override
+  String get openingBalanceEntry => 'الرصيد الأول';
+
+  @override
   String get allowNegativeBalance => 'السماح برصيد بالسالب';
 
   @override
@@ -836,6 +842,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get transferSaved => 'تم حفظ التحويل';
+
+  @override
+  String transferBetween(String from, String to) {
+    return 'من $from إلى $to';
+  }
 
   @override
   String get seeAll => 'عرض الكل';

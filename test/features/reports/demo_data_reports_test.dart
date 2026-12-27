@@ -6,8 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 /// Checks that the team demo data (tool/seed_data.dart) shows every
 /// Reports feature in the demo: the forecast, next month's forecast and
-/// the unusual spending days. The expected values are in
-/// docs/member5-reports.md.
+/// the unusual spending days.
 void main() {
   final today = DateTime(2026, 12, 15);
   final data = demoTransactions(today);

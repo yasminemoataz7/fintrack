@@ -10,7 +10,6 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../core/widgets/error_snackbar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../categories/data/category_models.dart';
-import '../../categories/logic/category_providers.dart';
 import '../../transactions/data/transaction_models.dart';
 import '../../transactions/logic/transaction_providers.dart';
 import '../data/wallet_models.dart';
@@ -150,14 +149,27 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final repo = ref.read(walletRepositoryProvider);
     final w = widget.wallet;
+    final openingNote = AppLocalizations.of(context).openingBalanceEntry;
     _run(() async {
       if (w == null) {
         final text = _balance.text.trim();
-        await repo.addWallet(
-          name: _name.text,
-          type: _type,
-          openingBalance: text.isEmpty ? 0 : double.parse(text),
-        );
+        final money = text.isEmpty ? 0.0 : double.parse(text);
+        final transactions = ref.read(transactionRepositoryProvider);
+        // The money is added as a row, so the feed explains the total.
+        final wallet = await repo.addWallet(name: _name.text, type: _type);
+        if (money > 0) {
+          await transactions.add(
+            AppTransaction(
+              id: '',
+              walletId: wallet.id,
+              type: EntryType.income,
+              amount: money,
+              note: openingNote,
+              occurredAt: DateTime.now(),
+              isAdjustment: true,
+            ),
+          );
+        }
       } else {
         await repo.updateWallet(
           w.copyWith(name: _name.text.trim(), type: _type, allowNegative: _allowNegative),
@@ -196,21 +208,16 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
     }
     final income = diff > 0;
     await _run(() async {
-      // Never "Allowance": M3's safe-to-spend counts that category as the allowance.
-      final categories = await ref.read(categoryRepositoryProvider).getCategories(
-            type: income ? EntryType.income : EntryType.expense,
-          );
-      final wanted = income ? 'Other income' : 'Other';
-      final category = categories.where((c) => c.name == wanted).firstOrNull;
+      // No category: a correction is neither income nor spending.
       await ref.read(transactionRepositoryProvider).add(
             AppTransaction(
               id: '',
               walletId: w.id,
-              categoryId: category?.id,
               type: income ? EntryType.income : EntryType.expense,
               amount: diff.abs(),
               note: t.balanceCorrection,
               occurredAt: DateTime.now(),
+              isAdjustment: true,
             ),
           );
     });

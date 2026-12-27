@@ -18,6 +18,7 @@ import 'package:fintrack/features/notifications/ui/notification_settings_screen.
 import 'package:fintrack/features/recurring/data/recurring_rule_repository.dart';
 import 'package:fintrack/features/recurring/logic/recurring_providers.dart';
 import 'package:fintrack/features/transactions/data/mock_transaction_repository.dart';
+import 'package:fintrack/features/transactions/data/transaction_models.dart';
 import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
 import 'package:fintrack/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -77,6 +78,18 @@ class NoAllowanceProfiles extends MockProfileRepository {
       Profile(id: MockAuthService.demoUser.id, onboardingDone: true);
 }
 
+/// Transactions where only the last few days are known to the forecast
+/// (it reads watchAll), so it has too little history to project.
+/// Month views (budgets, safe-to-spend) still see everything.
+class RecentOnlyTransactions extends MockTransactionRepository {
+  RecentOnlyTransactions() : super(now: now);
+
+  @override
+  Stream<List<AppTransaction>> watchAll() => super
+      .watchAll()
+      .map((all) => all.where((t) => t.occurredAt.isAfter(now.subtract(const Duration(days: 4)))).toList());
+}
+
 /// A tall portrait phone (tall so every tile is built without scrolling).
 const phone = Size(360, 2000);
 
@@ -92,6 +105,7 @@ Future<void> pumpScreen(
   ProfileRepository? profiles,
   MockIncomeAllocationRepository? allocations,
   MockRecurringRuleRepository? recurring,
+  MockTransactionRepository? transactions,
   Locale locale = const Locale('en'),
   bool settle = true,
   Size logicalSize = phone,
@@ -123,7 +137,7 @@ Future<void> pumpScreen(
     overrides: [
       useMocksProvider.overrideWithValue(true),
       budgetClockProvider.overrideWithValue(() => now),
-      transactionRepositoryProvider.overrideWithValue(MockTransactionRepository(now: now)),
+      transactionRepositoryProvider.overrideWithValue(transactions ?? MockTransactionRepository(now: now)),
       budgetRepositoryProvider.overrideWithValue(budgets ?? MockBudgetRepository(now: now)),
       // No bills by default: the mock ones are dated from the real clock, not [now].
       recurringRuleRepositoryProvider

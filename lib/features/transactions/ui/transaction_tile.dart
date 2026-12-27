@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/app_theme.dart';
+import '../../../l10n/app_localizations.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/ui/category_icons.dart';
 import '../data/transaction_models.dart';
@@ -23,19 +24,29 @@ class TransactionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final income = tx.type == EntryType.income;
-    final title = tx.note ?? tx.merchant ?? category?.name ?? '';
+    // Adjustment rows have no category; their note says which kind they are.
+    final title = tx.note ??
+        (tx.isAdjustment
+            ? AppLocalizations.of(context).balanceCorrection
+            : tx.merchant ?? category?.name ?? '');
     final date = MaterialLocalizations.of(context).formatMediumDate(tx.occurredAt);
     return ListTile(
       onTap: onTap,
-      leading: CircleAvatar(child: Icon(categoryIcon(category?.icon), size: 20)),
+      leading: CircleAvatar(
+        child: Icon(tx.isAdjustment ? Icons.tune : categoryIcon(category?.icon), size: 20),
+      ),
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
       // With no note or merchant the title is the category already.
       subtitle: Text(category == null || category!.name == title ? date : '${category!.name} · $date'),
       trailing: Text(
-        income ? '+$amount' : amount,
+        income && !tx.isAdjustment ? '+$amount' : amount,
         style: TextStyle(
           fontWeight: FontWeight.w600,
-          color: income ? AppColors.mint : Theme.of(context).colorScheme.error,
+          color: tx.isAdjustment
+              ? AppColors.grey
+              : income
+                  ? AppColors.mint
+                  : Theme.of(context).colorScheme.error,
         ),
       ),
     );

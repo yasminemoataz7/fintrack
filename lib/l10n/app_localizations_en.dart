@@ -515,6 +515,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'At this pace you\'ll go over by the end of the month.';
 
   @override
+  String get budgetForecastTitle => 'Month-end forecast';
+
+  @override
   String get budgetTransactions => 'Transactions';
 
   @override
@@ -816,6 +819,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get openingBalance => 'Opening balance (EGP)';
 
   @override
+  String get openingBalanceEntry => 'Opening balance';
+
+  @override
   String get allowNegativeBalance => 'Allow negative balance';
 
   @override
@@ -842,6 +848,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transferSaved => 'Transfer saved';
+
+  @override
+  String transferBetween(String from, String to) {
+    return '$from → $to';
+  }
 
   @override
   String get seeAll => 'See all';

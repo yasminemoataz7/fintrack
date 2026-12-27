@@ -4,6 +4,8 @@ import 'package:fintrack/features/budgets/logic/budget_calculator.dart';
 import 'package:fintrack/features/categories/data/category_models.dart';
 import 'package:fintrack/features/categories/data/mock_category_repository.dart';
 import 'package:fintrack/features/recurring/data/recurring_models.dart';
+import 'package:fintrack/features/reports/data/forecast_models.dart';
+import 'package:fintrack/features/reports/logic/spending_forecast.dart';
 import 'package:fintrack/features/transactions/data/transaction_models.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -460,17 +462,8 @@ void main() {
       expect(pace.perDay, 4.29); // 30 / 7
     });
 
-    test('projection: same daily pace until the end of the month', () {
-      final pace = paceFor(progress(350, 320), dec25)!;
-      expect(pace.projected, 396.8); // 320 / 25 × 31
-      expect(pace.willGoOver, isTrue);
-      expect(paceFor(progress(600, 180), dec25)!.willGoOver, isFalse); // ~223
-    });
-
-    test('already over → 0 per day, no "will go over"', () {
-      final pace = paceFor(progress(120, 150), dec25)!;
-      expect(pace.perDay, 0);
-      expect(pace.willGoOver, isFalse);
+    test('already over → 0 per day', () {
+      expect(paceFor(progress(120, 150), dec25)!.perDay, 0);
     });
 
     test('last day of the month → 1 day left', () {
@@ -479,6 +472,58 @@ void main() {
 
     test('other months → no pace', () {
       expect(paceFor(progress(100, 40), DateTime(2027, 1, 2)), isNull);
+    });
+  });
+
+  group('willGoOverBudget (warning from the M5 forecast)', () {
+    final dec25 = DateTime(2026, 12, 25, 12);
+    BudgetProgress progress(double limit, double spent) =>
+        BudgetProgress(budget: budget('b', 'c-food', limit), spent: spent);
+
+    SpendingForecastResult forecast(List<AppTransaction> txns, double limit) =>
+        SpendingForecast.forMonth(
+          month: DateTime(2026, 12),
+          transactions: txns,
+          asOf: dec25,
+          budgetLimit: limit,
+          categoryId: 'c-food',
+        );
+
+    // Food spent every other day for a month: 20 EGP per day on average.
+    final steady = [
+      for (var day = 1; day <= 25; day++) tx('f$day', DateTime(2026, 12, day, 9), 20, category: 'c-food'),
+    ];
+
+    test('forecast above the limit → warning', () {
+      // 500 so far + 20 × 6 days left = 620 > 600
+      expect(willGoOverBudget(progress(600, 500), forecast(steady, 600)), isTrue);
+    });
+
+    test('forecast below the limit → no warning', () {
+      expect(willGoOverBudget(progress(900, 500), forecast(steady, 900)), isFalse);
+    });
+
+    test('uses the recent pace, not the whole month', () {
+      // 300 spent on Dec 1–3, nothing since. The old whole-month average
+      // (300 / 25 × 31 = 372) would warn for a 350 limit; the forecast does not.
+      final early = [for (var d = 1; d <= 3; d++) tx('e$d', DateTime(2026, 12, d, 9), 100, category: 'c-food')];
+      expect(willGoOverBudget(progress(350, 300), forecast(early, 350)), isFalse);
+    });
+
+    test('not enough history → no warning', () {
+      // First transaction was 3 days ago: fewer than 7 days of history.
+      final fresh = [tx('n', DateTime(2026, 12, 22, 9), 500, category: 'c-food')];
+      final result = forecast(fresh, 100);
+      expect(result.status, ForecastStatus.insufficientData);
+      expect(willGoOverBudget(progress(100, 500), result), isFalse);
+    });
+
+    test('no forecast (still loading) → no warning', () {
+      expect(willGoOverBudget(progress(100, 90), null), isFalse);
+    });
+
+    test('already over the limit → no "will go over" (the alert says so)', () {
+      expect(willGoOverBudget(progress(100, 120), forecast(steady, 100)), isFalse);
     });
   });
 

@@ -27,10 +27,17 @@ void main() {
       expect(find.text("You've used 91% of this budget."), findsOneWidget);
       // 30 left / 7 days (Dec 25–31)
       expect(find.text('EGP 4.29 a day for the next 7 days'), findsOneWidget);
-      // 320 in 25 days → ~397 by Dec 31 > 350
+      // M5 forecast for groceries: 320 so far + 320 / 14 days × 6 left ≈ 457 > 350
       expect(byKey('budget-detail-projection'), findsOneWidget);
       expect(find.text('Carrefour'), findsOneWidget);
       expect(find.text('−EGP 320.00'), findsOneWidget);
+    });
+
+    testWidgets('too little history for a forecast → no "go over" warning', (tester) async {
+      await pumpScreen(tester,
+          location: '/budgets/b-groceries', transactions: RecentOnlyTransactions());
+      expect(find.text('EGP 4.29 a day for the next 7 days'), findsOneWidget); // pace still shown
+      expect(byKey('budget-detail-projection'), findsNothing);
     });
 
     testWidgets('exceeded (≥100%): over-by alert, nothing left per day', (tester) async {
@@ -44,7 +51,7 @@ void main() {
       await openDetail(tester, 'b-food');
       expect(byKey('budget-detail-alert'), findsNothing);
       expect(find.text('EGP 60.00 a day for the next 7 days'), findsOneWidget); // 420 / 7
-      expect(byKey('budget-detail-projection'), findsNothing); // ~223 < 600
+      expect(byKey('budget-detail-projection'), findsNothing); // forecast ≈ 221 < 600
       expect(byKey('budget-txn-t-7'), findsOneWidget); // Talabat, Dec 24
       expect(byKey('budget-txn-t-2'), findsOneWidget); // Koshary, Dec 10
       expect(tester.getTopLeft(byKey('budget-txn-t-7')).dy,

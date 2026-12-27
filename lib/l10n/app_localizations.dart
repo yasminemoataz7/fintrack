@@ -938,6 +938,12 @@ abstract class AppLocalizations {
   /// **'At this pace you\'ll go over by the end of the month.'**
   String get budgetPaceWillExceed;
 
+  /// No description provided for @budgetForecastTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Month-end forecast'**
+  String get budgetForecastTitle;
+
   /// No description provided for @budgetTransactions.
   ///
   /// In en, this message translates to:
@@ -1460,6 +1466,12 @@ abstract class AppLocalizations {
   /// **'Opening balance (EGP)'**
   String get openingBalance;
 
+  /// No description provided for @openingBalanceEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance'**
+  String get openingBalanceEntry;
+
   /// No description provided for @allowNegativeBalance.
   ///
   /// In en, this message translates to:
@@ -1513,6 +1525,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Transfer saved'**
   String get transferSaved;
+
+  /// No description provided for @transferBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String transferBetween(String from, String to);
 
   /// No description provided for @seeAll.
   ///

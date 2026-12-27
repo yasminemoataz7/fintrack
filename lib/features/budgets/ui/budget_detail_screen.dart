@@ -38,6 +38,18 @@ class BudgetDetailScreen extends ConsumerWidget {
   void _leave(BuildContext context) =>
       context.canPop() ? context.pop() : context.go(Routes.budgets);
 
+  /// The "you'll go over" warning comes from M5's forecast for this budget's
+  /// category. While it loads, or when it has too little data, no warning.
+  bool _willGoOver(WidgetRef ref, BudgetDetail d) {
+    if (d.pace == null) return false; // only the current month
+    final forecast = ref.watch(budgetForecastProvider((
+      month: d.budget.month,
+      categoryId: d.budget.categoryId,
+      limit: d.progress.limit,
+    )));
+    return willGoOverBudget(d.progress, forecast.valueOrNull);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
@@ -73,7 +85,9 @@ class BudgetDetailScreen extends ConsumerWidget {
       body: detail.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => BudgetsErrorView(onRetry: () => retryBudgetOverview(ref)),
-        data: (d) => d == null ? _NotFound(onBack: () => _leave(context)) : _DetailBody(detail: d),
+        data: (d) => d == null
+            ? _NotFound(onBack: () => _leave(context))
+            : _DetailBody(detail: d, willGoOver: _willGoOver(ref, d)),
       ),
     );
   }
@@ -82,9 +96,10 @@ class BudgetDetailScreen extends ConsumerWidget {
 /// One column on phones; summary and transactions side by side when wider
 /// than 600 px (tablet or landscape), like the overview.
 class _DetailBody extends StatelessWidget {
-  const _DetailBody({required this.detail});
+  const _DetailBody({required this.detail, required this.willGoOver});
 
   final BudgetDetail detail;
+  final bool willGoOver;
 
   static const _padding = EdgeInsets.fromLTRB(16, 8, 16, 32);
 
@@ -103,7 +118,7 @@ class _DetailBody extends StatelessWidget {
       ],
       if (d.pace != null) ...[
         const SizedBox(height: 12),
-        _PaceCard(pace: d.pace!),
+        _PaceCard(pace: d.pace!, willGoOver: willGoOver),
       ],
       if (d.extraIncome.isNotEmpty) ...[
         const SizedBox(height: 16),
@@ -261,9 +276,10 @@ class _AlertBanner extends StatelessWidget {
 }
 
 class _PaceCard extends StatelessWidget {
-  const _PaceCard({required this.pace});
+  const _PaceCard({required this.pace, required this.willGoOver});
 
   final BudgetPace pace;
+  final bool willGoOver;
 
   @override
   Widget build(BuildContext context) {
@@ -282,7 +298,7 @@ class _PaceCard extends StatelessWidget {
               Text(pace.perDay > 0
                   ? t.budgetPacePerDay(formatEgp(pace.perDay, locale: locale), pace.daysLeft)
                   : t.budgetPaceNone),
-              if (pace.willGoOver)
+              if (willGoOver)
                 Text(
                   t.budgetPaceWillExceed,
                   key: const Key('budget-detail-projection'),
