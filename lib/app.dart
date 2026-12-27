@@ -6,6 +6,7 @@ import 'core/router/app_router.dart';
 import 'core/settings/settings_providers.dart';
 import 'core/sync/sync_providers.dart';
 import 'core/theme/app_theme.dart';
+import 'core/validation/validators.dart';
 import 'features/notifications/logic/notification_providers.dart';
 import 'features/receipts/logic/receipt_providers.dart';
 import 'features/recurring/logic/recurring_providers.dart';
@@ -41,9 +42,12 @@ class FinTrackApp extends ConsumerWidget {
       ],
       routerConfig: router,
       // Read here because the language may come from the phone's settings.
-      builder: (context, child) => Localizations.localeOf(context).languageCode == 'ar'
-          ? Theme(data: AppTheme.arabic(Theme.of(context).brightness), child: child!)
-          : child!,
+      builder: (context, child) {
+        Validators.l10n = AppLocalizations.of(context);
+        return Localizations.localeOf(context).languageCode == 'ar'
+            ? Theme(data: AppTheme.arabic(Theme.of(context).brightness), child: child!)
+            : child!;
+      },
     );
   }
 }

@@ -1,16 +1,23 @@
+import 'dart:ui' show Locale;
+
+import '../../l10n/app_localizations.dart';
+
 /// Shared input validators (M2 owns and extends these; everyone reuses them).
-/// Each returns null when valid, or an error key/message when invalid.
+/// Each returns null when valid, or a message in the app's language when invalid.
 class Validators {
   Validators._();
+
+  /// Language of the messages. The app sets it whenever its language changes.
+  static AppLocalizations l10n = lookupAppLocalizations(const Locale('en'));
 
   static final _amountPattern = RegExp(r'^\d+(\.\d{1,2})?$');
 
   /// Amount > 0 with at most 2 decimals.
   static String? amount(String? value) {
     final v = value?.trim() ?? '';
-    if (v.isEmpty) return 'Enter an amount';
-    if (!_amountPattern.hasMatch(v)) return 'Use a number with up to 2 decimals';
-    if (double.parse(v) <= 0) return 'Amount must be more than 0';
+    if (v.isEmpty) return l10n.errAmountEmpty;
+    if (!_amountPattern.hasMatch(v)) return l10n.errAmountFormat;
+    if (double.parse(v) <= 0) return l10n.errAmountZero;
     return null;
   }
 
@@ -21,8 +28,8 @@ class Validators {
   /// Optional unless [required] is true.
   static String? egyptianPhone(String? value, {bool required = false}) {
     final v = (value ?? '').replaceAll(_spaces, '');
-    if (v.isEmpty) return required ? 'Enter your phone number' : null;
-    if (!_egPhone.hasMatch(v)) return 'Enter a valid Egyptian mobile number';
+    if (v.isEmpty) return required ? l10n.errPhoneEmpty : null;
+    if (!_egPhone.hasMatch(v)) return l10n.errPhoneInvalid;
     return null;
   }
 
@@ -36,35 +43,35 @@ class Validators {
   static String? nonNegativeAmount(String? value) {
     final v = value?.trim() ?? '';
     if (v.isEmpty) return null;
-    if (!_amountPattern.hasMatch(v)) return 'Use a number with up to 2 decimals';
+    if (!_amountPattern.hasMatch(v)) return l10n.errAmountFormat;
     return null;
   }
 
-  static String? required(String? value, {String field = 'This field'}) {
-    if (value == null || value.trim().isEmpty) return '$field is required';
+  static String? required(String? value, {String? field}) {
+    if (value == null || value.trim().isEmpty) return field == null ? l10n.fieldRequired : l10n.errRequired(field);
     return null;
   }
 
   static String? email(String? value) {
     final v = value?.trim() ?? '';
-    if (v.isEmpty) return 'Enter your email';
+    if (v.isEmpty) return l10n.errEmailEmpty;
     if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v)) {
-      return 'Enter a valid email';
+      return l10n.invalidEmail;
     }
     return null;
   }
 
   static String? password(String? value) {
     if (value == null || value.length < 8) {
-      return 'Password must be at least 8 characters';
+      return l10n.errPasswordShort;
     }
     return null;
   }
 
   /// Expense date must not be in the future.
   static String? notInFuture(DateTime? date) {
-    if (date == null) return 'Pick a date';
-    if (date.isAfter(DateTime.now())) return 'Date cannot be in the future';
+    if (date == null) return l10n.errDateEmpty;
+    if (date.isAfter(DateTime.now())) return l10n.errDateFuture;
     return null;
   }
 }

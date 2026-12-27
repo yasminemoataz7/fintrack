@@ -2995,6 +2995,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rate from {date}'**
   String rateUpdated(String date);
+
+  /// No description provided for @errAmountEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount'**
+  String get errAmountEmpty;
+
+  /// No description provided for @errAmountFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a number with up to 2 decimals'**
+  String get errAmountFormat;
+
+  /// No description provided for @errAmountZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount must be more than 0'**
+  String get errAmountZero;
+
+  /// No description provided for @errPhoneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get errPhoneEmpty;
+
+  /// No description provided for @errPhoneInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid Egyptian mobile number'**
+  String get errPhoneInvalid;
+
+  /// No description provided for @errRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'{field} is required'**
+  String errRequired(String field);
+
+  /// No description provided for @errEmailEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get errEmailEmpty;
+
+  /// No description provided for @errPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters'**
+  String get errPasswordShort;
+
+  /// No description provided for @errDateEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get errDateEmpty;
+
+  /// No description provided for @errDateFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'Date cannot be in the future'**
+  String get errDateFuture;
 }
 
 class _AppLocalizationsDelegate
