@@ -24,7 +24,10 @@ final reportTransactionsProvider =
     StreamProvider.autoDispose<List<AppTransaction>>((ref) {
   final repository = ref.watch(transactionRepositoryProvider);
 
-  return repository.watchAll();
+  // Opening balances and corrections move wallet balances, not cash flow.
+  return repository.watchAll().map(
+        (items) => items.where((t) => !t.isAdjustment).toList(growable: false),
+      );
 });
 
 /// Groups transactions by their local calendar month.
