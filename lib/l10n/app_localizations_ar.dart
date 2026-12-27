@@ -1782,4 +1782,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String rateUpdated(String date) {
     return 'سعر يوم $date';
   }
+
+  @override
+  String get errAmountEmpty => 'اكتب المبلغ';
+
+  @override
+  String get errAmountFormat => 'اكتب رقم بحد أقصى خانتين عشريتين';
+
+  @override
+  String get errAmountZero => 'المبلغ لازم يكون أكبر من صفر';
+
+  @override
+  String get errPhoneEmpty => 'اكتب رقم موبايلك';
+
+  @override
+  String get errPhoneInvalid => 'اكتب رقم موبايل مصري صحيح';
+
+  @override
+  String errRequired(String field) {
+    return '$field مطلوب';
+  }
+
+  @override
+  String get errEmailEmpty => 'اكتب بريدك الإلكتروني';
+
+  @override
+  String get errPasswordShort => 'كلمة السر لازم تكون 8 حروف على الأقل';
+
+  @override
+  String get errDateEmpty => 'اختار التاريخ';
+
+  @override
+  String get errDateFuture => 'التاريخ مينفعش يكون في المستقبل';
 }
