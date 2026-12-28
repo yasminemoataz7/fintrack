@@ -23,50 +23,58 @@ class WelcomeScreen extends StatelessWidget {
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),//mben edge wel design
-          child: Column(
-            children: [
-              const SizedBox(height: 32),
-              const BrandLogo(),
-              const Spacer(),
-              const Illustration(
-                icons: [
-                  Icons.account_balance_wallet_outlined,
-                  Icons.payments_outlined,
-                  Icons.attach_money,
-                  Icons.payments_outlined,
-                  Icons.savings_outlined,
-                ],
-                height: 240,
+        // Fills a tall screen; scrolls when the phone is sideways.
+        child: CustomScrollView(
+          slivers: [
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),//mben edge wel design
+                child: Column(
+                  children: [
+                    const SizedBox(height: 32),
+                    const BrandLogo(),
+                    const Spacer(),
+                    const Illustration(
+                      icons: [
+                        Icons.account_balance_wallet_outlined,
+                        Icons.payments_outlined,
+                        Icons.attach_money,
+                        Icons.payments_outlined,
+                        Icons.savings_outlined,
+                      ],
+                      height: 240,
+                    ),
+                    const SizedBox(height: 40),
+                    Wrap(  //make them in a row and make new line lw mfesh space
+                      alignment: WrapAlignment.center,
+                      spacing: 8, //mben items in the same row
+                      children: [
+                        Text(t.welcomeTitleStart, style: headline),
+                        Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              t.welcomeTitleHighlight,
+                              style: headline?.copyWith(color: AppColors.mint),
+                            ),
+                            Swoosh(width: 96, color: ink, strokeWidth: 1.6),
+                          ],
+                        ),
+                      ],
+                    ),
+                    Text(t.welcomeTitleEnd, style: headline),
+                    const Spacer(), //takes up left spaceing
+                    _NextButton(
+                      key: const Key('welcome-next'),
+                      onTap: () => context.go(Routes.signUp),
+                    ),
+                    const SizedBox(height: 48),
+                  ],
+                ),
               ),
-              const SizedBox(height: 40),
-              Wrap(  //make them in a row and make new line lw mfesh space
-                alignment: WrapAlignment.center,
-                spacing: 8, //mben items in the same row
-                children: [
-                  Text(t.welcomeTitleStart, style: headline),
-                  Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        t.welcomeTitleHighlight,
-                        style: headline?.copyWith(color: AppColors.mint),
-                      ),
-                      Swoosh(width: 96, color: ink, strokeWidth: 1.6),
-                    ],
-                  ),
-                ],
-              ),
-              Text(t.welcomeTitleEnd, style: headline),
-              const Spacer(), //takes up left spaceing
-              _NextButton(
-                key: const Key('welcome-next'),
-                onTap: () => context.go(Routes.signUp),
-              ),
-              const SizedBox(height: 48),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
