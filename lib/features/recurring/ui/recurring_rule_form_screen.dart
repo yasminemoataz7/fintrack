@@ -10,6 +10,7 @@ import '../../../l10n/app_localizations.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
 import '../../categories/ui/category_icons.dart';
+import '../../categories/ui/category_labels.dart';
 import '../../wallets/data/wallet_models.dart';
 import '../../wallets/logic/wallet_providers.dart';
 import '../../wallets/ui/wallet_icons.dart';
@@ -268,7 +269,7 @@ class _RecurringRuleFormScreenState extends ConsumerState<RecurringRuleFormScree
                             for (final c in categories)
                               ChoiceChip(
                                 avatar: Icon(categoryIcon(c.icon), size: 18),
-                                label: Text(c.name),
+                                label: Text(categoryLabel(t, c)),
                                 selected: c.id == _categoryId,
                                 onSelected: (_) => setState(() => _categoryId = c.id),
                               ),

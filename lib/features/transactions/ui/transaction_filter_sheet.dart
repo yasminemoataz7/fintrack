@@ -6,6 +6,7 @@ import '../../../core/widgets/app_buttons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/ui/category_icons.dart';
+import '../../categories/ui/category_labels.dart';
 import '../../wallets/data/wallet_models.dart';
 import '../../wallets/logic/wallet_providers.dart';
 import '../../wallets/ui/wallet_icons.dart';
@@ -237,7 +238,7 @@ class _FilterSheetState extends ConsumerState<_FilterSheet> {
                           if (type == null || c.type == type)
                             ChoiceChip(
                               avatar: Icon(categoryIcon(c.icon), size: 18),
-                              label: Text(c.name),
+                              label: Text(categoryLabel(t, c)),
                               selected: c.id == _filter.categoryId,
                               onSelected: (on) => setState(() {
                                 _filter = _filter.copyWith(categoryId: () => on ? c.id : null);

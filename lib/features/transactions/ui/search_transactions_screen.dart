@@ -7,6 +7,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../categories/data/category_models.dart';
+import '../../categories/ui/category_labels.dart';
 import '../../wallets/data/wallet_models.dart';
 import '../../wallets/logic/wallet_providers.dart';
 import '../data/transaction_models.dart';
@@ -210,7 +211,10 @@ class _ActiveFilters extends StatelessWidget {
             chip(_walletName(t.wallet), filter.copyWith(walletId: () => null)),
           if (filter.categoryId != null)
             chip(
-              categories[filter.categoryId]?.name ?? t.category,
+              switch (categories[filter.categoryId]) {
+                final c? => categoryLabel(t, c),
+                null => t.category,
+              },
               filter.copyWith(categoryId: () => null),
             ),
           if (filter.minAmount != null || filter.maxAmount != null)

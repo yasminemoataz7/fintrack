@@ -9,6 +9,7 @@ import '../../../core/widgets/error_snackbar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/ui/category_icons.dart';
+import '../../categories/ui/category_labels.dart';
 import '../../transactions/logic/transaction_providers.dart';
 import '../data/recurring_models.dart';
 import '../logic/recurring_providers.dart';
@@ -65,7 +66,7 @@ class RecurringRulesScreen extends ConsumerWidget {
         onTap: () => context.push(Routes.editRecurring(r.id)),
         leading: CircleAvatar(child: Icon(categoryIcon(category?.icon), size: 20)),
         title: Text(
-          r.note ?? r.merchant ?? category?.name ?? '',
+          r.note ?? r.merchant ?? (category == null ? '' : categoryLabel(t, category)),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),

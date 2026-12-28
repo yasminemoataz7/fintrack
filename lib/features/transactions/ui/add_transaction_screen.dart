@@ -13,6 +13,7 @@ import '../../auth/logic/auth_providers.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/logic/category_providers.dart';
 import '../../categories/ui/category_icons.dart';
+import '../../categories/ui/category_labels.dart';
 import '../../currency/ui/currency_converter_sheet.dart';
 import '../../receipts/data/receipt_scanner.dart';
 import '../../receipts/logic/receipt_parser.dart';
@@ -388,7 +389,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
                             for (final c in categories)
                               ChoiceChip(
                                 avatar: Icon(categoryIcon(c.icon), size: 18),
-                                label: Text(c.name),
+                                label: Text(categoryLabel(t, c)),
                                 selected: c.id == _categoryId,
                                 onSelected: (_) => setState(() => _categoryId = c.id),
                               ),
