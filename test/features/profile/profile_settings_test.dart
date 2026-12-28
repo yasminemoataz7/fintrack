@@ -80,7 +80,7 @@ void main() {
 
       await tester.tap(byKey('lang-system'));
       await tester.pumpAndSettle();
-      expect(prefs.getString('settings.locale'), isNull);
+      expect(prefs.getString('settings.locale'), 'system');
     });
 
     testWidgets('saved choices are loaded on start', (tester) async {
