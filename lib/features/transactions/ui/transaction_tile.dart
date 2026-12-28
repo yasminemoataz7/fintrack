@@ -4,6 +4,7 @@ import '../../../core/theme/app_theme.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../categories/data/category_models.dart';
 import '../../categories/ui/category_icons.dart';
+import '../../categories/ui/category_labels.dart';
 import '../data/transaction_models.dart';
 
 /// One transaction row, used by the home feed and the search screen.
@@ -23,12 +24,15 @@ class TransactionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context);
+    final c = category;
+    final categoryName = c == null ? null : categoryLabel(t, c);
     final income = tx.type == EntryType.income;
     // Adjustment rows have no category; their note says which kind they are.
     final title = tx.note ??
         (tx.isAdjustment
-            ? AppLocalizations.of(context).balanceCorrection
-            : tx.merchant ?? category?.name ?? '');
+            ? t.balanceCorrection
+            : tx.merchant ?? categoryName ?? '');
     final date = MaterialLocalizations.of(context).formatMediumDate(tx.occurredAt);
     return ListTile(
       onTap: onTap,
@@ -37,7 +41,7 @@ class TransactionTile extends StatelessWidget {
       ),
       title: Text(title, maxLines: 1, overflow: TextOverflow.ellipsis),
       // With no note or merchant the title is the category already.
-      subtitle: Text(category == null || category!.name == title ? date : '${category!.name} · $date'),
+      subtitle: Text(categoryName == null || categoryName == title ? date : '$categoryName · $date'),
       trailing: Text(
         income && !tx.isAdjustment ? '+$amount' : amount,
         style: TextStyle(
