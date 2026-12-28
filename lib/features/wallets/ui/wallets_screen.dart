@@ -227,71 +227,74 @@ class _WalletSheetState extends ConsumerState<_WalletSheet> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
-    return Padding(
-      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
-      child: Form(
-        key: _formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              _isEdit ? t.editWallet : t.addWallet,
-              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 16),
-            SegmentedButton<WalletType>(
-              segments: [
-                for (final type in WalletType.values)
-                  ButtonSegment(
-                    value: type,
-                    label: Text(walletTypeLabel(t, type)),
-                    icon: Icon(walletIcon(type)),
-                  ),
-              ],
-              selected: {_type},
-              onSelectionChanged: (v) => setState(() => _type = v.first),
-            ),
-            const SizedBox(height: 16),
-            TextFormField(
-              controller: _name,
-              textCapitalization: TextCapitalization.words,
-              validator: (v) => Validators.required(v, field: t.walletName),
-              decoration: InputDecoration(labelText: t.walletName),
-            ),
-            if (!_isEdit) ...[
+    // Scrolls when the sheet is taller than the space, e.g. sideways.
+    return SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                _isEdit ? t.editWallet : t.addWallet,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+              ),
+              const SizedBox(height: 16),
+              SegmentedButton<WalletType>(
+                segments: [
+                  for (final type in WalletType.values)
+                    ButtonSegment(
+                      value: type,
+                      label: Text(walletTypeLabel(t, type)),
+                      icon: Icon(walletIcon(type)),
+                    ),
+                ],
+                selected: {_type},
+                onSelectionChanged: (v) => setState(() => _type = v.first),
+              ),
               const SizedBox(height: 16),
               TextFormField(
-                controller: _balance,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                validator: Validators.nonNegativeAmount,
-                decoration: InputDecoration(labelText: t.openingBalance),
+                controller: _name,
+                textCapitalization: TextCapitalization.words,
+                validator: (v) => Validators.required(v, field: t.walletName),
+                decoration: InputDecoration(labelText: t.walletName),
               ),
-            ] else
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(t.allowNegativeBalance),
-                value: _allowNegative,
-                onChanged: (v) => setState(() => _allowNegative = v),
-              ),
-            const SizedBox(height: 20),
-            PrimaryButton(label: t.save, busy: _busy, onPressed: _save),
-            if (_isEdit) ...[
-              const SizedBox(height: 8),
-              TextButton.icon(
-                key: const Key('adjust-balance'),
-                onPressed: _busy ? null : _adjust,
-                icon: const Icon(Icons.tune),
-                label: Text(t.adjustBalance),
-              ),
-              TextButton.icon(
-                onPressed: _busy ? null : _delete,
-                icon: const Icon(Icons.delete_outline),
-                label: Text(t.delete),
-                style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
-              ),
+              if (!_isEdit) ...[
+                const SizedBox(height: 16),
+                TextFormField(
+                  controller: _balance,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  validator: Validators.nonNegativeAmount,
+                  decoration: InputDecoration(labelText: t.openingBalance),
+                ),
+              ] else
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(t.allowNegativeBalance),
+                  value: _allowNegative,
+                  onChanged: (v) => setState(() => _allowNegative = v),
+                ),
+              const SizedBox(height: 20),
+              PrimaryButton(label: t.save, busy: _busy, onPressed: _save),
+              if (_isEdit) ...[
+                const SizedBox(height: 8),
+                TextButton.icon(
+                  key: const Key('adjust-balance'),
+                  onPressed: _busy ? null : _adjust,
+                  icon: const Icon(Icons.tune),
+                  label: Text(t.adjustBalance),
+                ),
+                TextButton.icon(
+                  onPressed: _busy ? null : _delete,
+                  icon: const Icon(Icons.delete_outline),
+                  label: Text(t.delete),
+                  style: TextButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );
