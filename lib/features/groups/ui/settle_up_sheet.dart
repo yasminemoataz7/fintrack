@@ -4,19 +4,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/validation/validators.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../transactions/logic/transaction_providers.dart';
+import '../../wallets/data/wallet_models.dart';
+import '../../wallets/logic/wallet_providers.dart';
 import '../data/group_models.dart';
 import '../logic/debt_simplifier.dart';
 import '../logic/group_providers.dart';
 import '../logic/split_calculator.dart';
 import 'group_ui_helpers.dart';
+import 'settle_wallet.dart';
 
-/// Settle up: record that [payment.from] paid [payment.to]. The amount
+/// Settle up: record that I ([payment.from]) paid [payment.to]. The amount
 /// starts at the suggested figure and can be lowered for a partial payment.
+/// Unless I turn it off, it is also taken out of one of my wallets.
 Future<void> showSettleUpSheet(
   BuildContext context, {
   required String groupId,
   required Payment payment,
   required String title,
+  required String walletNote,
   required String fromName,
   required String toName,
 }) =>
@@ -24,7 +30,14 @@ Future<void> showSettleUpSheet(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (_) => SettleUpSheet(groupId: groupId, payment: payment, title: title, fromName: fromName, toName: toName),
+      builder: (_) => SettleUpSheet(
+        groupId: groupId,
+        payment: payment,
+        title: title,
+        walletNote: walletNote,
+        fromName: fromName,
+        toName: toName,
+      ),
     );
 
 class SettleUpSheet extends ConsumerStatefulWidget {
@@ -33,6 +46,7 @@ class SettleUpSheet extends ConsumerStatefulWidget {
     required this.groupId,
     required this.payment,
     required this.title,
+    required this.walletNote,
     required this.fromName,
     required this.toName,
   });
@@ -40,8 +54,11 @@ class SettleUpSheet extends ConsumerStatefulWidget {
   final String groupId;
   final Payment payment;
 
-  /// "Omar pays you"
+  /// "You pay Omar"
   final String title;
+
+  /// "You paid Omar": the note of the wallet transaction.
+  final String walletNote;
 
   /// Full names, for the avatars.
   final String fromName;
@@ -56,6 +73,15 @@ class _SettleUpSheetState extends ConsumerState<SettleUpSheet> {
   late final _amount = TextEditingController(text: widget.payment.amount.toStringAsFixed(2));
   bool _busy = false;
   String? _error;
+  bool _fromWallet = true;
+  String? _walletId; // null = the first wallet with enough money
+
+  @override
+  void initState() {
+    super.initState();
+    // The suggested wallet depends on the amount.
+    _amount.addListener(() => setState(() {}));
+  }
 
   @override
   void dispose() {
@@ -72,24 +98,53 @@ class _SettleUpSheetState extends ConsumerState<SettleUpSheet> {
     return null;
   }
 
+  Wallet? _chosen(List<Wallet> wallets) =>
+      walletToPayFrom(wallets, _walletId, double.tryParse(_amount.text.trim()) ?? 0);
+
   Future<void> _save() async {
-    if (!_form.currentState!.validate()) return;
+    if (_busy || !_form.currentState!.validate()) return;
+    final t = AppLocalizations.of(context);
+    final amount = double.parse(_amount.text.trim());
+    final when = ref.read(groupClockProvider)();
+    final wallet = _fromWallet ? _chosen(ref.read(walletsProvider).valueOrNull ?? const []) : null;
+    // Checked before anything is saved, so the group and wallet stay in step.
+    if (wallet != null && !hasEnough(wallet, amount)) {
+      setState(() => _error = t.notEnoughMoney);
+      return;
+    }
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await ref.read(groupRepositoryProvider).addSettlement(Settlement(
+      // Read first: the sheet may be closed while the payment is saving.
+      final groups = ref.read(groupRepositoryProvider);
+      final transactions = ref.read(transactionRepositoryProvider);
+      final entry = wallet == null
+          ? null
+          : await walletEntry(ref,
+              iPay: true, walletId: wallet.id, amount: amount, when: when, note: widget.walletNote);
+      await groups.addSettlement(Settlement(
             id: '',
             groupId: widget.groupId,
             fromUser: widget.payment.from,
             toUser: widget.payment.to,
-            amount: double.parse(_amount.text.trim()),
-            settledAt: ref.read(groupClockProvider)(),
+            amount: amount,
+            settledAt: when,
           ));
+      // The payment is saved online by now. If the wallet fails, say so and
+      // close: saving again would record the payment twice.
+      var walletFailed = false;
+      if (entry != null) {
+        try {
+          await transactions.add(entry);
+        } catch (_) {
+          walletFailed = true;
+        }
+      }
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
-      final text = AppLocalizations.of(context).paymentRecorded;
+      final text = walletFailed ? t.walletNotUpdated : t.paymentRecorded;
       Navigator.of(context).pop();
       showGroupMessage(messenger, text);
     } catch (e) {
@@ -102,6 +157,7 @@ class _SettleUpSheetState extends ConsumerState<SettleUpSheet> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
+    final wallets = ref.watch(walletsProvider).valueOrNull ?? const <Wallet>[];
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
@@ -139,11 +195,21 @@ class _SettleUpSheetState extends ConsumerState<SettleUpSheet> {
             ),
             const SizedBox(height: 6),
             Text(t.settleHint, style: Theme.of(context).textTheme.bodySmall, textAlign: TextAlign.center),
-            const SizedBox(height: 6),
-            Text(t.groupsWalletNote,
-                key: const Key('settle-wallet-note'),
-                style: Theme.of(context).textTheme.bodySmall,
-                textAlign: TextAlign.center),
+            if (wallets.isNotEmpty)
+              PayFromWallet(
+                wallets: wallets,
+                on: _fromWallet,
+                selectedId: _chosen(wallets)?.id,
+                onChanged: _busy ? null : (on) => setState(() => _fromWallet = on),
+                onSelected: _busy ? null : (id) => setState(() => _walletId = id),
+              ),
+            if (!_fromWallet || wallets.isEmpty) ...[
+              const SizedBox(height: 6),
+              Text(t.groupsWalletNote,
+                  key: const Key('settle-wallet-note'),
+                  style: Theme.of(context).textTheme.bodySmall,
+                  textAlign: TextAlign.center),
+            ],
             if (_error != null) ...[
               const SizedBox(height: 12),
               Text(_error!,

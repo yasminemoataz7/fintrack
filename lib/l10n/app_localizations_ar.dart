@@ -1235,12 +1235,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get deletePaymentTitle => 'حذف هذه الدفعة؟';
-
-  @override
-  String get deletePaymentBody => 'سيعود الدين كما كان قبلها.';
-
-  @override
   String get deleteGroupUnsettledBody =>
       'ما زال على بعض الأعضاء ديون. ستُحذف المجموعة ومصروفاتها وديونها لكل الأعضاء.';
 
@@ -1373,6 +1367,34 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get paymentRecorded => 'تم حفظ الدفعة';
+
+  @override
+  String get takeFromWallet => 'الخصم من محفظتي';
+
+  @override
+  String get settleAddToWallet => 'إضافة إلى محفظتي';
+
+  @override
+  String get settleWalletPay => 'يُخصم المبلغ من المحفظة التي تختارها.';
+
+  @override
+  String get settleWalletReceive => 'يُضاف المبلغ إلى المحفظة التي تختارها.';
+
+  @override
+  String get walletUpdated => 'تم تحديث محفظتك';
+
+  @override
+  String get walletNotRestored =>
+      'تم الحذف من المجموعة، لكنها ما زالت في محفظتك. احذفها من الرئيسية.';
+
+  @override
+  String waitingForPayer(String name) {
+    return 'يسجّلها $name عند الدفع';
+  }
+
+  @override
+  String get walletNotUpdated =>
+      'تم الحفظ في المجموعة، لكن محفظتك لم تتغير. أضفها من الرئيسية.';
 
   @override
   String get paymentsHistory => 'المدفوعات';

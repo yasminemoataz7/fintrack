@@ -9,6 +9,7 @@ import 'package:fintrack/features/groups/logic/group_providers.dart';
 import 'package:fintrack/features/groups/ui/add_shared_expense_screen.dart';
 import 'package:fintrack/features/groups/ui/group_detail_screen.dart';
 import 'package:fintrack/features/groups/ui/groups_screen.dart';
+import 'package:fintrack/features/wallets/logic/wallet_providers.dart';
 import 'package:fintrack/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -27,6 +28,10 @@ class OfflineGroupRepository extends MockGroupRepository {
   final Object error;
 
   @override
+  Stream<List<SharedExpense>> watchExpenses(String groupId) =>
+      super.watchExpenses(groupId).map((all) => [...all, if (groupId == 'grp-flat') nourPaidForMe]);
+
+  @override
   Future<Group> createGroup(String name) => Future.error(error);
   @override
   Future<void> renameGroup(String groupId, String name) => Future.error(error);
@@ -42,8 +47,28 @@ class OfflineGroupRepository extends MockGroupRepository {
   Future<void> deleteExpense(String expenseId) => Future.error(error);
   @override
   Future<Settlement> addSettlement(Settlement settlement) => Future.error(error);
+}
+
+/// Something Nour paid for me, so that in the flat I owe her EGP 880.
+final nourPaidForMe = SharedExpense(
+  id: 'exp-nour',
+  groupId: 'grp-flat',
+  paidBy: 'u-nour',
+  amount: 3780,
+  description: 'Laptop repair',
+  splitType: SplitType.exact,
+  occurredAt: now,
+  createdBy: 'u-nour',
+  splits: [ExpenseSplit(userId: MockGroupRepository.me.userId, share: 3780)],
+);
+
+/// The flat group, where I owe Nour.
+class OwingRepository extends MockGroupRepository {
+  OwingRepository() : super(clock: () => now);
+
   @override
-  Future<void> deleteSettlement(String settlementId) => Future.error(error);
+  Stream<List<SharedExpense>> watchExpenses(String groupId) =>
+      super.watchExpenses(groupId).map((all) => [...all, if (groupId == 'grp-flat') nourPaidForMe]);
 }
 
 Future<MockGroupRepository> pumpGroups(
@@ -150,11 +175,11 @@ void main() {
     });
 
     testWidgets('settle up records a payment and updates balances', (tester) async {
-      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OwingRepository());
       await tester.tap(byKey('tab-balances'));
       await tester.pumpAndSettle();
 
-      await tester.tap(byKey('settle-u-nour-${MockGroupRepository.me.userId}'));
+      await tester.tap(byKey('settle-${MockGroupRepository.me.userId}-u-nour'));
       await tester.pumpAndSettle();
       // can't record more than is owed
       await tester.enterText(byKey('settle-amount'), '1000');
@@ -241,24 +266,44 @@ void main() {
       expect(tester.widget<Text>(byKey('expense-paid-line')).data, 'Omar Khaled paid · Dec 13, 2026');
     });
 
-    testWidgets('deleting a payment brings the debt back', (tester) async {
+    testWidgets('only the person who owes can mark a payment as paid', (tester) async {
       await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
       await openBalances(tester);
-      await tester.tap(byKey('settlement-delete-set-1'));
-      await tester.pumpAndSettle();
-      expect(find.text('Delete this payment?'), findsOneWidget);
-      await tester.tap(byKey('payment-delete-confirm'));
-      await tester.pumpAndSettle();
-      expect(byKey('settlement-set-1'), findsNothing);
-      expect(find.text('get back EGP 3,400.00'), findsOneWidget); // 2,900 + 500
+      expect(find.text('Nour Hassan pays you'), findsOneWidget);
+      expect(find.text('Mark paid'), findsNothing); // both of them pay me
+      expect(find.text('Nour Hassan marks it when they pay'), findsOneWidget);
     });
 
-    testWidgets("someone else's payment has no delete button", (tester) async {
-      final repo = await pumpGroups(tester, at: Routes.groupDetail('grp-trip'));
+    testWidgets('money I received can go into my wallet once', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
       await openBalances(tester);
-      expect(byKey('settlement-set-3'), findsOneWidget);
-      expect(byKey('settlement-delete-set-3'), findsNothing);
-      await expectLater(repo.deleteSettlement('set-3'), throwsA(isA<GroupFailure>()));
+      final container = ProviderScope.containerOf(tester.element(find.byType(GroupDetailScreen)));
+      Future<double> cash() async =>
+          (await container.read(walletRepositoryProvider).getWallets()).firstWhere((w) => w.id == 'w-cash').balance;
+      expect(await cash(), 850);
+
+      await tester.tap(find.text('Add to my wallet')); // Nour paid me 500
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('settle-wallet-w-cash'));
+      await tester.tap(byKey('wallet-save'));
+      await tester.pumpAndSettle();
+      expect(await cash(), 1350);
+      expect(find.text('Your wallet is updated'), findsOneWidget);
+      expect(find.text('Add to my wallet'), findsNothing); // not twice
+    });
+
+    testWidgets('nobody can delete a payment', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
+      await openBalances(tester);
+      expect(byKey('settlement-set-1'), findsOneWidget); // Nour paid me
+      expect(find.byTooltip('Delete'), findsNothing);
+    });
+
+    testWidgets('not even my own payment', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-trip'));
+      await openBalances(tester);
+      expect(byKey('settlement-set-2'), findsOneWidget); // I paid Omar
+      expect(find.byTooltip('Delete'), findsNothing);
     });
 
     testWidgets('deleting a group mentions open debts', (tester) async {
@@ -270,10 +315,13 @@ void main() {
       expect(find.textContaining('Some members still owe money.'), findsOneWidget);
     });
 
-    testWidgets('payment sheet says the wallet does not change', (tester) async {
-      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
+    testWidgets('payment sheet says when the wallet does not change', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OwingRepository());
       await openBalances(tester);
-      await tester.tap(byKey('settle-u-nour-${MockGroupRepository.me.userId}'));
+      await tester.tap(byKey('settle-${MockGroupRepository.me.userId}-u-nour'));
+      await tester.pumpAndSettle();
+      expect(byKey('settle-wallet-note'), findsNothing);
+      await tester.tap(byKey('pay-from-wallet'));
       await tester.pumpAndSettle();
       expect(byKey('settle-wallet-note'), findsOneWidget);
       expect(find.text('Amount (EGP)'), findsOneWidget);
@@ -296,7 +344,7 @@ void main() {
       final button = byKey('group-add-expense');
       await tester.tap(button);
       await tester.pumpAndSettle();
-      expect(byKey('expense-wallet-note'), findsOneWidget);
+      expect(byKey('pay-from-wallet'), findsOneWidget);
       await tester.enterText(byKey('expense-description'), 'Pizza');
       await tester.enterText(byKey('expense-amount'), '300');
       expect(find.text('Description'), findsOneWidget); // label stays while typing
@@ -312,6 +360,81 @@ void main() {
       await tester.enterText(byKey('expense-amount'), amount);
       await tester.pumpAndSettle();
     }
+
+    Future<double> cashOf(WidgetTester tester) async {
+      final container = ProviderScope.containerOf(tester.element(find.byType(Navigator).first));
+      return (await container.read(walletRepositoryProvider).getWallets()).firstWhere((w) => w.id == 'w-cash').balance;
+    }
+
+    Future<void> save(WidgetTester tester) async {
+      await tester.ensureVisible(byKey('expense-save'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('expense-save'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('what I paid leaves my wallet, and deleting the expense puts it back', (tester) async {
+      final repo = await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
+      await tester.tap(byKey('group-add-expense'));
+      await tester.pumpAndSettle();
+      await fillBasics(tester, '300');
+      await save(tester);
+      expect(await cashOf(tester), 550); // 850 - all 300, not only my share
+
+      final id = (await repo.watchExpenses('grp-flat').first).firstWhere((e) => e.description == 'Pizza').id;
+      await tester.ensureVisible(byKey('expense-delete-$id'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('expense-delete-$id'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('expense-delete-confirm'));
+      await tester.pumpAndSettle();
+      expect(await cashOf(tester), 850);
+    });
+
+    testWidgets('a wallet can be left out, and added later from the expense', (tester) async {
+      final repo = await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
+      await tester.tap(byKey('group-add-expense'));
+      await tester.pumpAndSettle();
+      await fillBasics(tester, '300');
+      await tester.ensureVisible(byKey('pay-from-wallet'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('pay-from-wallet'));
+      await tester.pumpAndSettle();
+      await save(tester);
+      expect(await cashOf(tester), 850);
+
+      final id = (await repo.watchExpenses('grp-flat').first).firstWhere((e) => e.description == 'Pizza').id;
+      await tester.tap(byKey('expense-tile-$id'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Take it from my wallet'));
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('wallet-save'));
+      await tester.pumpAndSettle();
+      expect(await cashOf(tester), 550);
+      await tester.tap(byKey('expense-tile-$id'));
+      await tester.pumpAndSettle();
+      expect(find.text('Take it from my wallet'), findsNothing); // not twice
+    });
+
+    testWidgets("a friend paid: my wallet isn't offered or changed", (tester) async {
+      await pumpGroups(tester, at: Routes.addSharedExpense('grp-flat'));
+      await fillBasics(tester, '300');
+      await tester.tap(byKey('expense-paid-by'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Omar Khaled').last);
+      await tester.pumpAndSettle();
+      expect(byKey('pay-from-wallet'), findsNothing);
+      await save(tester);
+      expect(await cashOf(tester), 850);
+    });
+
+    testWidgets('not enough money in any wallet: the expense is not saved', (tester) async {
+      final repo = await pumpGroups(tester, at: Routes.addSharedExpense('grp-flat'));
+      await fillBasics(tester, '99999');
+      await save(tester);
+      expect(find.text('Not enough money in this wallet'), findsOneWidget);
+      expect((await repo.watchExpenses('grp-flat').first).where((e) => e.description == 'Pizza'), isEmpty);
+    });
 
     testWidgets('equal split shows each share and saves', (tester) async {
       final repo = await pumpGroups(tester, at: Routes.addSharedExpense('grp-flat'));
@@ -425,7 +548,7 @@ void main() {
       await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OfflineGroupRepository());
       await tester.tap(byKey('tab-balances'));
       await tester.pumpAndSettle();
-      await tester.tap(byKey('settle-u-nour-${MockGroupRepository.me.userId}'));
+      await tester.tap(byKey('settle-${MockGroupRepository.me.userId}-u-nour'));
       await tester.pumpAndSettle();
       await tester.tap(byKey('settle-save'));
       await tester.pumpAndSettle();
@@ -466,18 +589,6 @@ void main() {
       await tester.tap(byKey('leave-confirm'));
       await tester.pumpAndSettle();
       expect(find.text(offline), findsOneWidget);
-    });
-
-    testWidgets('delete payment', (tester) async {
-      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OfflineGroupRepository());
-      await tester.tap(byKey('tab-balances'));
-      await tester.pumpAndSettle();
-      await tester.tap(byKey('settlement-delete-set-1'));
-      await tester.pumpAndSettle();
-      await tester.tap(byKey('payment-delete-confirm'));
-      await tester.pumpAndSettle();
-      expect(find.text(offline), findsOneWidget);
-      expect(byKey('settlement-set-1'), findsOneWidget);
     });
 
     testWidgets('delete expense', (tester) async {
