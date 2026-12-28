@@ -1377,6 +1377,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentRecorded => 'Payment saved';
 
   @override
+  String get takeFromWallet => 'Take it from my wallet';
+
+  @override
+  String get settleAddToWallet => 'Add to my wallet';
+
+  @override
+  String get settleWalletPay =>
+      'Takes the amount out of the wallet you choose.';
+
+  @override
+  String get settleWalletReceive => 'Adds the amount to the wallet you choose.';
+
+  @override
+  String get walletUpdated => 'Your wallet is updated';
+
+  @override
+  String get walletNotRestored =>
+      'Deleted from the group, but it is still in your wallet. Delete it on Home.';
+
+  @override
+  String waitingForPayer(String name) {
+    return '$name marks it when they pay';
+  }
+
+  @override
+  String get walletNotUpdated =>
+      'Saved in the group, but your wallet wasn\'t updated. Add it on Home.';
+
+  @override
   String get paymentsHistory => 'Payments';
 
   @override

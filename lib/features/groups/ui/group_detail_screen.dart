@@ -8,11 +8,15 @@ import '../../../core/widgets/confirm_delete.dart';
 import '../../../core/widgets/error_snackbar.dart';
 import '../../../core/widgets/load_error_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../transactions/data/transaction_models.dart';
+import '../../transactions/logic/transaction_providers.dart';
+import '../../wallets/logic/wallet_providers.dart';
 import '../data/group_models.dart';
 import '../logic/group_providers.dart';
 import 'group_dialogs.dart';
 import 'group_ui_helpers.dart';
 import 'settle_up_sheet.dart';
+import 'settle_wallet.dart';
 
 enum _MenuAction { rename, delete, leave }
 
@@ -252,11 +256,22 @@ class _ExpenseTile extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final ok = await confirmDelete(context,
         title: t.deleteExpenseTitle, body: t.deleteExpenseBody, keyPrefix: 'expense');
-    if (!ok) return;
+    if (!ok || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final transactions = ref.read(transactionRepositoryProvider);
     try {
       await ref.read(groupRepositoryProvider).deleteExpense(expense.id);
     } catch (e) {
       if (context.mounted) showGroupError(context, e);
+      return;
+    }
+    if (expense.paidBy != detail.currentUserId) return;
+    // If I had taken it from a wallet, put the money back.
+    try {
+      final mine = walletEntryOfExpense(await transactions.list(), expense);
+      if (mine != null) await transactions.delete(mine.id);
+    } catch (_) {
+      showGroupMessage(messenger, t.walletNotRestored);
     }
   }
 
@@ -282,6 +297,20 @@ class _ExpenseTile extends ConsumerWidget {
               key: const Key('expense-paid-line'),
               textAlign: TextAlign.center,
               style: Theme.of(c).textTheme.bodySmall),
+          // I paid, but it isn't in my wallet (a friend added it, for example).
+          if (expense.paidBy == detail.currentUserId)
+            _AddToWalletButton(
+              isAdded: (all) => walletEntryOfExpense(all, expense) != null,
+              iPay: true,
+              onPressed: () {
+                Navigator.pop(c);
+                showAddToWalletSheet(context,
+                    iPay: true,
+                    amount: expense.amount,
+                    when: expense.occurredAt,
+                    note: expense.description ?? '');
+              },
+            ),
           const Divider(height: 24),
           for (final s in expense.splits)
             ListTile(
@@ -306,11 +335,21 @@ class _BalancesTab extends ConsumerWidget {
     final t = AppLocalizations.of(context);
     final ok = await confirmDelete(context,
         title: t.deletePaymentTitle, body: t.deletePaymentBody, keyPrefix: 'payment');
-    if (!ok) return;
+    if (!ok || !context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final transactions = ref.read(transactionRepositoryProvider);
     try {
       await ref.read(groupRepositoryProvider).deleteSettlement(s.id);
     } catch (e) {
       if (context.mounted) showGroupError(context, e);
+      return;
+    }
+    // If I had added it to a wallet, put the wallet back too.
+    try {
+      final mine = walletEntryOf(await transactions.list(), s, detail.currentUserId);
+      if (mine != null) await transactions.delete(mine.id);
+    } catch (_) {
+      showGroupMessage(messenger, t.walletNotRestored);
     }
   }
 
@@ -343,10 +382,12 @@ class _BalancesTab extends ConsumerWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(paysSentence(t, d, p.from, p.to), style: const TextStyle(fontWeight: FontWeight.w600)),
                   Text(egpOf(context, p.amount)),
+                  if (p.to == me)
+                    Text(t.waitingForPayer(d.nameOf(p.from)), style: Theme.of(context).textTheme.bodySmall),
                 ]),
               ),
-              // The database only lets you record payments you're part of.
-              if (p.from == me || p.to == me)
+              // Only the person who owes the money says they paid it.
+              if (p.from == me)
                 FilledButton.tonal(
                   key: Key('settle-${p.from}-${p.to}'),
                   // The theme makes buttons full-width; this one sits in a row.
@@ -355,6 +396,7 @@ class _BalancesTab extends ConsumerWidget {
                       groupId: d.group.id,
                       payment: p,
                       title: paysSentence(t, d, p.from, p.to),
+                      walletNote: paidSentence(t, d, p.from, p.to),
                       fromName: d.nameOf(p.from),
                       toName: d.nameOf(p.to)),
                   child: Text(t.markPaid),
@@ -377,7 +419,7 @@ class _BalancesTab extends ConsumerWidget {
         if (d.settlements.isNotEmpty) ...[
           const SizedBox(height: 16),
           Text(t.paymentsHistory, style: Theme.of(context).textTheme.titleMedium),
-          for (final s in d.settlements)
+          for (final s in d.settlements) ...[
             ListTile(
               key: Key('settlement-${s.id}'),
               contentPadding: EdgeInsets.zero,
@@ -386,7 +428,7 @@ class _BalancesTab extends ConsumerWidget {
               subtitle: Text(MaterialLocalizations.of(context).formatShortDate(s.settledAt)),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 Text(egpOf(context, s.amount)),
-                // Like recording: only the two people in the payment.
+                // Both people in the payment can undo it.
                 if (s.fromUser == me || s.toUser == me)
                   IconButton(
                     key: Key('settlement-delete-${s.id}'),
@@ -397,8 +439,45 @@ class _BalancesTab extends ConsumerWidget {
                   ),
               ]),
             ),
+            if (s.toUser == me)
+              _AddToWalletButton(
+                key: Key('settlement-wallet-${s.id}'),
+                isAdded: (all) => walletEntryOf(all, s, me) != null,
+                iPay: false,
+                onPressed: () => showAddToWalletSheet(context,
+                    iPay: false,
+                    amount: s.amount,
+                    when: s.settledAt,
+                    note: paidSentence(t, d, s.fromUser, s.toUser)),
+              ),
+          ],
         ],
       ],
+    );
+  }
+}
+
+/// "Add to my wallet", until the money is in one of my wallets.
+class _AddToWalletButton extends ConsumerWidget {
+  const _AddToWalletButton({super.key, required this.isAdded, required this.iPay, required this.onPressed});
+
+  final bool Function(List<AppTransaction> all) isAdded;
+  final bool iPay;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context);
+    final all = ref.watch(myTransactionsProvider).valueOrNull;
+    final hasWallets = ref.watch(walletsProvider).valueOrNull?.isNotEmpty ?? false;
+    if (all == null || !hasWallets || isAdded(all)) return const SizedBox.shrink();
+    return Center(
+      child: FilledButton.tonalIcon(
+        style: FilledButton.styleFrom(minimumSize: const Size(0, 40)),
+        onPressed: onPressed,
+        icon: const Icon(Icons.account_balance_wallet_outlined, size: 20),
+        label: Text(iPay ? t.takeFromWallet : t.settleAddToWallet),
+      ),
     );
   }
 }

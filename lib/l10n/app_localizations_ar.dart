@@ -1375,6 +1375,34 @@ class AppLocalizationsAr extends AppLocalizations {
   String get paymentRecorded => 'تم حفظ الدفعة';
 
   @override
+  String get takeFromWallet => 'الخصم من محفظتي';
+
+  @override
+  String get settleAddToWallet => 'إضافة إلى محفظتي';
+
+  @override
+  String get settleWalletPay => 'يُخصم المبلغ من المحفظة التي تختارها.';
+
+  @override
+  String get settleWalletReceive => 'يُضاف المبلغ إلى المحفظة التي تختارها.';
+
+  @override
+  String get walletUpdated => 'تم تحديث محفظتك';
+
+  @override
+  String get walletNotRestored =>
+      'تم الحذف من المجموعة، لكنها ما زالت في محفظتك. احذفها من الرئيسية.';
+
+  @override
+  String waitingForPayer(String name) {
+    return 'يسجّلها $name عند الدفع';
+  }
+
+  @override
+  String get walletNotUpdated =>
+      'تم الحفظ في المجموعة، لكن محفظتك لم تتغير. أضفها من الرئيسية.';
+
+  @override
   String get paymentsHistory => 'المدفوعات';
 
   @override

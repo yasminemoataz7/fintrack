@@ -873,6 +873,21 @@
     }
   },
   "paymentRecorded": "Payment saved",
+  "takeFromWallet": "Take it from my wallet",
+  "settleAddToWallet": "Add to my wallet",
+  "settleWalletPay": "Takes the amount out of the wallet you choose.",
+  "settleWalletReceive": "Adds the amount to the wallet you choose.",
+  "walletUpdated": "Your wallet is updated",
+  "walletNotRestored": "Deleted from the group, but it is still in your wallet. Delete it on Home.",
+  "waitingForPayer": "{name} marks it when they pay",
+  "@waitingForPayer": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "walletNotUpdated": "Saved in the group, but your wallet wasn't updated. Add it on Home.",
   "paymentsHistory": "Payments",
   "paidBack": "{from} paid {to}",
   "@paidBack": {
