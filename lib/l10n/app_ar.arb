@@ -345,8 +345,6 @@
   "youPaidOn": "دفعت · {date}",
   "youGetBack": "تسترد {amount}",
   "youOweShort": "عليك {amount}",
-  "deletePaymentTitle": "حذف هذه الدفعة؟",
-  "deletePaymentBody": "سيعود الدين كما كان قبلها.",
   "deleteGroupUnsettledBody": "ما زال على بعض الأعضاء ديون. ستُحذف المجموعة ومصروفاتها وديونها لكل الأعضاء.",
   "expenseAdded": "تمت إضافة المصروف",
   "expenseLabel": "الوصف",

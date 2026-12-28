@@ -2168,18 +2168,6 @@ abstract class AppLocalizations {
   /// **'owe {amount}'**
   String youOweShort(String amount);
 
-  /// No description provided for @deletePaymentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this payment?'**
-  String get deletePaymentTitle;
-
-  /// No description provided for @deletePaymentBody.
-  ///
-  /// In en, this message translates to:
-  /// **'The debt comes back as it was before.'**
-  String get deletePaymentBody;
-
   /// No description provided for @deleteGroupUnsettledBody.
   ///
   /// In en, this message translates to:

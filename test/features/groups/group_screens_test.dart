@@ -9,7 +9,6 @@ import 'package:fintrack/features/groups/logic/group_providers.dart';
 import 'package:fintrack/features/groups/ui/add_shared_expense_screen.dart';
 import 'package:fintrack/features/groups/ui/group_detail_screen.dart';
 import 'package:fintrack/features/groups/ui/groups_screen.dart';
-import 'package:fintrack/features/transactions/logic/transaction_providers.dart';
 import 'package:fintrack/features/wallets/logic/wallet_providers.dart';
 import 'package:fintrack/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -48,8 +47,6 @@ class OfflineGroupRepository extends MockGroupRepository {
   Future<void> deleteExpense(String expenseId) => Future.error(error);
   @override
   Future<Settlement> addSettlement(Settlement settlement) => Future.error(error);
-  @override
-  Future<void> deleteSettlement(String settlementId) => Future.error(error);
 }
 
 /// Something Nour paid for me, so that in the flat I owe her EGP 880.
@@ -269,18 +266,6 @@ void main() {
       expect(tester.widget<Text>(byKey('expense-paid-line')).data, 'Omar Khaled paid · Dec 13, 2026');
     });
 
-    testWidgets('deleting a payment brings the debt back', (tester) async {
-      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
-      await openBalances(tester);
-      await tester.tap(byKey('settlement-delete-set-1'));
-      await tester.pumpAndSettle();
-      expect(find.text('Delete this payment?'), findsOneWidget);
-      await tester.tap(byKey('payment-delete-confirm'));
-      await tester.pumpAndSettle();
-      expect(byKey('settlement-set-1'), findsNothing);
-      expect(find.text('get back EGP 3,400.00'), findsOneWidget); // 2,900 + 500
-    });
-
     testWidgets('only the person who owes can mark a payment as paid', (tester) async {
       await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
       await openBalances(tester);
@@ -289,7 +274,7 @@ void main() {
       expect(find.text('Nour Hassan marks it when they pay'), findsOneWidget);
     });
 
-    testWidgets('money I received can go into my wallet once, and deleting undoes it', (tester) async {
+    testWidgets('money I received can go into my wallet once', (tester) async {
       await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
       await openBalances(tester);
       final container = ProviderScope.containerOf(tester.element(find.byType(GroupDetailScreen)));
@@ -305,32 +290,20 @@ void main() {
       expect(await cash(), 1350);
       expect(find.text('Your wallet is updated'), findsOneWidget);
       expect(find.text('Add to my wallet'), findsNothing); // not twice
-
-      await tester.tap(byKey('settlement-delete-set-1'));
-      await tester.pumpAndSettle();
-      await tester.tap(byKey('payment-delete-confirm'));
-      await tester.pumpAndSettle();
-      expect(await cash(), 850);
     });
 
-    testWidgets('a payment that is not in my wallet leaves it alone when deleted', (tester) async {
+    testWidgets('nobody can delete a payment', (tester) async {
       await pumpGroups(tester, at: Routes.groupDetail('grp-flat'));
       await openBalances(tester);
-      final container = ProviderScope.containerOf(tester.element(find.byType(GroupDetailScreen)));
-      final before = (await container.read(transactionRepositoryProvider).list()).length;
-      await tester.tap(byKey('settlement-delete-set-1'));
-      await tester.pumpAndSettle();
-      await tester.tap(byKey('payment-delete-confirm'));
-      await tester.pumpAndSettle();
-      expect((await container.read(transactionRepositoryProvider).list()).length, before);
+      expect(byKey('settlement-set-1'), findsOneWidget); // Nour paid me
+      expect(find.byTooltip('Delete'), findsNothing);
     });
 
-    testWidgets("someone else's payment has no delete button", (tester) async {
-      final repo = await pumpGroups(tester, at: Routes.groupDetail('grp-trip'));
+    testWidgets('not even my own payment', (tester) async {
+      await pumpGroups(tester, at: Routes.groupDetail('grp-trip'));
       await openBalances(tester);
-      expect(byKey('settlement-set-3'), findsOneWidget);
-      expect(byKey('settlement-delete-set-3'), findsNothing);
-      await expectLater(repo.deleteSettlement('set-3'), throwsA(isA<GroupFailure>()));
+      expect(byKey('settlement-set-2'), findsOneWidget); // I paid Omar
+      expect(find.byTooltip('Delete'), findsNothing);
     });
 
     testWidgets('deleting a group mentions open debts', (tester) async {
@@ -616,18 +589,6 @@ void main() {
       await tester.tap(byKey('leave-confirm'));
       await tester.pumpAndSettle();
       expect(find.text(offline), findsOneWidget);
-    });
-
-    testWidgets('delete payment', (tester) async {
-      await pumpGroups(tester, at: Routes.groupDetail('grp-flat'), repo: OfflineGroupRepository());
-      await tester.tap(byKey('tab-balances'));
-      await tester.pumpAndSettle();
-      await tester.tap(byKey('settlement-delete-set-1'));
-      await tester.pumpAndSettle();
-      await tester.tap(byKey('payment-delete-confirm'));
-      await tester.pumpAndSettle();
-      expect(find.text(offline), findsOneWidget);
-      expect(byKey('settlement-set-1'), findsOneWidget);
     });
 
     testWidgets('delete expense', (tester) async {
