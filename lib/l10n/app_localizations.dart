@@ -2294,6 +2294,54 @@ abstract class AppLocalizations {
   /// **'Payment saved'**
   String get paymentRecorded;
 
+  /// No description provided for @takeFromWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Take it from my wallet'**
+  String get takeFromWallet;
+
+  /// No description provided for @settleAddToWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my wallet'**
+  String get settleAddToWallet;
+
+  /// No description provided for @settleWalletPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Takes the amount out of the wallet you choose.'**
+  String get settleWalletPay;
+
+  /// No description provided for @settleWalletReceive.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds the amount to the wallet you choose.'**
+  String get settleWalletReceive;
+
+  /// No description provided for @walletUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wallet is updated'**
+  String get walletUpdated;
+
+  /// No description provided for @walletNotRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted from the group, but it is still in your wallet. Delete it on Home.'**
+  String get walletNotRestored;
+
+  /// No description provided for @waitingForPayer.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} marks it when they pay'**
+  String waitingForPayer(String name);
+
+  /// No description provided for @walletNotUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved in the group, but your wallet wasn\'t updated. Add it on Home.'**
+  String get walletNotUpdated;
+
   /// No description provided for @paymentsHistory.
   ///
   /// In en, this message translates to:

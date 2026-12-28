@@ -7,10 +7,14 @@ import '../../../core/validation/validators.dart';
 import '../../../core/widgets/app_text_field.dart';
 import '../../../core/widgets/load_error_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../transactions/logic/transaction_providers.dart';
+import '../../wallets/data/wallet_models.dart';
+import '../../wallets/logic/wallet_providers.dart';
 import '../data/group_models.dart';
 import '../logic/group_providers.dart';
 import '../logic/split_calculator.dart';
 import 'group_ui_helpers.dart';
+import 'settle_wallet.dart';
 
 /// Add shared expense (M4): who paid, and how it is split: equally, by
 /// exact amounts or by percentages. Shares must add up to the amount and
@@ -62,6 +66,8 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
   bool _busy = false;
   bool _triedSave = false;
   String? _error;
+  bool _fromWallet = true;
+  String? _walletId; // null = the first wallet with enough money
 
   String _defaultPayer() {
     final me = ref.read(groupRepositoryProvider).currentUserId;
@@ -88,6 +94,11 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
     }
     super.dispose();
   }
+
+  /// Only money I paid can leave my wallet.
+  bool get _iPaid => _paidBy == ref.read(groupRepositoryProvider).currentUserId;
+
+  Wallet? _chosen(List<Wallet> wallets) => walletToPayFrom(wallets, _walletId, _amountValue ?? 0);
 
   double? get _amountValue =>
       Validators.amount(_amount.text) == null ? double.parse(_amount.text.trim()) : null;
@@ -151,21 +162,48 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
       setState(() => _error = _problemText(result.problem!));
       return;
     }
+    final t = AppLocalizations.of(context);
+    final amount = _amountValue!;
+    final description = _description.text.trim();
+    final wallet =
+        _fromWallet && _iPaid ? _chosen(ref.read(walletsProvider).valueOrNull ?? const []) : null;
+    // Checked before anything is saved, so the group and wallet stay in step.
+    if (wallet != null && !hasEnough(wallet, amount)) {
+      setState(() => _error = t.notEnoughMoney);
+      return;
+    }
     setState(() => _busy = true);
     try {
-      await ref.read(groupRepositoryProvider).addExpense(SharedExpense(
+      // Read first: the screen may be closed while the expense is saving.
+      final groups = ref.read(groupRepositoryProvider);
+      final transactions = ref.read(transactionRepositoryProvider);
+      final entry = wallet == null
+          ? null
+          : await walletEntry(ref,
+              iPay: true, walletId: wallet.id, amount: amount, when: _date, note: description);
+      await groups.addExpense(SharedExpense(
             id: '',
             groupId: widget.groupId,
             paidBy: _paidBy,
-            amount: _amountValue!,
-            description: _description.text.trim(),
+            amount: amount,
+            description: description,
             splitType: _type,
             occurredAt: _date,
             splits: result.splits,
           ));
+      // Saved online by now. If the wallet fails, say so and close: saving
+      // again would add the expense twice.
+      var walletFailed = false;
+      if (entry != null) {
+        try {
+          await transactions.add(entry);
+        } catch (_) {
+          walletFailed = true;
+        }
+      }
       if (!mounted) return;
       final messenger = ScaffoldMessenger.of(context);
-      final text = AppLocalizations.of(context).expenseAdded;
+      final text = walletFailed ? t.walletNotUpdated : t.expenseAdded;
       context.pop();
       showGroupMessage(messenger, text);
     } catch (e) {
@@ -180,6 +218,7 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
     final t = AppLocalizations.of(context);
     final me = ref.read(groupRepositoryProvider).currentUserId;
     String name(GroupMember m) => m.userId == me ? t.you : m.name;
+    final wallets = ref.watch(walletsProvider).valueOrNull ?? const <Wallet>[];
     final result = _calculate();
     final sharesByUser = {for (final s in result.splits) s.userId: s.share};
 
@@ -303,10 +342,19 @@ class _ExpenseFormState extends ConsumerState<_ExpenseForm> {
                 style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ],
           const SizedBox(height: 20),
-          Text(t.groupsWalletNote,
-              key: const Key('expense-wallet-note'),
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall),
+          if (_iPaid && wallets.isNotEmpty)
+            PayFromWallet(
+              wallets: wallets,
+              on: _fromWallet,
+              selectedId: _chosen(wallets)?.id,
+              onChanged: _busy ? null : (on) => setState(() => _fromWallet = on),
+              onSelected: _busy ? null : (id) => setState(() => _walletId = id),
+            ),
+          if (!_iPaid || !_fromWallet || wallets.isEmpty)
+            Text(t.groupsWalletNote,
+                key: const Key('expense-wallet-note'),
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodySmall),
           const SizedBox(height: 12),
           FilledButton(
             key: const Key('expense-save'),
