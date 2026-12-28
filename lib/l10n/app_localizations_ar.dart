@@ -1235,12 +1235,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get deletePaymentTitle => 'حذف هذه الدفعة؟';
-
-  @override
-  String get deletePaymentBody => 'سيعود الدين كما كان قبلها.';
-
-  @override
   String get deleteGroupUnsettledBody =>
       'ما زال على بعض الأعضاء ديون. ستُحذف المجموعة ومصروفاتها وديونها لكل الأعضاء.';
 

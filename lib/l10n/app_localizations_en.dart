@@ -1239,12 +1239,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get deletePaymentTitle => 'Delete this payment?';
-
-  @override
-  String get deletePaymentBody => 'The debt comes back as it was before.';
-
-  @override
   String get deleteGroupUnsettledBody =>
       'Some members still owe money. The group, its expenses and its debts are deleted for everyone.';
 

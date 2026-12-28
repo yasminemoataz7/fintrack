@@ -811,8 +811,6 @@
       }
     }
   },
-  "deletePaymentTitle": "Delete this payment?",
-  "deletePaymentBody": "The debt comes back as it was before.",
   "deleteGroupUnsettledBody": "Some members still owe money. The group, its expenses and its debts are deleted for everyone.",
   "expenseAdded": "Expense added",
   "expenseLabel": "Description",

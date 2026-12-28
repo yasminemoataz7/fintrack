@@ -331,28 +331,6 @@ class _BalancesTab extends ConsumerWidget {
   const _BalancesTab({required this.detail});
   final GroupDetail detail;
 
-  Future<void> _deletePayment(BuildContext context, WidgetRef ref, Settlement s) async {
-    final t = AppLocalizations.of(context);
-    final ok = await confirmDelete(context,
-        title: t.deletePaymentTitle, body: t.deletePaymentBody, keyPrefix: 'payment');
-    if (!ok || !context.mounted) return;
-    final messenger = ScaffoldMessenger.of(context);
-    final transactions = ref.read(transactionRepositoryProvider);
-    try {
-      await ref.read(groupRepositoryProvider).deleteSettlement(s.id);
-    } catch (e) {
-      if (context.mounted) showGroupError(context, e);
-      return;
-    }
-    // If I had added it to a wallet, put the wallet back too.
-    try {
-      final mine = walletEntryOf(await transactions.list(), s, detail.currentUserId);
-      if (mine != null) await transactions.delete(mine.id);
-    } catch (_) {
-      showGroupMessage(messenger, t.walletNotRestored);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context);
@@ -426,18 +404,8 @@ class _BalancesTab extends ConsumerWidget {
               leading: const Icon(Icons.check_circle_outline, color: AppColors.mint),
               title: Text(paidSentence(t, d, s.fromUser, s.toUser)),
               subtitle: Text(MaterialLocalizations.of(context).formatShortDate(s.settledAt)),
-              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
-                Text(egpOf(context, s.amount)),
-                // Both people in the payment can undo it.
-                if (s.fromUser == me || s.toUser == me)
-                  IconButton(
-                    key: Key('settlement-delete-${s.id}'),
-                    visualDensity: VisualDensity.compact,
-                    tooltip: t.delete,
-                    icon: const Icon(Icons.delete_outline, size: 20),
-                    onPressed: () => _deletePayment(context, ref, s),
-                  ),
-              ]),
+              // No delete: a payment is the proof that the money was paid.
+              trailing: Text(egpOf(context, s.amount)),
             ),
             if (s.toUser == me)
               _AddToWalletButton(
