@@ -13,7 +13,11 @@ const _kThemeMode = 'settings.themeMode';
 const _kLocale = 'settings.locale';
 const _kSystem = 'system';
 
-/// The language before anyone chooses one, and again after signing out.
+/// The language of one account on this phone.
+String _localeKeyOf(String userId) => '$_kLocale.$userId';
+
+/// The language of the sign-in screens, and of an account that hasn't chosen
+/// another one.
 const defaultLocale = Locale('en');
 
 /// Light / dark / system. Changed on the Settings screen (M4) and saved on
@@ -26,26 +30,46 @@ final themeModeProvider = StateProvider<ThemeMode>((ref) {
 /// null = follow the phone's language. English until the user picks another
 /// one on the Settings screen (M4).
 final localeProvider = StateProvider<Locale?>((ref) {
-  final saved = ref.watch(sharedPreferencesProvider)?.getString(_kLocale);
-  return switch (saved) {
-    'en' || 'ar' => Locale(saved!),
-    _kSystem => null,
-    _ => defaultLocale,
-  };
+  return _toLocale(ref.watch(sharedPreferencesProvider)?.getString(_kLocale));
 });
+
+Locale? _toLocale(String? saved) => switch (saved) {
+      'en' || 'ar' => Locale(saved!),
+      _kSystem => null,
+      _ => defaultLocale,
+    };
+
+String _toSaved(Locale? locale) => locale?.languageCode ?? _kSystem;
 
 /// Saves theme and language whenever they change. Watched by the app.
 final settingsPersistenceProvider = Provider<void>((ref) {
   final prefs = ref.watch(sharedPreferencesProvider);
   if (prefs == null) return;
   ref.listen<ThemeMode>(themeModeProvider, (_, mode) => prefs.setString(_kThemeMode, mode.name));
-  ref.listen<Locale?>(localeProvider,
-      (_, locale) => prefs.setString(_kLocale, locale?.languageCode ?? _kSystem));
-  // The language belongs to the person who chose it: once they are signed out,
-  // the sign-in screens and the next user start in the default language.
-  ref.listen(authStateProvider, (_, auth) {
-    if (auth.hasValue && auth.value == null) {
-      ref.read(localeProvider.notifier).state = defaultLocale;
+  ref.listen<Locale?>(localeProvider, (_, locale) {
+    prefs.setString(_kLocale, _toSaved(locale));
+    // Signed in: remember it as this account's language too.
+    final user = ref.read(authStateProvider).valueOrNull;
+    if (user != null) prefs.setString(_localeKeyOf(user.id), _toSaved(locale));
+  });
+  // The language belongs to the account that chose it: the sign-in screens are
+  // in the default language, and signing in brings the account's own one back.
+  ref.listen(authStateProvider, (before, auth) {
+    if (!auth.hasValue) return;
+    final locale = ref.read(localeProvider.notifier);
+    final user = auth.value;
+    if (user == null) {
+      locale.state = defaultLocale;
+      return;
     }
+    if (before?.valueOrNull?.id == user.id) return; // still the same person
+    final saved = prefs.getString(_localeKeyOf(user.id));
+    if (saved == null && !(before?.hasValue ?? false)) {
+      // The app opened already signed in, from before languages were saved per
+      // account: the current language is the one this person chose.
+      prefs.setString(_localeKeyOf(user.id), _toSaved(locale.state));
+      return;
+    }
+    locale.state = _toLocale(saved);
   });
 });
