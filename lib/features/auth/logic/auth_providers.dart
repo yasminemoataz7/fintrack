@@ -18,7 +18,7 @@ final profileRepositoryProvider = Provider<ProfileRepository>((ref) {
 
 /// Current user; null when signed out.
 //stream rovidor for async data ,data keeps on changing
-final authStateProvider = StreamProvider<AppUser?>(
+final authStateProvider = StreamProvider<AppUser?>( //btreturn stream al hwa value btkeep sending updates
   (ref) => ref.watch(authServiceProvider).authStateChanges(),//watch everytime the auth changes hd bykhosh aw bytl3
 );
 
@@ -26,7 +26,7 @@ final authStateProvider = StreamProvider<AppUser?>(
 /// Call `ref.invalidate(myProfileProvider)` after editing the profile.
 /// hena future bygeeb answer once
 final myProfileProvider = FutureProvider<Profile?>((ref) async {
-  final user = await ref.watch(authStateProvider.future);//wait lw egaba ahtlft gebha tany
+  final user = await ref.watch(authStateProvider.future);//wait lw egaba akhtlft gebha tany
   if (user == null) return null;
   return ref.watch(profileRepositoryProvider).getMyProfile();//byroh ygeeb data mnsupabase we yegy
 });
@@ -35,11 +35,11 @@ final myProfileProvider = FutureProvider<Profile?>((ref) async {
 /// the "Set new password" screen until they save a new password.
 class PasswordRecoveryNotifier extends Notifier<bool> {
   @override
-  bool build() {
+  bool build() {  //byswitch on and off
     final sub = ref
         .watch(authServiceProvider)
         .passwordRecoveryEvents()//sends signal kol ama hd yft7 reset pass link
-        .listen((_) => state = true);  //kol ama signal tege turn switch on
+        .listen((_) => state = true);  //kol ama signal tege turn switch on(state tbaa true )
     ref.onDispose(sub.cancel); //when we stop listing ndelete
     return false;
   }
@@ -47,5 +47,5 @@ class PasswordRecoveryNotifier extends Notifier<bool> {
   void finish() => state = false; //after saving the new pass the switch is turned off
 }
 
-final passwordRecoveryProvider =
+final passwordRecoveryProvider = //hatet switch hena ashan ay hd ystkhdmo
     NotifierProvider<PasswordRecoveryNotifier, bool>(PasswordRecoveryNotifier.new);

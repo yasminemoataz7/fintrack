@@ -17,15 +17,18 @@ class FinTrackApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    //it has to start the bg jobs that need to be run at all time
     ref.watch(syncLifecycleProvider); // offline sync runs while signed in
     ref.watch(notificationCoordinatorProvider); // budget alerts + reminders (M3)
     ref.watch(recurringLifecycleProvider); // adds due recurring transactions
     ref.watch(receiptUploadLifecycleProvider); // uploads waiting receipt photos
     ref.watch(settingsPersistenceProvider); // saves theme + language (M4)
-    final router = ref.watch(routerProvider);
+    final router = ref.watch(routerProvider); //btro7 3nd apptouter ashan tshof anhe creen tft7ha
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
 
+
+    //al widget de btwrap the whole app
     return MaterialApp.router(
       title: 'FinTrack',
       debugShowCheckedModeBanner: false,

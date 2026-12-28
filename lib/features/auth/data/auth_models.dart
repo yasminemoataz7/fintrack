@@ -1,5 +1,12 @@
 import '../../wallets/data/wallet_models.dart';
 //this whole file to convert from db to dart object wel 3ks fel auth
+//byakhod mn supabasse and convert it inot real dart obj
+
+
+//AppUser: who's signed in.
+// OnboardingAnswers: what they answered in the wizard.
+// Profile: their full profile from the database.
+
 /// The signed-in user, independent of Supabase types.
 class AppUser {
   const AppUser({required this.id, required this.email, this.fullName});
@@ -10,9 +17,9 @@ class AppUser {
 }
 
 /// Mirrors the `profiles` table.
-class Profile {
+class Profile {//asameha fel dart msh supabaase ashan ana bhwlo le dart obj
   const Profile({
-    required this.id,
+    required this.id,  //bs b intialize
     this.fullName,
     this.university,
     this.phone,
@@ -21,7 +28,7 @@ class Profile {
     this.currency = 'EGP',
     this.onboardingDone = false,
   });
-
+ //hena baa b assign
   final String id;
   final String? fullName;
   final String? university;
@@ -37,8 +44,9 @@ class Profile {
 
 
   //read row from profile table and turn it into profile
+  //aslun factory de btrun login we btrg3 obj
   factory Profile.fromJson(Map<String, dynamic> j) => Profile(
-        id: j['id'] as String,
+        id: j['id'] as String,   //j asm map tmam we baaden bahot column name we gnbo type
         fullName: j['full_name'] as String?,
         university: j['university'] as String?,
         phone: j['phone'] as String?,
@@ -49,7 +57,7 @@ class Profile {
       );
 
 
-  //turn the profile iinto a map to put in supabase
+  //turn the profile into a map to put in supabase
   Map<String, dynamic> toJson() => {
         'id': id,
         'full_name': fullName,
@@ -62,7 +70,7 @@ class Profile {
 
   //mofeda in editing profile to change on thing while other factors are saved
   Profile copyWith({
-    String? fullName,
+    String? fullName, //de al hagat al ana momken akon awza aghyrha
     String? university,
     double? monthlyAllowance,
     int? allowanceDay,
@@ -81,6 +89,8 @@ class Profile {
 }
 
 /// Everything the onboarding wizard collects.
+///
+/// ashan ama agy a pass answers aroh mslan ayla final answers= OnboardingAnswers{} we aroh b3ta answers 3ltol
 class OnboardingAnswers {
   const OnboardingAnswers({
     required this.university,
