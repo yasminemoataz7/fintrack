@@ -46,44 +46,44 @@ class NotificationDispatcher {
     return lookupAppLocalizations(supported ? Locale(l.languageCode) : const Locale('en'));
   }
 
-  /// Shows the budget alerts that are due and not shown before.
+  /// bb3t notifications ll budget alerts that are due and not shown before.
   Future<void> sendBudgetNotices(BudgetOverview overview, NotificationSettings settings) async {
-    if (!settings.budgetAlertsOn) return;
+    if (!settings.budgetAlertsOn) return;// el switchs ma2fola: o2af
     try {
-      final sent = await (_sentLoad ??= repository.loadSentAlerts());
-      final notices = budgetNoticesToSend(
-        alerts: overview.alerts,
-        settings: settings,
-        alreadySent: sent,
+      final sent = await (_sentLoad ??= repository.loadSentAlerts());// hat elly etba3at abl kda
+      final notices = budgetNoticesToSend(// es2al el planner file neb3at eh
+        alerts: overview.alerts,// ehh el budgets elly wasalet 80% aw 100%
+        settings: settings,// el switches bta3et el user (maftoo7 wla 2afel)
+        alreadySent: sent,// el tanbehat de etb3tet abl kda
       );
-      if (notices.isEmpty) return;
+      if (notices.isEmpty) return;// mfesh haga: o2af
       // Marked before the awaits below, so a second call can't repeat them.
-      sent.addAll(notices.map((n) => n.key));
+      sent.addAll(notices.map((n) => n.key));// 3lm 3lehom ashan maytkrarosh
 
       final t = _t;
       final tag = locale().toLanguageTag();
       String egp(num v) => formatEgp(v, locale: tag);
-      for (final n in notices) {
+      for (final n in notices) {// lef 3ala kol tanbeh
         final p = n.progress;
-        final name = p.budget.isOverall
+        final name = p.budget.isOverall// esm el budget
             ? t.overallBudget
             : switch (overview.categoriesById[p.budget.categoryId]) {
                 final category? => categoryLabel(t, category),
                 null => t.deletedCategory,
               };
-        final exceeded = n.level == BudgetAlertLevel.exceeded;
-        await service.show(
-          id: budgetNoticeId(n.key),
-          channel: NotificationChannel.budgetAlerts,
-          title: exceeded
+        final exceeded = n.level == BudgetAlertLevel.exceeded;//bshof lw 3adet 100%?
+        await service.show(// eb3ato delwa2ty
+          id: budgetNoticeId(n.key), // rakam el notification |n.key= bywsf el notify
+          channel: NotificationChannel.budgetAlerts,// no3 el notification |channel=android settings
+          title: exceeded// el 3enwan 7asab el no3
               ? t.notifBudgetExceededTitle(name)
               : t.notifBudgetWarningTitle(name, (p.ratio * 100).floor()),
-          body: exceeded
+          body: exceeded// 3adet be kam, aw fadel kam
               ? t.notifBudgetExceededBody(egp(-p.remaining))
               : t.notifBudgetWarningBody(egp(p.remaining)),
         );
       }
-      await repository.saveSentAlerts(sent);
+      await repository.saveSentAlerts(sent);// e7faz elly etba3at
     } catch (e) {
       debugPrint('Budget notification failed: $e');
     }

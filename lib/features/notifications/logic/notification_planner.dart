@@ -68,17 +68,22 @@ int budgetNoticeId(String key) => _budgetIdBase + (key.hashCode & 0x3fffffff) % 
 ///    switch is on, the student still hears about it as a warning, so a
 ///    big expense that jumps straight past 100% isn't silent;
 ///  - anything in [alreadySent] is skipped.
-List<BudgetNotice> budgetNoticesToSend({
-  required Iterable<BudgetProgress> alerts,
-  required NotificationSettings settings,
-  required Set<String> alreadySent,
+/// 
+List<BudgetNotice> budgetNoticesToSend({ // bterga3 list el tanbehat
+  required Iterable<BudgetProgress> alerts,//el budgets ely 3adet 80% aw 100%
+  required NotificationSettings settings,//el switches bta3et el user
+  required Set<String> alreadySent,// elly etba3at abl kda
 }) {
-  final out = <BudgetNotice>[];
-  for (final p in alerts) {
-    var level = p.status == BudgetStatus.exceeded ? BudgetAlertLevel.exceeded : BudgetAlertLevel.warning;
+  final out = <BudgetNotice>[];// list fadya
+  for (final p in alerts) { // lef 3ala kol budget
+    var level = p.status == BudgetStatus.exceeded //bs2al el budget bshofha 3dd wla lsa
+    ? BudgetAlertLevel.exceeded // 3adet 100% 
+    : BudgetAlertLevel.warning;// wasalet 80%
+    //lw el budget 3dd el 100% bs el switch m2fol ab3tloh warnig
     if (level == BudgetAlertLevel.exceeded && !settings.budgetAlert100) {
       level = BudgetAlertLevel.warning;
     }
+    //lw el two switchs m2folyn mesh htb3t haga
     final allowed =
         level == BudgetAlertLevel.exceeded ? settings.budgetAlert100 : settings.budgetAlert80;
     if (!allowed) continue;
@@ -161,32 +166,33 @@ bool isBill(RecurringRule r) =>
 /// The bill reminders to schedule, soonest first: one for every due date of
 /// every bill within [billReminderHorizon] of [now], at most [max].
 ///
-/// Each reminder comes the day before at [billReminderHour]. If that moment
-/// has already passed but the due day's [billReminderHour] hasn't, it comes on
-/// the due day instead. Due dates already in the past (a bill M2 couldn't pay
-/// yet) get no reminder.
+///It plans a reminder for every bill in the next 60 days, 
+///the day before at 9 AM, and keeps the soonest 30
 List<BillReminder> billReminderTimes({
-  required DateTime now,
-  required Iterable<RecurringRule> rules,
+  required DateTime now,// el naharda
+  required Iterable<RecurringRule> rules,// el fwater el motakarera 
   int max = billRemindersMax,
 }) {
-  final until = now.add(billReminderHorizon);
-  final out = <BillReminder>[];
-  for (final rule in rules.where(isBill)) {
+  final until = now.add(billReminderHorizon);// le7ad ba3d 60 yom
+  final out = <BillReminder>[];// list fadya
+  for (final rule in rules.where(isBill)) {// lef 3al fawateer bs
     // M2 keeps no "day of month" column; this rule's next date is the best guess.
-    final anchor = anchorDay(rule, const []);
-    var due = rule.nextRunAt;
-    while (!due.isAfter(until)) {
+    final anchor = anchorDay(rule, const []);// yom el shahr bta3 el fatoora
+    var due = rule.nextRunAt;// awel ma3ad gay
+    while (!due.isAfter(until)) { // tool ma el ma3ad gowa el 60 yom
+      // ablaha beyom 9 el sob7
       final dayBefore = DateTime(due.year, due.month, due.day - 1, billReminderHour);
+      // nafs el yom 9 el sob7
       final onDay = DateTime(due.year, due.month, due.day, billReminderHour);
+      // e5tar el ma3ad elly lsa magash
       final at = dayBefore.isAfter(now) ? dayBefore : (onDay.isAfter(now) ? onDay : null);
       if (at != null) out.add(BillReminder(rule: rule, dueDate: due, at: at));
-      due = nextOccurrence(due, rule.frequency, anchor);
+      due = nextOccurrence(due, rule.frequency, anchor);// el ma3ad elly ba3do
     }
   }
-  out.sort((a, b) {
+  out.sort((a, b) {// el a2rab el awel
     final byTime = a.at.compareTo(b.at);
     return byTime != 0 ? byTime : a.rule.id.compareTo(b.rule.id);
   });
-  return out.length > max ? out.sublist(0, max) : out;
+  return out.length > max ? out.sublist(0, max) : out;// awel 30 bs
 }

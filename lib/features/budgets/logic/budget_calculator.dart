@@ -1,5 +1,4 @@
-// Budget rules as plain functions (no Flutter, no Riverpod) so they are easy
-// to unit-test.
+// All the budget and safe-to-spend maths
 import 'dart:math';
 
 import '../../auth/logic/allowance_dates.dart';
@@ -19,9 +18,10 @@ const budgetExceededRatio = 1.0;
 
 enum BudgetStatus { ok, warning, exceeded }
 
+//bhdd halet el mznya
 BudgetStatus statusFor(double ratio) {
-  if (ratio >= budgetExceededRatio) return BudgetStatus.exceeded;
-  if (ratio >= budgetWarningRatio) return BudgetStatus.warning;
+  if (ratio >= budgetExceededRatio) return BudgetStatus.exceeded;//lw 3dt 100% olo enha 3dt
+  if (ratio >= budgetWarningRatio) return BudgetStatus.warning;//lw 3dt 80% 3mlo warning
   return BudgetStatus.ok;
 }
 
@@ -44,34 +44,33 @@ class BudgetProgress {
   BudgetStatus get status => statusFor(ratio);
 }
 
-/// Sum of expense amounts, rounded to piastres to avoid 0.1 + 0.2 issues.
-/// Balance corrections and opening balances ([AppTransaction.isAdjustment])
-/// are not spending, so they are skipped.
+/// hna bgm3 el msaryf ely 3mlha user mn el transactions we btrg3 el ba2y
+/// Adds up real expenses only (no income, no balance corrections)
 double sumExpenses(Iterable<AppTransaction> txns) => _cents(
     txns.where((t) => t.type == EntryType.expense && !t.isAdjustment).fold(0.0, (s, t) => s + t.amount));
 
-double _cents(double v) => (v * 100).roundToDouble() / 100;
+double _cents(double v) => (v * 100).roundToDouble() / 100;//btshyl el ksor el kter 
 
-/// Spending against [budget] in its month: one category, or every expense
-/// for the overall budget.
+/// hna bshof el user srf kam mn el budget ely 3mlha 
+/// we btrg3 el progress bta3 el budget da
 BudgetProgress progressFor(Budget budget, Iterable<AppTransaction> txns, {double extra = 0}) {
   final start = monthOf(budget.month);
   final end = DateTime(start.year, start.month + 1);
   final relevant = txns.where((t) =>
-      !t.occurredAt.isBefore(start) &&
+      !t.occurredAt.isBefore(start) && //lazm el msaryf ykon mn el awl el shhr
       t.occurredAt.isBefore(end) &&
-      (budget.isOverall || t.categoryId == budget.categoryId));
+      (budget.isOverall || t.categoryId == budget.categoryId));//btshof el expenses de mn anhy budget
+  //brg3 el ba2y ely 3mlha user mn el budget da 
   return BudgetProgress(budget: budget, spent: sumExpenses(relevant), extra: extra);
 }
 
-/// Budgets at 80% or more, most at-risk first. Feeds the on-screen banner
-/// now and the 80% / 100% notifications later.
+// Returns budgets that need a warning (80%+), highest first
 List<BudgetProgress> alertsFor(Iterable<BudgetProgress> all) =>
-    all.where((p) => p.status != BudgetStatus.ok).toList()
-      ..sort((a, b) => b.ratio.compareTo(a.ratio));
+  //khly el budgets ely m3dya 80% or more
+    all.where((p) => p.status != BudgetStatus.ok).toList()//htohom fe list
+      ..sort((a, b) => b.ratio.compareTo(a.ratio));//rtbhom mn el akbr lel asghar 
 
-/// The default income category the allowance is logged under (seeded in
-/// schema.sql as 'Allowance'). Income in any other category is "extra".
+// Checks if this category is the allowance, so other income counts as extra
 bool isAllowanceCategory(Category c) =>
     c.isDefault && c.type == EntryType.income && c.name == 'Allowance';
 
@@ -95,20 +94,17 @@ class ExtraIncome {
       !isPending && allocation!.use == IncomeUse.category ? allocation!.categoryId : null;
 }
 
-/// Income transactions in [from]..[to] that aren't the allowance, joined with
-/// their decision. Undecided first, then newest first. Balance corrections
-/// and opening balances ([AppTransaction.isAdjustment]) are not income, so
-/// they are skipped.
+// btdwr extra income (not the allowance), undecided first then newest
 List<ExtraIncome> extraIncomeIn(
   Iterable<AppTransaction> txns, {
   required DateTime from,
   required DateTime to,
-  required Set<String> allowanceCategoryIds,
-  required Iterable<IncomeAllocation> allocations,
+  required Set<String> allowanceCategoryIds,//ashan lw el category da allowance, msh htb2a extra income
+  required Iterable<IncomeAllocation> allocations,//yshof hwa ayz y3ml ehh blextra money da
 }) {
-  final byTxn = {for (final a in allocations) a.transactionId: a};
+  final byTxn = {for (final a in allocations) a.transactionId: a};//yshof each decision to it's transaction
   final list = [
-    for (final t in txns)
+    for (final t in txns)//b3mll for loop 3la kol el transactions ashan ashof its income or no
       if (t.type == EntryType.income &&
           !t.isAdjustment &&
           !allowanceCategoryIds.contains(t.categoryId) &&
@@ -123,12 +119,12 @@ List<ExtraIncome> extraIncomeIn(
     });
 }
 
-/// Extra income put toward each category budget, by category id.
-Map<String, double> extraByCategory(Iterable<ExtraIncome> extra) {
+///Totals the extra income and asks where to put into each category
+Map<String, double> extraByCategory(Iterable<ExtraIncome> extra) {//map ashan ayz mgmo3 kol category lw 
   final out = <String, double>{};
-  for (final e in extra) {
+  for (final e in extra) {//blf ala extra income we ashof el category bt3toh
     final c = e.categoryId;
-    if (c != null) out[c] = _cents((out[c] ?? 0) + e.amount);
+    if (c != null) out[c] = _cents((out[c] ?? 0) + e.amount);//If it has a category, add the amount to that category's total
   }
   return out;
 }
@@ -198,17 +194,16 @@ DateTime allowancePeriodStart(DateTime now, int allowanceDay) {
   return DateTime(prev.year, prev.month, prev.day);
 }
 
-/// What active recurring expenses will still cost before [nextAllowance]:
-/// every date not paid yet, missed ones included, up to but not including the
-/// allowance day (the new allowance pays for that one).
+/// bt7sb el fwater ely lsa hatetdf3 2bl el masroof el gay
 double upcomingBillsTotal(Iterable<RecurringRule> rules, {required DateTime nextAllowance}) {
   final end = DateTime(nextAllowance.year, nextAllowance.month, nextAllowance.day);
   var total = 0.0;
-  for (final r in rules) {
+  // bnlef 3la kol el fwater el mtkrra
+  for (final r in rules) {//rules: el hagat ely mtkrrh / r: el haga ely bdwr aleha
     if (!r.isActive || r.type != EntryType.expense) continue;
-    final anchor = anchorDay(r, const []);
+    final anchor = anchorDay(r, const []);//bhdd yom el shar ely bill gya fe
     for (var date = r.nextRunAt; date.isBefore(end); date = nextOccurrence(date, r.frequency, anchor)) {
-      total += r.amount;
+      total += r.amount;//bnlef 3la mwa3ed el fatora l7ad el masroof el gay
     }
   }
   return _cents(total);
@@ -218,10 +213,7 @@ double upcomingBillsTotal(Iterable<RecurringRule> rules, {required DateTime next
 ///             − (spent − spending covered by income put toward a budget)
 /// perDay    = max(available − upcoming bills, 0) / days left
 ///
-/// "Covered": income put toward category C pays for spending in C this
-/// period, up to its amount: min(spent in C, income put toward C).
-/// Undecided extra income is not counted (cautious until the student says).
-/// Null when the allowance or allowance day is unknown.
+///h2dr asrf kam fe el yom lhd ma el msroof el gay yegi
 SafeToSpend? safeToSpend({
   required double? monthlyAllowance,
   required int? allowanceDay,
@@ -230,31 +222,34 @@ SafeToSpend? safeToSpend({
   Iterable<ExtraIncome> extraIncome = const [],
   Iterable<RecurringRule> recurringRules = const [],
 }) {
-  if (monthlyAllowance == null || allowanceDay == null) return null;
-  final periodStart = allowancePeriodStart(now, allowanceDay);
-  final next = nextAllowanceDate(now, allowanceDay);
-  bool inPeriod(DateTime d) => !d.isBefore(periodStart) && !d.isAfter(now);
+  if (monthlyAllowance == null || allowanceDay == null) return null;// lw mfesh masroof, mnhsbsh
+  final periodStart = allowancePeriodStart(now, allowanceDay);//hyakohd msrof amta
+  final next = nextAllowanceDate(now, allowanceDay);//we el masroof el gay amta
+  bool inPeriod(DateTime d) => !d.isBefore(periodStart) && !d.isAfter(now);//bn7dd elftra men akher masrof
 
-  final periodTxns = txns.where((t) => inPeriod(t.occurredAt)).toList();
-  final spent = sumExpenses(periodTxns);
+  // bn7seb sraft kam mn akher masroof
+  final periodTxns = txns.where((t) => inPeriod(t.occurredAt)).toList();//byht msryf el ftra de fe list
+  final spent = sumExpenses(periodTxns);//bygm3 el msryf ely khdha mn el list
 
-  final extra = extraIncome.where((e) => inPeriod(e.transaction.occurredAt)).toList();
+  final extra = extraIncome.where((e) => inPeriod(e.transaction.occurredAt)).toList();//hat elzyada bt3t elftra de 
   final counted = _cents(
-      extra.where((e) => e.countsTowardSafeToSpend).fold(0.0, (s, e) => s + e.amount));
-  final pending = _cents(extra.where((e) => e.isPending).fold(0.0, (s, e) => s + e.amount));
+      extra.where((e) => e.countsTowardSafeToSpend).fold(0.0, (s, e) => s + e.amount));//el zyada ely ttsrf m3 elmasrof
+  final pending = _cents(extra.where((e) => e.isPending).fold(0.0, (s, e) => s + e.amount));//el zyada ely lsa mkrrtsh feha
 
-  var covered = 0.0;
-  extraByCategory(extra).forEach((category, income) {
-    final spentInCategory = sumExpenses(periodTxns.where((t) => t.categoryId == category));
-    covered += min(spentInCategory, income);
+//bshof el msaryf elt df3tha blflos el zyada ashan mytkhsmsh mn msrofy
+  var covered = 0.0; //start from 0
+  extraByCategory(extra).forEach((category, income) {//lf ala kol elcategories ely user ht feha flos zyda
+    final spentInCategory = sumExpenses(periodTxns.where((t) => t.categoryId == category));//bshof srft kam fe el category de
+    covered += min(spentInCategory, income);//bnzawed el as8ar ben el masrof w el zyada 3ala el magmo3
   });
   covered = _cents(covered);
 
+//bshof el flos we el ayam el b2ya we brg3 el safe to spend object
   final available = _cents(monthlyAllowance + counted - spent + covered);
   final daysLeft = max(1, daysUntil(now, next));
   final bills = upcomingBillsTotal(recurringRules, nextAllowance: next);
   return SafeToSpend(
-    perDay: _cents(max(available - bills, 0) / daysLeft),
+    perDay: _cents(max(available - bills, 0) / daysLeft),// tsraf kam fel youm
     available: available,
     spent: spent,
     daysLeft: daysLeft,
@@ -316,6 +311,8 @@ class BudgetOverview {
   bool get canAddMore => canAddOverall || availableCategories.isNotEmpty;
 }
 
+// bngm3 el data w nnady 3ala el logic 3ashan ngahez shashet el budgets
+// el provider howa elly byndah 3aleha
 BudgetOverview buildOverview({
   required DateTime month,
   required DateTime now,

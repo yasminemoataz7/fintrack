@@ -1,3 +1,4 @@
+// shakl el app kolo: alwan, font, zarayer
 import 'package:flutter/material.dart';
 
 /// Brand colours.
@@ -36,12 +37,12 @@ class AppTheme {
       _build(brightness, fontFallback: fontFamilyFallback);
 
   static ThemeData _build(Brightness brightness, {List<String>? fontFallback}) {
-    final isDark = brightness == Brightness.dark;
-    final ink = isDark ? Colors.white : AppColors.ink;
-    final background = isDark ? AppColors.darkBg : Colors.white;
-    final field = isDark ? AppColors.darkSurface : Colors.white;
-    final border = isDark ? AppColors.darkBorder : AppColors.border;
-    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
+    final isDark = brightness == Brightness.dark;// dark mode?
+    final ink = isDark ? Colors.white : AppColors.ink;// lon el kalam
+    final background = isDark ? AppColors.darkBg : Colors.white;// lon el khalfeya
+    final field = isDark ? AppColors.darkSurface : Colors.white;// lon el khanat
+    final border = isDark ? AppColors.darkBorder : AppColors.border;// lon el brawez
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));// zawaya medawara
 
     final scheme = ColorScheme.fromSeed(
       seedColor: AppColors.mint,
@@ -77,7 +78,7 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: true,
       ),
-      inputDecorationTheme: InputDecorationTheme(
+      inputDecorationTheme: InputDecorationTheme(// khanat el ketaba
         filled: true,
         fillColor: field,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 16),
