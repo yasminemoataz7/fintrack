@@ -71,13 +71,13 @@ final budgetOverviewProvider =
 
   // Safe-to-spend counts spending since the last allowance, which may have
   // started in the previous calendar month.
-  // lw akher masroof kan el shahr elly fat, hat 3amaleyato
-  AsyncValue<List<AppTransaction>> earlierTxns = const AsyncData([]);
-  final day = profile.valueOrNull?.allowanceDay;
-  if (monthOf(now) == month && day != null) {
-    final start = monthOf(previousAllowanceDate(now, day));
+  // lw akher masroof kan el shahr ely fat, hat transaction
+  AsyncValue<List<AppTransaction>> earlierTxns = const AsyncData([]);// ebda2 b list fadya
+  final day = profile.valueOrNull?.allowanceDay;// yom el masroof
+  if (monthOf(now) == month && day != null) {// bngeeb masareef el shahr elly fat lw lsa ma7soba 3al masroof el 7aly
+    final start = monthOf(previousAllowanceDate(now, day));// akher masroof kan fe anhy shahr
     if (start != month) earlierTxns = ref.watch(monthTransactionsProvider(start));
-  }
+  }// shahr tany: hat 3amaleyato
 
   final sources = <AsyncValue<Object?>>[
     budgets,
