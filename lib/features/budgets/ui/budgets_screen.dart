@@ -16,13 +16,14 @@ import 'budget_widgets.dart';
 import 'income_decision_sheet.dart';
 
 /// btwryny safe-to-spend, overall budget and category budgets for
-/// one month, with 80% / 100% warnings. we mbt3mlsh ay math aw logic 
-/// hya bts2l el logic layer for data 
+/// one month, with 80% / 100% warnings. 
+/// we mbt3mlsh ay math aw logic hya bts2l 
+/// el logic layer for data 
 ///
 /// The selected month is ephemeral UI state: only this screen uses it, so it
 /// lives here with setState instead of in a global provider (Lecture 6).
 /// we hna mstkhdmyn statefull hna el data bttghyr 3ady
-class BudgetsScreen extends ConsumerStatefulWidget {
+class BudgetsScreen extends ConsumerStatefulWidget { // ashan hdkhl haga b2ydy
   const BudgetsScreen({super.key});
 
   @override
@@ -36,7 +37,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
   @override
   void initState() {
     super.initState();
-    _month = monthOf(ref.read(budgetClockProvider)()); //data for today
+    _month = monthOf(ref.read(budgetClockProvider)()); //ref.read ashan ycall methodes ely m3rofa gwa el notifier ygyb data for today
   }
 
  // btghyr el tarekh lma el user y3ml click 3la arrow left/right
