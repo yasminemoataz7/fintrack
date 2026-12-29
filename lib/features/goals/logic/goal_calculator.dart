@@ -1,26 +1,25 @@
-// Savings-goal rules as plain functions (no Flutter, no Riverpod) so they are
-// easy to unit-test.
+// the saving goal and math
 import 'dart:math';
-
 import '../data/goal_models.dart';
 
-/// Average month length, used to turn days into months.
+/// motwst ayam el shhor
 const daysPerMonth = 30.4375;
 
 enum GoalStatus {
-  /// Saved the full target.
+  // hwesht el mblgh kolo
   achieved,
 
-  /// Saved at least what a steady saving schedule needs by today.
+  // mashy mazbot 7sb el gadwal.
   onTrack,
 
-  /// Saved less than that schedule needs by today (or the deadline passed).
+  // mt2khar aw el deadline 3ada
   behind,
 
-  /// No deadline, so there is no schedule to compare with.
+  // mafish ma3ad, fa mafish gadwal
   noDeadline,
 }
 
+//ashan akhly el arkam 2 decimal
 double _cents(double v) => (v * 100).roundToDouble() / 100;
 
 /// A goal plus how much has been saved and what it takes to finish on time.
@@ -29,7 +28,7 @@ class GoalProgress {
     required this.goal,
     required this.saved,
     required this.status,
-    this.expectedByNow,
+    this.expectedByNow, 
     this.requiredPerMonth,
     this.isOverdue = false,
   });
@@ -38,25 +37,14 @@ class GoalProgress {
   final double saved;
   final GoalStatus status;
 
-  /// What a steady schedule from the goal's start date to its deadline would
-  /// have saved by today. Null without a deadline.
-  final double? expectedByNow;
-
-  /// What to save per month to reach the target by the deadline. Null when the
-  /// goal has no deadline or is already reached.
-  final double? requiredPerMonth;
-
-  /// The deadline has passed and the goal isn't reached.
+  final double? expectedByNow; // hwsht kam lhd el nhrda
+  final double? requiredPerMonth;//mhtag ahwsh kam le akher el shr
   final bool isOverdue;
 
   double get target => goal.targetAmount;
   double get ratio => target <= 0 ? 0 : saved / target;
-
-  /// Still to save (never negative).
-  double get remaining => _cents(max(target - saved, 0));
-
-  /// How far below the schedule the goal is (0 when on track).
-  double get shortfall => _cents(max((expectedByNow ?? 0) - saved, 0));
+  double get remaining => _cents(max(target - saved, 0));//max ashan el rkm mytl3sh negative
+  double get shortfall => _cents(max((expectedByNow ?? 0) - saved, 0)); //met2akhar be kam
 }
 
 /// saved     = sum of this goal's contributions
@@ -66,29 +54,33 @@ class GoalProgress {
 ///             onTrack if saved ≥ expected; otherwise behind
 /// perMonth  = remaining / max(1, days to deadline / 30.4375)
 GoalProgress progressForGoal(Goal goal, Iterable<GoalContribution> contributions, DateTime now) {
+  //bshof el felos de l2nhy goal we a2hsb kol goal le wahdo
   final saved = _cents(
+    //where ashan afilter
     contributions.where((c) => c.goalId == goal.id).fold(0.0, (sum, c) => sum + c.amount),
   );
-  final target = goal.targetAmount;
-
-  if (saved >= target) {
+  final target = goal.targetAmount; //bshof el hdf kam 
+  if (saved >= target) {//lw hwsht akter mn el goal
+    //hykon achieved we khlas
     return GoalProgress(goal: goal, saved: saved, status: GoalStatus.achieved);
   }
-  final deadline = goal.deadline;
-  if (deadline == null) {
+  final deadline = goal.deadline;// akher ma3ad lel goal
+  if (deadline == null) {// lw mafish ma3ad
+  // mesh han7seb gadwal
     return GoalProgress(goal: goal, saved: saved, status: GoalStatus.noDeadline);
   }
 
+  // bngeeb el tawareekh: el naharda, el deadline, w bedayet el goal
   final today = dateOnly(now);
   final due = dateOnly(deadline);
   // A goal with no known start (or one "from the future") starts today.
   var start = goal.createdAt == null ? today : dateOnly(goal.createdAt!);
   if (start.isAfter(today)) start = today;
 
-  final totalDays = due.difference(start).inDays;
-  final elapsedDays = today.difference(start).inDays;
-  final fraction = (!today.isBefore(due) || totalDays <= 0) ? 1.0 : elapsedDays / totalDays;
-  final expected = _cents(target * fraction.clamp(0.0, 1.0));
+  final totalDays = due.difference(start).inDays;// modet el goal kolaha
+  final elapsedDays = today.difference(start).inDays;// 3ada kam yom
+  final fraction = (!today.isBefore(due) || totalDays <= 0) ? 1.0 : elapsedDays / totalDays;//bshof 3da kam
+  final expected = _cents(target * fraction.clamp(0.0, 1.0));// el madrod akon hwsht kam
 
   final daysLeft = max(due.difference(today).inDays, 0);
   final remaining = target - saved;
@@ -114,25 +106,25 @@ class GoalsOverview {
 
 /// Order: behind, on track (nearest deadline first), no deadline, reached.
 GoalsOverview buildGoalsOverview({
-  required List<Goal> goals,
-  required List<GoalContribution> contributions,
-  required DateTime now,
+  required List<Goal> goals,// kol el ahdaf
+  required List<GoalContribution> contributions,// kol el ahdaf
+  required DateTime now,// date el naharda
 }) {
   const order = {
-    GoalStatus.behind: 0,
-    GoalStatus.onTrack: 1,
-    GoalStatus.noDeadline: 2,
-    GoalStatus.achieved: 3,
+    GoalStatus.behind: 0,// tarekh el naharda
+    GoalStatus.onTrack: 1,// mashy mazbout
+    GoalStatus.noDeadline: 2,// men gheir ma3ad
+    GoalStatus.achieved: 3,// khelles: fel akher
   };
-  final list = [for (final g in goals) progressForGoal(g, contributions, now)]
-    ..sort((a, b) {
-      final byStatus = order[a.status]!.compareTo(order[b.status]!);
+  final list = [for (final g in goals) progressForGoal(g, contributions, now)]//e7seb kol goal
+    ..sort((a, b) {// ratabhom, etnen etnen
+      final byStatus = order[a.status]!.compareTo(order[b.status]!);//ehh status el awel
       if (byStatus != 0) return byStatus;
-      final da = a.goal.deadline, db = b.goal.deadline;
-      if (da != null && db != null && da != db) return da.compareTo(db);
+      final da = a.goal.deadline, db = b.goal.deadline;// ma3ad kol wahed
+      if (da != null && db != null && da != db) return da.compareTo(db);// el a2rab el awel
       return a.goal.name.toLowerCase().compareTo(b.goal.name.toLowerCase());
     });
-  return GoalsOverview(goals: list);
+  return GoalsOverview(goals: list);// el list gahza lel screen
 }
 
 /// One goal in detail: the same [GoalProgress] the list shows, plus the

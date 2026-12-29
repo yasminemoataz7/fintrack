@@ -1,5 +1,5 @@
+//connects screens to data
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-
 import '../../../core/providers.dart';
 import '../../../core/sync/sync_providers.dart';
 import '../../auth/logic/auth_providers.dart';
@@ -22,39 +22,40 @@ import '../data/mock_budget_repository.dart';
 import '../data/mock_income_allocation_repository.dart';
 import 'budget_calculator.dart';
 
-/// Mock in mock mode / tests; otherwise offline-first, synced to Supabase.
-final budgetRepositoryProvider = Provider<BudgetRepository>((ref) {
-  if (ref.watch(useMocksProvider)) return MockBudgetRepository();
+/// bn5tar el data ely el budget hyshtghl byha: real wla fake
+/// ala hsb el USE_MOCKS= true wla false
+final budgetRepositoryProvider = Provider<BudgetRepository>((ref) {//ref:el tools ely provider hy2ra beha providers eltnya 
+  if (ref.watch(useMocksProvider)) return MockBudgetRepository();//lw mock mode, raga3 el data el fake /useMocksProvider elvalue bt3toh T/F
   return LocalBudgetRepository(ref.watch(syncedTableProvider('budgets')));
+  //lw mesh mock, raga3 el data el real (3al mobile w bt-sync m3 Supabase)
 });
 
-/// What the student did with extra income. Same mock / offline-first split.
+// nfs ely fo2 bs le extra income: fake wala real
 final incomeAllocationRepositoryProvider = Provider<IncomeAllocationRepository>((ref) {
   if (ref.watch(useMocksProvider)) return MockIncomeAllocationRepository();
   return LocalIncomeAllocationRepository(ref.watch(syncedTableProvider('income_allocations')));
 });
 
-final incomeAllocationsProvider = StreamProvider<List<IncomeAllocation>>(
-  (ref) => ref.watch(incomeAllocationRepositoryProvider).watchAllocations(),
+// bygeb kol qrarat el extra income w by-update lw7do
+final incomeAllocationsProvider = StreamProvider<List<IncomeAllocation>>( //data btupdate lwhdha we el screen bttghyr /stream for async data
+  (ref) => ref.watch(incomeAllocationRepositoryProvider).watchAllocations(),//bngeb qrarat elextra income mn el repo, w nupdate lw et8ayaret
 );
 
-/// "Now". Tests override it to pin today's date.
+/// It gives the app the current date and time. 
+/// We put it in a provider so tests can set a fixed date..
 final budgetClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-/// Budgets of one month: ref.watch(budgetsProvider(DateTime(2026, 12)))
-final budgetsProvider = StreamProvider.family<List<Budget>, DateTime>(
+///btgbly all budgets bta3t shr mo3yn we lw fe updates bttghyr ala tol
+final budgetsProvider = StreamProvider.family<List<Budget>, DateTime>(//family:btkhly el provider ykhod input
   (ref, month) => ref.watch(budgetRepositoryProvider).watchBudgets(monthOf(month)),
 );
 
-/// One budget by id; null once deleted.
+/// btrg3 one budget by its id, or null if it was deleted.
 final budgetProvider = StreamProvider.family<Budget?, String>(
-  (ref, id) => ref.watch(budgetRepositoryProvider).watchBudget(id),
+  (ref, id) => ref.watch(budgetRepositoryProvider).watchBudget(id),//btgyb el budget
 );
 
-/// Everything the Budgets screen needs for [month], combined from budgets
-/// (M3), extra-income decisions (M3), transactions and recurring rules (M2),
-/// categories and the profile (M1).
-/// Loading if any source is still loading; error if any source failed.
+/// Everything the Budgets screen needs for spcefic [month], combined from budgets
 final budgetOverviewProvider =
     Provider.family<AsyncValue<BudgetOverview>, DateTime>((ref, month) {
   final now = ref.watch(budgetClockProvider)();
@@ -70,6 +71,7 @@ final budgetOverviewProvider =
 
   // Safe-to-spend counts spending since the last allowance, which may have
   // started in the previous calendar month.
+  // lw akher masroof kan el shahr elly fat, hat 3amaleyato
   AsyncValue<List<AppTransaction>> earlierTxns = const AsyncData([]);
   final day = profile.valueOrNull?.allowanceDay;
   if (monthOf(now) == month && day != null) {
@@ -87,11 +89,13 @@ final budgetOverviewProvider =
     earlierTxns,
     rules,
   ];
+  // lw fe error aw data lsa bt7ammel
   for (final s in sources) {
     if (s.hasError) return AsyncError(s.error!, s.stackTrace ?? StackTrace.current);
   }
   if (sources.any((s) => !s.hasValue)) return const AsyncLoading();
 
+  // kol el data gahza, ne7seb w nraga3 el natiga
   return AsyncData(buildOverview(
     month: month,
     now: now,
@@ -107,58 +111,61 @@ final budgetOverviewProvider =
   ));
 });
 
-/// The detail screen for one budget: its month's overview plus the
-/// transactions behind it. Data(null) = the budget no longer exists.
+/// It gets one budget and its transactions, and prepares the budget detail screen.
 final budgetDetailProvider = Provider.family<AsyncValue<BudgetDetail?>, String>((ref, id) {
-  final budget = ref.watch(budgetProvider(id));
-  if (budget.hasError) return AsyncError(budget.error!, budget.stackTrace ?? StackTrace.current);
-  if (!budget.hasValue) return const AsyncLoading();
-  final b = budget.requireValue;
-  if (b == null) return const AsyncData(null);
+  final budget = ref.watch(budgetProvider(id));//bgyb el page bl id
+  if (budget.hasError) return AsyncError(budget.error!, budget.stackTrace ?? StackTrace.current);//lw hsl error w2f
+  if (!budget.hasValue) return const AsyncLoading();//we lw lsa mfesh data wslt 23ml loading
+  final b = budget.requireValue;//lw el data wslt bhtha fe b
+  if (b == null) return const AsyncData(null);//lw mfesh budget bl id da rg3 null
 
   // Same sources as the overview, so both screens always agree.
-  final overview = ref.watch(budgetOverviewProvider(b.month));
-  final txns = ref.watch(monthTransactionsProvider(b.month));
-  if (overview.hasError) return AsyncError(overview.error!, overview.stackTrace ?? StackTrace.current);
+  final overview = ref.watch(budgetOverviewProvider(b.month));//hat arkam shahr el budget
+  final txns = ref.watch(monthTransactionsProvider(b.month));// hat kol 3amaleyat el shahr
+  if (overview.hasError) return AsyncError(overview.error!, overview.stackTrace ?? StackTrace.current);// raga3 el error /stacktrace bt2ol error mkano fen
   if (!overview.hasValue || !txns.hasValue) return const AsyncLoading();
 
-  return AsyncData(buildBudgetDetail(
-    overview: overview.requireValue,
+  return AsyncData(buildBudgetDetail(//bthsb srft kam we fadl kam
+    overview: overview.requireValue,//btgy el data
     budget: b,
     monthTxns: txns.requireValue,
-    now: ref.watch(budgetClockProvider)(),
+    now: ref.watch(budgetClockProvider)(),//btshof el sa3a kam ashan tdyny time
   ));
 });
 
-/// What to forecast: a month, optionally one category, optionally a limit to
-/// compare with (EGP). A record, so equal requests share one provider.
+///Forecast =by2oly lw fdlt asrf blmo3dl da hwsl kam le akher el shar
+///akono bydyny alert lmsryfy
+/// el m3lomat ely m7tagenha ashan n3mel forecast
+/// typedef ashn byshyl kza data fe qyma whda
 typedef BudgetForecastRequest = ({DateTime month, String? categoryId, double? limit});
 
-/// How [request]'s month is expected to end, from M5's
-/// SpendingForecast.forMonth() (no formula of our own). Uses the same
-/// transaction stream as Reports and M3's clock, so tests can pin "today".
-final budgetForecastProvider = Provider.autoDispose
+
+/// "It takes a month, category and limit, gets the transactions, 
+/// and uses M5's forecast to predict month-end spending."
+final budgetForecastProvider = Provider.autoDispose //provider bytms7 lw mafish 7d byst5dmo
     .family<AsyncValue<SpendingForecastResult>, BudgetForecastRequest>((ref, request) {
-  final now = ref.watch(budgetClockProvider)();
-  return ref.watch(reportTransactionsProvider).whenData(
+  final now = ref.watch(budgetClockProvider)();//yshof date of today ashan 23rf 3da kam yom mn el shr
+  return ref.watch(reportTransactionsProvider).whenData(//hat el trans, w lw waslet kamel
         (transactions) => SpendingForecast.forMonth(
-          month: request.month,
-          transactions: transactions,
-          asOf: now,
+          month: request.month,// anhy shahr
+          transactions: transactions,// el trans ely han7sb mnha
+          asOf: now,// 27seb l7ad el naharda
           budgetLimit: request.limit,
-          categoryId: request.categoryId,
+          categoryId: request.categoryId, // category mo3yn (momken null = el kol)
         ),
       );
 });
 
-/// Reloads the screen's data after an error. The profile is not reloaded on
-/// purpose: that would send the router back to the splash screen.
-void retryBudgetOverview(WidgetRef ref) {
-  ref.invalidate(budgetsProvider);
+/// Reloads the screen's data after an error. 
+/// When there is an error and the user taps retry, it reloads the screen's data. 
+/// The profile is not reloaded, to avoid going back to the splash screen."
+/// invalidate= m3nha hat el data tany 
+void retryBudgetOverview(WidgetRef ref) {//WidgetRef ref: tool ely el screen btklm beha el provider
+  ref.invalidate(budgetsProvider);//all budget | take id
   ref.invalidate(monthTransactionsProvider);
   ref.invalidate(pickableCategoriesProvider);
-  ref.invalidate(incomeAllocationsProvider);
-  ref.invalidate(recurringRulesProvider);
-  ref.invalidate(budgetProvider);
-  ref.invalidate(reportTransactionsProvider);
+  ref.invalidate(incomeAllocationsProvider);//extra income
+  ref.invalidate(recurringRulesProvider);//bills
+  ref.invalidate(budgetProvider);//one budget | take month 
+  ref.invalidate(reportTransactionsProvider);//forcast
 }
