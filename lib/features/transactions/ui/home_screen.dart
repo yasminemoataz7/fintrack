@@ -26,11 +26,11 @@ class HomeScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final t = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).toLanguageTag();
+    final t = AppLocalizations.of(context);//The texts in English or Arabic
+    final locale = Localizations.localeOf(context).toLanguageTag(); //The language, for formatting money
     final now = DateTime.now();
     final profile = ref.watch(myProfileProvider).valueOrNull;
-    final txns = ref.watch(monthTransactionsProvider(DateTime(now.year, now.month)));
+    final txns = ref.watch(monthTransactionsProvider(DateTime(now.year, now.month)));//This month's transactions
     final total = ref.watch(totalBalanceProvider).valueOrNull ?? 0;
 
     final categories = ref.watch(categoriesByIdProvider);
@@ -73,7 +73,7 @@ class HomeScreen extends ConsumerWidget {
           var income = 0.0;
           var spent = 0.0;
           for (final tx in items) {
-            if (tx.isAdjustment) continue;
+            if (tx.isAdjustment) continue;//balance correction
             if (tx.type == EntryType.income) {
               income += tx.amount;
             } else {
@@ -109,7 +109,7 @@ class HomeScreen extends ConsumerWidget {
             onWallets: () => context.push(Routes.wallets),
           );
           final headerRows = isLandscape ? 1 : 2;
-          final list = ListView.builder(
+          final list = ListView.builder( //build one row at a time,
             padding: const EdgeInsets.only(bottom: 96),
             // So a short month can still be pulled down to refresh.
             physics: const AlwaysScrollableScrollPhysics(),
@@ -145,6 +145,7 @@ class HomeScreen extends ConsumerWidget {
                 );
               }
               final row = rows[index - headerRows];
+//    row  = the item of the history that belongs at this screen position
               if (row is Transfer) {
                 return TransferTile(
                   transfer: row,
@@ -187,7 +188,7 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 }
-
+//the card never changes its own values. It gets them from outside and draws them.Reruns Build to create new card
 class _SummaryCard extends StatelessWidget {
   const _SummaryCard({
     required this.total,

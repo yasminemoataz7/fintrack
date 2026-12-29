@@ -40,14 +40,14 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   final _formKey = GlobalKey<FormState>();
   final _amount = TextEditingController();
   final _note = TextEditingController();
-  final _merchant = TextEditingController();
+  final _merchant = TextEditingController();//is the shop or business you paid
 
   EntryType _type = EntryType.expense;
   String? _walletId;
   String? _categoryId;
   DateTime _date = DateTime.now();
 
-  AppTransaction? _original;
+  AppTransaction? _original;//is the transaction as it was saved, before you change anything
   bool _loading = false;
   bool _saving = false;
   bool _scanning = false;
@@ -60,10 +60,11 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   @override
   void initState() {
     super.initState();
-    if (_isEdit) _load();
+    if (_isEdit) _load();// editing: fetch the old transaction
   }
 
   @override
+  //It frees the three text controllers
   void dispose() {
     _amount.dispose();
     _note.dispose();
@@ -74,7 +75,7 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
   Future<void> _load() async {
     setState(() => _loading = true);
     final tx = await ref.read(transactionRepositoryProvider).getById(widget.transactionId!);
-    if (!mounted) return;
+    if (!mounted) return;//If you already left the screen, stop
     setState(() {
       _loading = false;
       _original = tx;
@@ -157,11 +158,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
 
   bool get _isAdjustment => _original?.isAdjustment ?? false;
 
-  double? _confidenceToSave() {
-    if (_categoryId == _original?.categoryId) return _original?.aiConfidence;
-    return null;
-  }
-
   Future<void> _save() async {
     final t = AppLocalizations.of(context);
     if (!(_formKey.currentState?.validate() ?? false)) return;
@@ -187,7 +183,6 @@ class _AddTransactionScreenState extends ConsumerState<AddTransactionScreen> {
       merchant: merchant.isEmpty ? null : merchant,
       occurredAt: _date,
       receiptUrl: _original?.receiptUrl,
-      aiConfidence: _confidenceToSave(),
       recurringRuleId: _original?.recurringRuleId,
       isAdjustment: _isAdjustment,
     );

@@ -43,12 +43,12 @@ class LocalTransactionRepository implements TransactionRepository {
   void _validate(AppTransaction t) {
     if (t.amount <= 0) throw ArgumentError('Amount must be more than 0');
     if (t.walletId.isEmpty) throw ArgumentError('Choose a wallet');
-  }
+  }   
 
   Map<String, dynamic> _json(AppTransaction t) =>
       {...t.toJson(), 'amount': roundMoney(t.amount)};
 
-  @override
+  @override 
   Future<AppTransaction> add(AppTransaction transaction) async {
     _validate(transaction);
     final wallet = await _walletAfter(transaction.walletId, transaction.signedAmount);
@@ -70,7 +70,7 @@ class LocalTransactionRepository implements TransactionRepository {
     if (old.walletId == transaction.walletId) {
       final delta = transaction.signedAmount - old.signedAmount;
       if (delta != 0) walletChanges.add(await _walletAfter(transaction.walletId, delta));
-    } else {
+    } else {  
       walletChanges
         ..add(await _walletAfter(old.walletId, -old.signedAmount))
         ..add(await _walletAfter(transaction.walletId, transaction.signedAmount));
