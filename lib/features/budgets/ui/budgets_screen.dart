@@ -49,7 +49,7 @@ class _BudgetsScreenState extends ConsumerState<BudgetsScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context);
     final month = _month;
-    final overview = ref.watch(budgetOverviewProvider(month)); 
+    final overview = ref.watch(budgetOverviewProvider(month)); // el screen tet7adath lwhdha
     final data = overview.valueOrNull; // null if loading or error
 
   // screen skeleton: appbar, month header, list of budgets, add budget

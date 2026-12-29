@@ -57,18 +57,19 @@ class _IncomeDecisionSheetState extends ConsumerState<IncomeDecisionSheet> {
     }
     return null;
   }
-
-  Future<void> _save() async {
-    if (!_form.currentState!.validate()) return;
-    final repo = ref.read(incomeAllocationRepositoryProvider);
-    final existing = widget.income.allocation;
-    final decision = IncomeAllocation(
-      id: existing?.id ?? '',
-      transactionId: widget.income.transaction.id,
-      use: _choice == _safeKey ? IncomeUse.safeToSpend : IncomeUse.category,
-      categoryId: _choice == _safeKey ? null : _choice,
+  //bsave el decision ely hkhdo fe exttra money
+  Future<void> _save() async {// async 3ashan el save byakhod wa2t
+    if (!_form.currentState!.validate()) return;// lw ma5tartsh haga, o2af
+    final repo = ref.read(incomeAllocationRepositoryProvider);// hat masdar el data
+    final existing = widget.income.allocation;// fe 2arar 2adeem?
+    final decision = IncomeAllocation(// e3mel el 2arar
+      id: existing?.id ?? '',// nafs el id, aw fady lw gded
+      transactionId: widget.income.transaction.id,// anhy dakhl
+      use: _choice == _safeKey ? IncomeUse.safeToSpend : IncomeUse.category,// fen yroh
+      categoryId: _choice == _safeKey ? null : _choice,// anhy category
     );
 
+  // e2fel zorar Save
     setState(() {
       _busy = true;
       _error = null;
@@ -76,15 +77,15 @@ class _IncomeDecisionSheetState extends ConsumerState<IncomeDecisionSheet> {
     try {
       // Add/Edit pattern: no decision yet → add, otherwise → update.
       if (existing == null) {
-        await repo.addAllocation(decision);
+        await repo.addAllocation(decision);// awel mara: add
       } else {
-        await repo.updateAllocation(decision);
+        await repo.updateAllocation(decision);// abl kda: update
       }
-      if (mounted) Navigator.of(context).pop();
+      if (mounted) Navigator.of(context).pop(); //e2fel el bottom sheet w erga3 lel shasha
     } catch (_) {
       if (mounted) setState(() => _error = AppLocalizations.of(context).budgetSaveError);
-    } finally {
-      if (mounted) setState(() => _busy = false);
+    } finally {//abe3t error message
+      if (mounted) setState(() => _busy = false);// rag3 el zorar
     }
   }
 

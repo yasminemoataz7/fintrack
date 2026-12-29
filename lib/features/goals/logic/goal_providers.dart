@@ -22,10 +22,14 @@ final goalRepositoryProvider = Provider<GoalRepository>((ref) {
   );
 });
 
-final goalsProvider = StreamProvider<List<Goal>>(
-  (ref) => ref.watch(goalRepositoryProvider).watchGoals(),
-);
+//list ahdaf bttghyar ma3 el wa2t
+final goalsProvider = StreamProvider<List<Goal>>(//StreamProvider=data btygy dyman 
+  (ref) => ref.watch(goalRepositoryProvider).watchGoals(),//bgyb el data mn el repo
+);//watchGoals btb3t el goals bstmrar
 
+// bygma3 el ahdaf w el felous elly et7atet fehom, w yeb3at lel screen GoalsOverview gahez
+// lw wahed lsa by7amel -> loading, lw wahed fe error -> error
+// felous el ahdaf el mamsou7a mabtet7esebsh
 final goalContributionsProvider = StreamProvider<List<GoalContribution>>(
   (ref) => ref.watch(goalRepositoryProvider).watchContributions(),
 );

@@ -49,31 +49,32 @@ final notificationDispatcherProvider = Provider<NotificationDispatcher?>((ref) {
 /// What happened when a switch was flipped.
 enum ToggleResult { saved, permissionDenied, failed }
 
-/// The switches, saved as soon as they change.
+/// The Notifier holds the notification settings. 
+/// The settings screen and the reminder providers read them.
 class NotificationSettingsController extends AsyncNotifier<NotificationSettings> {
   @override
-  Future<NotificationSettings> build() async =>
+  Future<NotificationSettings> build() async =>// hat el settings el mahfoza
       (await ref.watch(notificationSettingsRepositoryProvider.future)).load();
 
-  /// Turning a switch on first asks the phone for permission; if it says no,
-  /// the switch stays off. If saving fails, the switch goes back.
-  Future<ToggleResult> toggle(NotificationToggle which, bool on) async {
-    final current = state.valueOrNull;
-    if (current == null) return ToggleResult.failed;
-    if (current.valueOf(which) == on) return ToggleResult.saved;
+  /// build loads the settings. toggle asks for permission, updates the state immediately,
+  ///  saves it, and rolls back if saving fails."
+  Future<ToggleResult> toggle(NotificationToggle which, bool on) async {// anhy switch, w on wala off
+    final current = state.valueOrNull;// el settings el 7aleya
+    if (current == null) return ToggleResult.failed;// lsa mat7amletsh
+    if (current.valueOf(which) == on) return ToggleResult.saved;//mfesh tghyyr
 
-    if (on) {
-      final allowed = await ref.read(notificationServiceProvider).requestPermission();
-      if (!allowed) return ToggleResult.permissionDenied;
+    if (on) {// lsa mat7amletsh
+      final allowed = await ref.read(notificationServiceProvider).requestPermission();// es2al el mobile
+      if (!allowed) return ToggleResult.permissionDenied;// rafad: yefdal ma2fool
     }
 
-    final next = current.withToggle(which, on);
-    state = AsyncData(next); // the switch moves right away
+    final next = current.withToggle(which, on);// nos5a gdeda bel ta8yeer
+    state = AsyncData(next); // el switch yet7arak 3ala tol
     try {
       await (await ref.read(notificationSettingsRepositoryProvider.future)).save(next);
-      return ToggleResult.saved;
+      return ToggleResult.saved;// e7faz
     } catch (_) {
-      state = AsyncData(current);
+      state = AsyncData(current);// el 7efz fashal: rag3o
       return ToggleResult.failed;
     }
   }
