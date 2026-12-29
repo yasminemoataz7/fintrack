@@ -34,7 +34,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
   Future<void> _submit() async {
     if (!_form.currentState!.validate()) return;//b run validation ala email wel password
-    setState(() => _busy = true);
+    setState(() => _busy = true); //hena keda keda f awel bkhleha b true {y3ny req is sunning mstnya mn supabase}
     try {
       await ref.read(authServiceProvider).signInWithEmail(
         email: _email.text.trim(),
@@ -43,7 +43,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     } catch (e) {
       if (mounted) showErrorSnackBar(context, e);//if mounted y3ny lw screen lesa opened
     } finally {
-      if (mounted) setState(() => _busy = false);//mahma hsl f akher b trun spinner off
+      if (mounted) setState(() => _busy = false);//mahma hsl f akher b trun spinner off{y3ny req khls}
     }
   }
 @override

@@ -15,6 +15,7 @@ Future<void> main() async {
   await Env.load(); //btakhod supabase url mn .env we tlwdo
 
   //ashan supabase tshtghl ama nbaa tfyeen al mocks bs
+  //fe steps http:create url
   if (!Env.useMocks) {
     await Supabase.initialize(
       url: Env.supabaseUrl,
@@ -27,7 +28,8 @@ Future<void> main() async {
   // never flashes the wrong theme.
   final prefs = await SharedPreferences.getInstance();
 
-  runApp(ProviderScope(
+  runApp(
+      ProviderScope(//store the state of any providor
     overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],//ashan akhod al shared prefrences we ahoto fel providor bta3o
     child: const FinTrackApp(),
   ));

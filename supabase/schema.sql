@@ -1,6 +1,6 @@
 -- =====================================================================
 -- FinTrack – Supabase schema v1
--- Owner: M1 (Tech lead + backend)
+
 --
 -- How to run: Supabase dashboard → SQL Editor → New query → paste → Run.
 -- Safe to run on a NEW project. Run once.
@@ -19,13 +19,13 @@
 -- ---------------------------------------------------------------------
 -- 0. Helper: keep updated_at current on every UPDATE
 -- ---------------------------------------------------------------------
-create or replace function public.set_updated_at()
+create or replace function public.set_updated_at()  --bt2ol updates emta ama yhsl ay haga
 returns trigger
 language plpgsql
 as $$
 begin
   new.updated_at = now();
-  return new;
+  return new;  --return the row new
 end;
 $$;
 
@@ -35,23 +35,23 @@ $$;
 -- One row per user, created automatically on sign-up.
 -- =====================================================================
 create table public.profiles (
-  id                uuid primary key references auth.users (id) on delete cascade,
+  id                uuid primary key references auth.users (id) on delete cascade, --rofileid must match user id
   full_name         text,
   university        text,
-  monthly_allowance numeric(12,2) check (monthly_allowance >= 0),
+  monthly_allowance numeric(12,2) check (monthly_allowance >= 0), --check msh btkhleeh yenf3 ykon negative
   allowance_day     smallint check (allowance_day between 1 and 31),
-  currency          text not null default 'EGP',
+  currency          text not null default 'EGP', --default egp
   onboarding_done   boolean not null default false,
   created_at        timestamptz not null default now(),
   updated_at        timestamptz not null default now()
 );
 
--- Create a profile row whenever someone signs up (email or Google).
+-- Create a profile row whenever someone signs up
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql
 security definer
-set search_path = ''
+set search_path = ''  --lzmn ahot path mynf3sh aktb '' we khlas
 as $$
 begin
   insert into public.profiles (id, full_name)
@@ -64,7 +64,7 @@ begin
 end;
 $$;
 
-create trigger on_auth_user_created
+create trigger on_auth_user_created  --al trigger al bykhleha thsl y3ny
   after insert on auth.users
   for each row execute function public.handle_new_user();
 

@@ -198,7 +198,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     return _StepPage(
       children: [
         const Illustration(
-          asset: 'assets/illustrations/onboarding_university.png',
           icons: [Icons.school_outlined, Icons.menu_book_outlined, Icons.edit_outlined],
           height: 110,
         ),
@@ -240,7 +239,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     return _StepPage(
       children: [
         const Illustration(
-          asset: 'assets/illustrations/onboarding_allowance.png',
           icons: [Icons.payments_outlined, Icons.attach_money, Icons.calendar_month_outlined],
           height: 110,
         ),
@@ -299,7 +297,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     return _StepPage(
       children: [
         const Illustration(
-          asset: 'assets/illustrations/onboarding_day.png',
           icons: [Icons.event_available_outlined, Icons.payments_outlined, Icons.notifications_none],
           height: 100,
         ),
